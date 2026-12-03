@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../../public/js/**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Canvas & Surfaces */
+    --color-canvas: #F8FAFC;
+    --color-surface: #FFFFFF;
+    --color-line: #E2E8F0;
+    --color-ink: #0F172A;
+    --color-muted: #64748B;
+
+    /* Brand Identity — SANJAYA MOTOR */
+    --color-navy: #1E3A8A;
+    --color-navy-dark: #172554;
+    --color-navy-light: #EFF6FF;
+    --color-cta: #EA580C;
+    --color-cta-hover: #C2410C;
+    --color-cta-soft: #FFF7ED;
+
+    /* Highlight Badge */
+    --color-gold: #FACC15;
+    --color-gold-ink: #713F12;
+
+    /* Semantic Status */
+    --color-ready: #16A34A;
+    --color-whatsapp: #25D366;
+    --color-sold: #64748B;
+
+    /* Component Radii */
+    --radius-card: 12px;
+    --radius-btn: 8px;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--color-canvas);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+    }
+}
+
+.sm-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+}
+
+.sm-btn {
+    border-radius: var(--radius-btn);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
