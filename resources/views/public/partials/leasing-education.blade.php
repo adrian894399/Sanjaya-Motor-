@@ -1,129 +1,58 @@
 @php
-    $leasingDetails = [
-        'FIF' => [
-            'approval' => '1 – 2 Hari Kerja',
-            'coverage' => 'Bandung Raya, Cimahi & Jawa Barat',
-            'advantages' => [
-                'Suku bunga flat kompetitif, sangat ideal untuk motor Honda & multi-merek.',
-                'Proses survei cepat dan fleksibel di area Kota & Kabupaten Bandung.',
-                'Jaringan pembayaran angsuran sangat luas (m-banking, Alfamart, Indomaret, kantor cabang).',
-                'Layanan pengambilan BPKB mudah dan aman setelah pelunasan.',
-            ],
-            'requirements' => [
-                'e-KTP Pemohon & Pasangan (jika sudah menikah)',
-                'Kartu Keluarga (KK)',
-                'Slip Gaji / Bukti Usaha (SKU) / Rekening Koran 3 bulan terakhir',
-                'Bukti Domisili (Rekening Listrik / PBB / PDAM)',
-            ],
-        ],
-        'ADIRA' => [
-            'approval' => '1 – 2 Hari Kerja',
-            'coverage' => 'Nasional & Seluruh Bandung Raya',
-            'advantages' => [
-                'Perlindungan Asuransi TLO menyeluruh selama masa tenor kredit.',
-                'Didukung aplikasi Adiraku untuk cek angsuran, bayar cicilan, & poin reward.',
-                'Pilihan tenor lengkap hingga 35 bulan dengan DP transparan.',
-                'Tersedia opsi pembayaran fleksibel dan potongan biaya pelunasan dipercepat.',
-            ],
-            'requirements' => [
-                'e-KTP Pemohon & Pasangan / Penjamin',
-                'Kartu Keluarga (KK)',
-                'Slip Gaji Karyawan / Surat Keterangan Usaha (Wiraswasta)',
-                'Bukti Kepemilikan Rumah / Kontrak Tempat Tinggal',
-            ],
-        ],
-        'WOM' => [
-            'approval' => 'Sameday – 1 Hari Kerja',
-            'coverage' => 'Kota Bandung, Cimahi & Sekitarnya',
-            'advantages' => [
-                'Uang Muka (DP) ringan mulai Rp 1,5 jutaan cocok untuk motor harian.',
-                'Biaya administrasi paling ekonomis dibanding mitra lainnya.',
-                'Persetujuan cepat khusus domisili Bandung, Cimahi, dan KBB.',
-                'Syarat dokumen sederhana dan dibantu langsung oleh tim kredit Sanjaya Motor.',
-            ],
-            'requirements' => [
-                'e-KTP Pemohon (WNI usia 21 – 55 tahun)',
-                'Kartu Keluarga (KK)',
-                'Bukti Penghasilan atau Foto Tempat Usaha',
-                'Nomor HP & WhatsApp aktif untuk verifikasi cepat',
-            ],
-        ],
-        'OTO' => [
-            'approval' => '1 – 2 Hari Kerja',
-            'coverage' => 'Bandung Raya & Jabodetabek-Jabar',
-            'advantages' => [
-                'Suku bunga flat paling rendah untuk unit premium (Sport 250cc, Matic Besar, Vespa).',
-                'Plafon pembiayaan tinggi untuk motor bekas kelas menengah hingga premium.',
-                'Proses analisis profesional dengan pelayanan cabang Bandung yang responsif.',
-                'Cocok untuk tenor panjang 29 – 35 bulan dengan angsuran stabil.',
-            ],
-            'requirements' => [
-                'e-KTP Pemohon & Pasangan',
-                'Kartu Keluarga (KK)',
-                'Slip Gaji / Mutasi Rekening 3 Bulan Terakhir',
-                'NPWP (untuk pembiayaan unit di atas Rp 35 juta)',
-            ],
-        ],
-    ];
+    $formatPct = static fn (float $v): string => rtrim(rtrim(number_format($v, 2, '.', ''), '0'), '.') . '%';
 
-    $modalDataset = $leasings->map(function ($leasing) use ($leasingDetails): array {
-        $extra = $leasingDetails[$leasing->code] ?? [
-            'approval' => '1 – 2 Hari Kerja',
-            'coverage' => 'Bandung Raya',
-            'advantages' => [
-                'Mitra pembiayaan resmi terdaftar & diawasi OJK.',
-                'Proses pengajuan dibantu langsung tim kredit Sanjaya Motor.',
-                'Bunga flat transparan tanpa biaya tersembunyi.',
-            ],
-            'requirements' => ['e-KTP Pemohon', 'Kartu Keluarga (KK)', 'Bukti Penghasilan'],
-        ];
-
-        return [
-            'id' => $leasing->id,
-            'name' => $leasing->name,
-            'code' => $leasing->code,
-            'min_dp' => $leasing->min_dp,
-            'description' => $leasing->description,
-            'approval' => $extra['approval'],
-            'coverage' => $extra['coverage'],
-            'advantages' => $extra['advantages'],
-            'requirements' => $extra['requirements'],
-            'tenors' => $leasing->tenors->map(fn ($t): array => [
-                'tenor_months' => $t->tenor_months,
-                'flat_interest_monthly' => $t->flat_interest_monthly,
-                'admin_fee' => $t->admin_fee,
-                'insurance_fee' => $t->insurance_fee,
-            ])->values()->all(),
-        ];
-    })->values();
+    $modalDataset = $leasingRules->map(fn ($rule): array => [
+        'id' => $rule->id,
+        'nama_leasing' => $rule->nama_leasing,
+        'badge_promo' => $rule->badge_promo,
+        'estimasi_acc' => $rule->estimasi_acc,
+        'deskripsi' => $rule->deskripsi,
+        'min_dp_persen' => (float) $rule->min_dp_persen,
+        'asuransi_persen' => (float) $rule->asuransi_persen,
+        'provisi_persen' => (float) $rule->provisi_persen,
+        'biaya_admin' => (int) $rule->biaya_admin,
+        'biaya_masuk_tdp' => (bool) $rule->biaya_masuk_tdp,
+        'maks_usia_motor' => (int) $rule->maks_usia_motor,
+        'skema_tenor' => $rule->sortedTenors(),
+        'kelebihan_utama' => array_values($rule->kelebihan_utama ?? []),
+        'dokumen_syarat' => array_values($rule->dokumen_syarat ?? []),
+    ])->values();
 @endphp
 
 <section class="pt-4">
     <div class="mb-5">
         <span class="text-xs font-extrabold uppercase tracking-wider text-cta">Mitra Pembiayaan Resmi</span>
-        <h2 class="text-xl font-extrabold text-ink mt-0.5">Mengenal 4 Mitra Leasing Sanjaya Motor</h2>
-        <p class="text-sm text-muted mt-1">Klik salah satu kartu mitra leasing di bawah untuk melihat detail kelebihan, persyaratan dokumen, dan rincian tenor resminya.</p>
+        <h2 class="text-xl font-extrabold text-ink mt-0.5">Mengenal {{ $leasingRules->count() }} Mitra Leasing Sanjaya Motor</h2>
+        <p class="text-sm text-muted mt-1">Klik salah satu kartu mitra leasing di bawah untuk melihat detail kelebihan, persyaratan dokumen, dan rincian skema tenor resminya.</p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        @foreach ($leasings as $leasing)
+        @foreach ($leasingRules as $rule)
+            @php
+                $tenorList = collect($rule->sortedTenors())->pluck('tenor')->implode(', ');
+            @endphp
             <div
                 role="button"
                 tabindex="0"
-                data-open-leasing-detail="{{ $leasing->id }}"
+                data-open-leasing-detail="{{ $rule->id }}"
                 class="sm-card p-5 flex flex-col justify-between hover:border-navy hover:shadow-md transition cursor-pointer group text-left"
             >
                 <div>
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="px-2.5 py-1 rounded-md bg-navy text-white text-xs font-extrabold">{{ $leasing->code }}</span>
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        @if ($rule->badge_promo)
+                            <span class="px-2.5 py-1 rounded-md bg-[#FACC15] text-[#713F12] text-[11px] font-extrabold">{{ $rule->badge_promo }}</span>
+                        @else
+                            <span class="px-2.5 py-1 rounded-md bg-navy text-white text-[11px] font-extrabold">Mitra Resmi</span>
+                        @endif
                         <span class="text-[11px] font-bold text-ready bg-emerald-50 px-2 py-0.5 rounded-full">Resmi OJK</span>
                     </div>
-                    <h3 class="text-base font-extrabold text-ink mt-3 group-hover:text-navy transition">{{ $leasing->name }}</h3>
-                    <p class="text-xs text-muted leading-relaxed mt-1.5">{{ $leasing->description }}</p>
+                    <h3 class="text-base font-extrabold text-ink mt-3 group-hover:text-navy transition">{{ $rule->nama_leasing }}</h3>
+                    <p class="text-xs text-muted leading-relaxed mt-1.5">{{ $rule->deskripsi }}</p>
 
                     <div class="mt-3 pt-3 border-t border-line/70 text-xs space-y-1">
-                        <p class="text-muted">Minimal DP: <strong class="text-ink">Rp {{ number_format($leasing->min_dp, 0, ',', '.') }}</strong></p>
-                        <p class="text-muted">Pilihan Tenor: <strong class="text-ink">{{ $leasing->tenors->pluck('tenor_months')->implode(', ') }} bln</strong></p>
+                        <p class="text-muted">Minimal DP: <strong class="text-ink tabular-nums">{{ $formatPct((float) $rule->min_dp_persen) }}</strong> <span class="text-[11px] text-cta font-bold tabular-nums" data-edu-min-dp="{{ $rule->id }}"></span></p>
+                        <p class="text-muted">Estimasi ACC: <strong class="text-ink">{{ $rule->estimasi_acc }}</strong></p>
+                        <p class="text-muted">Pilihan Tenor: <strong class="text-ink tabular-nums">{{ $tenorList }} bln</strong></p>
                     </div>
                 </div>
 
@@ -135,7 +64,7 @@
     </div>
 </section>
 
-{{-- Modal Detail Kelebihan Leasing --}}
+{{-- Modal Detail Kelebihan Leasing (100% Dinamis dari Database) --}}
 <div
     id="leasing-detail-modal"
     class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
@@ -146,8 +75,8 @@
     <div class="bg-surface w-full max-w-2xl rounded-[14px] border border-line shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
         <div class="bg-navy px-6 py-4 flex items-center justify-between text-white shrink-0">
             <div>
-                <div class="flex items-center gap-2">
-                    <span id="ld-code" class="px-2.5 py-0.5 rounded bg-gold text-gold-ink text-[11px] font-extrabold">CODE</span>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span id="ld-badge-promo" class="px-2.5 py-0.5 rounded bg-gold text-gold-ink text-[11px] font-extrabold">PROMO</span>
                     <span class="text-[11px] font-semibold text-blue-100">Resmi Terdaftar &amp; Diawasi OJK</span>
                 </div>
                 <h2 id="leasing-detail-title" class="text-lg font-extrabold mt-1">Detail Mitra Leasing</h2>
@@ -161,15 +90,16 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div class="p-3 rounded-[10px] bg-canvas border border-line">
                     <p class="text-muted font-semibold">Minimal DP</p>
-                    <p id="ld-min-dp" class="text-sm font-extrabold text-cta mt-0.5">-</p>
+                    <p id="ld-min-dp" class="text-sm font-extrabold text-cta mt-0.5 tabular-nums">-</p>
+                    <p id="ld-min-dp-note" class="text-[11px] text-muted mt-0.5 tabular-nums"></p>
                 </div>
                 <div class="p-3 rounded-[10px] bg-canvas border border-line">
                     <p class="text-muted font-semibold">Estimasi ACC</p>
                     <p id="ld-approval" class="text-sm font-extrabold text-navy mt-0.5">-</p>
                 </div>
                 <div class="p-3 rounded-[10px] bg-canvas border border-line">
-                    <p class="text-muted font-semibold">Area Layanan</p>
-                    <p id="ld-coverage" class="text-sm font-extrabold text-ink mt-0.5">-</p>
+                    <p class="text-muted font-semibold">Maks. Usia Motor</p>
+                    <p id="ld-max-age" class="text-sm font-extrabold text-ink mt-0.5 tabular-nums">-</p>
                 </div>
             </div>
 
@@ -180,13 +110,16 @@
                 </div>
 
                 <div class="p-4 rounded-[10px] bg-navy-light/60 border border-navy/15">
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy mb-2">Persyaratan Dokumen</h3>
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy mb-2">Persyaratan Dokumen Wajib</h3>
                     <ul id="ld-requirements" class="space-y-1.5 text-xs text-ink"></ul>
                 </div>
             </div>
 
-            <div>
-                <h3 class="text-xs font-extrabold uppercase tracking-wider text-ink mb-2">Rincian Pilihan Tenor &amp; Biaya</h3>
+            <div class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-ink">Rincian Skema Tenor &amp; Biaya</h3>
+                    <span id="ld-fee-mode-badge" class="px-2.5 py-0.5 rounded-full bg-navy-light text-navy text-[11px] font-bold"></span>
+                </div>
                 <div class="overflow-x-auto border border-line rounded-[10px]">
                     <table class="w-full text-left text-xs">
                         <thead class="bg-canvas text-muted border-b border-line">
@@ -195,6 +128,7 @@
                                 <th class="px-3 py-2 font-bold">Bunga Flat / Bln</th>
                                 <th class="px-3 py-2 font-bold">Biaya Admin</th>
                                 <th class="px-3 py-2 font-bold">Asuransi TLO</th>
+                                <th class="px-3 py-2 font-bold">Provisi</th>
                             </tr>
                         </thead>
                         <tbody id="ld-tenors-body" class="divide-y divide-line/80"></tbody>

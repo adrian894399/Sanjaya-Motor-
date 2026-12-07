@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\InspectionBooking;
-use App\Models\Leasing;
+use App\Models\LeasingRule;
 use App\Models\Motorcycle;
 use App\Models\Submission;
 use App\Models\User;
@@ -93,25 +93,26 @@ class PublicPortalTest extends TestCase
         ]));
 
         $response->assertRedirect();
-        $this->assertStringContainsString('https://wa.me/' . $admin->phone, (string) $response->headers->get('Location'));
+        $this->assertStringContainsString('https://wa.me/'.$admin->phone, (string) $response->headers->get('Location'));
         $this->assertSame($before + 1, $admin->fresh()->total_clicks);
     }
 
     public function test_credit_page_shows_leasing_detail_modal_and_generates_kr_ticket(): void
     {
         $motor = Motorcycle::query()->ready()->firstOrFail();
-        $leasing = Leasing::query()->active()->with('tenors')->firstOrFail();
+        $leasing = LeasingRule::query()->active()->firstOrFail();
 
         $this->get(route('public.credit.index'))
             ->assertOk()
             ->assertSee('FIFGROUP')
             ->assertSee('ADIRA Finance')
+            ->assertSee('ACC Kilat 1 Hari')
             ->assertSee('leasing-detail-modal')
             ->assertSee('Lihat Detail &amp; Kelebihan', false);
 
         $response = $this->post(route('public.credit.store'), [
             'target_motorcycle_id' => $motor->id,
-            'leasing_id' => $leasing->id,
+            'leasing_rule_id' => $leasing->id,
             'dp_amount' => 4000000,
             'tenor_months' => 23,
             'customer_name' => 'Bambang Sutrisno',
@@ -128,7 +129,7 @@ class PublicPortalTest extends TestCase
         $response->assertRedirect(route('public.ticket.show', $submission->ticket_code));
         $this->get(route('public.ticket.show', $submission->ticket_code))
             ->assertOk()
-            ->assertSee('#' . $submission->ticket_code);
+            ->assertSee('#'.$submission->ticket_code);
     }
 
     public function test_sell_and_trade_in_require_all_three_photos_and_render_visual_picker(): void

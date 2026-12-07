@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\LeasingRuleController;
 use App\Http\Controllers\Admin\MotorcycleController as AdminMotorcycleController;
 use App\Http\Controllers\Admin\ShowroomController;
 use App\Http\Controllers\Admin\SubmissionController;
@@ -42,9 +43,31 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 
+    // Logout untuk seluruh akun terautentikasi
+    Route::middleware(['auth'])->group(function (): void {
+        Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    });
+
+    // Master Leasing: Lihat (owner, finance, admin, marketing) & Kelola Penuh (owner, finance, admin)
+    Route::middleware(['auth', 'role:owner,admin,finance,marketing'])
+        ->prefix('master-leasing')
+        ->name('master-leasing.')
+        ->group(function (): void {
+            Route::get('/', [LeasingRuleController::class, 'index'])->name('index');
+            Route::get('/logs', [LeasingRuleController::class, 'logs'])->name('logs');
+
+            Route::middleware(['role:owner,admin,finance'])->group(function (): void {
+                Route::get('/create', [LeasingRuleController::class, 'create'])->name('create');
+                Route::post('/', [LeasingRuleController::class, 'store'])->name('store');
+                Route::get('/{leasingRule}/edit', [LeasingRuleController::class, 'edit'])->name('edit');
+                Route::put('/{leasingRule}', [LeasingRuleController::class, 'update'])->name('update');
+                Route::patch('/{leasingRule}/toggle', [LeasingRuleController::class, 'toggleStatus'])->name('toggle');
+                Route::delete('/{leasingRule}', [LeasingRuleController::class, 'destroy'])->name('destroy');
+            });
+        });
+
     // Akses penuh operasional untuk Owner & Admin Showroom
     Route::middleware(['auth', 'role:owner,admin'])->group(function (): void {
-        Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
         Route::get('/dashboard/export-pdf', [DashboardController::class, 'exportPdf'])->name('dashboard.export-pdf');
 

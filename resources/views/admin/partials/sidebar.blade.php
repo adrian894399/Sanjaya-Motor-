@@ -45,6 +45,13 @@
             </a>
 
             <a
+                href="{{ route('admin.master-leasing.index') }}"
+                class="flex items-center justify-between px-4 py-2.5 rounded-[8px] text-sm font-semibold transition {{ request()->routeIs('admin.master-leasing.*') ? 'bg-[#00236F] text-white shadow-xs border-l-4 border-[#EA580C] pl-3' : 'text-blue-200 hover:bg-white/10 hover:text-white' }}"
+            >
+                <span>Master Leasing</span>
+            </a>
+
+            <a
                 href="{{ route('admin.showroom.index') }}"
                 class="flex items-center justify-between px-4 py-2.5 rounded-[8px] text-sm font-semibold transition {{ request()->routeIs('admin.showroom.*') ? 'bg-[#00236F] text-white shadow-xs' : 'text-blue-200 hover:bg-white/10 hover:text-white' }}"
             >

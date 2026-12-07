@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Public\StoreCreditSubmissionRequest;
-use App\Models\Leasing;
+use App\Models\LeasingRule;
 use App\Models\Motorcycle;
 use App\Models\Submission;
 use App\Services\CreditCalculatorService;
@@ -24,9 +24,8 @@ class CreditController extends Controller
             ->orderBy('model')
             ->get();
 
-        $leasings = Leasing::query()
-            ->active()
-            ->with('tenors')
+        $leasingRules = LeasingRule::query()
+            ->where('is_active', true)
             ->orderBy('id')
             ->get();
 
@@ -42,23 +41,26 @@ class CreditController extends Controller
             'plate' => $m->plate_number,
         ])->values();
 
-        $leasingPayload = $leasings->map(fn (Leasing $l): array => [
-            'id' => $l->id,
-            'name' => $l->name,
-            'code' => $l->code,
-            'min_dp' => $l->min_dp,
-            'description' => $l->description,
-            'tenors' => $l->tenors->map(fn ($t): array => [
-                'tenor_months' => $t->tenor_months,
-                'flat_interest_monthly' => $t->flat_interest_monthly,
-                'admin_fee' => $t->admin_fee,
-                'insurance_fee' => $t->insurance_fee,
-            ])->values()->all(),
+        $leasingPayload = $leasingRules->map(fn (LeasingRule $rule): array => [
+            'id' => $rule->id,
+            'nama_leasing' => $rule->nama_leasing,
+            'badge_promo' => $rule->badge_promo,
+            'estimasi_acc' => $rule->estimasi_acc,
+            'deskripsi' => $rule->deskripsi,
+            'min_dp_persen' => (float) $rule->min_dp_persen,
+            'asuransi_persen' => (float) $rule->asuransi_persen,
+            'provisi_persen' => (float) $rule->provisi_persen,
+            'biaya_admin' => (int) $rule->biaya_admin,
+            'biaya_masuk_tdp' => (bool) $rule->biaya_masuk_tdp,
+            'maks_usia_motor' => (int) $rule->maks_usia_motor,
+            'skema_tenor' => $rule->sortedTenors(),
+            'kelebihan_utama' => array_values($rule->kelebihan_utama ?? []),
+            'dokumen_syarat' => array_values($rule->dokumen_syarat ?? []),
         ])->values();
 
         return view('public.credit', [
             'motorcycles' => $motorcycles,
-            'leasings' => $leasings,
+            'leasingRules' => $leasingRules,
             'selectedMotorId' => $selectedMotorId,
             'simulatorConfig' => [
                 'motorcycles' => $motorPayload,
@@ -76,13 +78,19 @@ class CreditController extends Controller
         $data = $request->validated();
 
         $motorcycle = Motorcycle::query()->findOrFail($data['target_motorcycle_id']);
-        $leasing = Leasing::query()->active()->with('tenors')->findOrFail($data['leasing_id']);
-        $tenor = $leasing->tenors->firstWhere('tenor_months', (int) $data['tenor_months']);
+        $rule = LeasingRule::query()->active()->findOrFail($data['leasing_rule_id']);
+        $tenors = collect($rule->sortedTenors());
+        $tenorItem = $tenors->firstWhere('tenor', (int) $data['tenor_months']);
 
-        abort_unless($tenor !== null, 422, 'Tenor leasing tidak valid.');
+        abort_unless($tenorItem !== null, 422, 'Tenor leasing tidak valid untuk mitra yang dipilih.');
 
-        $dpAmount = max($leasing->min_dp, (int) $data['dp_amount']);
-        $calc = $calculator->calculate($motorcycle->price, $dpAmount, $tenor);
+        $calc = $calculator->calculateForRule(
+            $motorcycle->price,
+            (int) $data['dp_amount'],
+            $rule,
+            (int) $tenorItem['tenor'],
+            (float) $tenorItem['bunga']
+        );
 
         $submission = $submissionService->createSubmission(Submission::TYPE_CREDIT, [
             'customer_name' => $data['customer_name'],
@@ -91,15 +99,20 @@ class CreditController extends Controller
             'target_motorcycle_id' => $motorcycle->id,
             'estimated_value' => $motorcycle->price,
             'payload_json' => [
-                'leasing_id' => $leasing->id,
-                'leasing_code' => $leasing->code,
-                'leasing_name' => $leasing->name,
+                'leasing_rule_id' => $rule->id,
+                'leasing_id' => $rule->id,
+                'leasing_name' => $rule->nama_leasing,
+                'badge_promo' => $rule->badge_promo,
                 'dp_amount' => $calc['dp_amount'],
+                'total_dp' => $calc['total_dp'],
                 'tenor_months' => $calc['tenor_months'],
                 'monthly_installment' => $calc['monthly_installment'],
                 'principal' => $calc['principal'],
                 'admin_fee' => $calc['admin_fee'],
                 'insurance_fee' => $calc['insurance_fee'],
+                'provisi_fee' => $calc['provisi_fee'],
+                'biaya_masuk_tdp' => $calc['biaya_masuk_tdp'],
+                'flat_interest_percent' => $calc['flat_interest_percent'],
                 'occupation' => $data['occupation'],
                 'verification_method' => $data['verification_method'],
             ],

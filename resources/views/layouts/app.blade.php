@@ -6,6 +6,9 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'SANJAYA MOTOR — Pusat Motor Bekas Terlengkap & Terpercaya Bandung')</title>
     <meta name="description" content="@yield('meta_description', 'Sanjaya Motor Bandung — Jual Beli, Tukar Tambah, Cash & Kredit Motor Bekas KM Rendah Siap Pakai di Jl. Otista No. 128 Kota Bandung.')">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
