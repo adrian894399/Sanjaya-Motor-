@@ -141,7 +141,7 @@ class MotorcycleController extends Controller
     {
         abort_unless($photo->motorcycle_id === $motorcycle->id, 404);
 
-        if (! str_starts_with($photo->file_path, 'http')) {
+        if (! str_starts_with($photo->file_path, 'http') && ! str_starts_with($photo->file_path, 'images/')) {
             Storage::disk('public')->delete($photo->file_path);
         }
 

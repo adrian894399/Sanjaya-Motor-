@@ -39,6 +39,10 @@ class Banner extends Model
             return $this->image_path;
         }
 
+        if (str_starts_with(ltrim($this->image_path, '/'), 'images/')) {
+            return asset(ltrim($this->image_path, '/'));
+        }
+
         return asset('storage/' . ltrim($this->image_path, '/'));
     }
 }

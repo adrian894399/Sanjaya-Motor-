@@ -36,6 +36,10 @@ class MotorcyclePhoto extends Model
             return $this->file_path;
         }
 
+        if (str_starts_with(ltrim($this->file_path, '/'), 'images/')) {
+            return asset(ltrim($this->file_path, '/'));
+        }
+
         return asset('storage/' . ltrim($this->file_path, '/'));
     }
 }
