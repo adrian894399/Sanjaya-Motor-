@@ -61,6 +61,7 @@ class TradeInController extends Controller
 
         $photos = $submissionService->storeUploadedPhotos([
             'front' => $request->file('photo_front'),
+            'rear' => $request->file('photo_rear'),
             'side' => $request->file('photo_side'),
             'speedometer' => $request->file('photo_speedometer'),
         ]);
@@ -76,8 +77,8 @@ class TradeInController extends Controller
                 'old_model' => trim($data['old_model']),
                 'old_year' => (int) $data['old_year'],
                 'old_mileage' => (int) $data['old_mileage'],
-                'old_plate_number' => $data['old_plate_number'] ?? '-',
-                'conditions' => $data['conditions'] ?? [],
+                'old_plate_number' => trim($data['old_plate_number']),
+                'conditions' => $data['conditions'],
                 'target_unit_price' => $targetUnit->price,
                 'trade_in_payment' => $data['trade_in_payment'],
                 'notes' => $data['notes'] ?? null,

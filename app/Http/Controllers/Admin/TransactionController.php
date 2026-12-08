@@ -13,7 +13,7 @@ class TransactionController extends Controller
 {
     public function invoice(Transaction $transaction): View
     {
-        $transaction->load(['motorcycle', 'submission', 'leasing', 'creator']);
+        $transaction->load(['motorcycle', 'submission.targetMotorcycle', 'leasing', 'creator']);
 
         return view('pdf.faktur-transaksi', [
             'transaction' => $transaction,
@@ -24,7 +24,7 @@ class TransactionController extends Controller
 
     public function downloadPdf(Transaction $transaction): Response
     {
-        $transaction->load(['motorcycle', 'submission', 'leasing', 'creator']);
+        $transaction->load(['motorcycle', 'submission.targetMotorcycle', 'leasing', 'creator']);
 
         $pdf = Pdf::loadView('pdf.faktur-transaksi', [
             'transaction' => $transaction,

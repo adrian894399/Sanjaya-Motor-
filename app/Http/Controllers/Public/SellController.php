@@ -37,29 +37,24 @@ class SellController extends Controller
 
         $photos = $submissionService->storeUploadedPhotos([
             'front' => $request->file('photo_front'),
+            'rear' => $request->file('photo_rear'),
             'side' => $request->file('photo_side'),
             'speedometer' => $request->file('photo_speedometer'),
         ]);
 
-        $schemeType = $data['scheme'] === Submission::TYPE_CONSIGNMENT
-            ? Submission::TYPE_CONSIGNMENT
-            : Submission::TYPE_SELL;
-
-        $submission = $submissionService->createSubmission($schemeType, [
+        $submission = $submissionService->createSubmission(Submission::TYPE_SELL, [
             'customer_name' => $data['customer_name'],
             'customer_wa' => $data['customer_wa'],
             'customer_city' => $data['customer_city'],
             'estimated_value' => null,
             'payload_json' => [
-                'scheme' => $schemeType === Submission::TYPE_CONSIGNMENT
-                    ? 'Titip Showroom (Konsinyasi)'
-                    : 'Cash Instan (Jual Putus)',
+                'scheme' => 'Cash Instan (Jual Putus)',
                 'brand' => $data['brand'],
                 'model' => trim($data['model']),
                 'year' => (int) $data['year'],
                 'mileage' => (int) $data['mileage'],
-                'plate_number' => $data['plate_number'] ?? '-',
-                'conditions' => $data['conditions'] ?? [],
+                'plate_number' => trim($data['plate_number']),
+                'conditions' => $data['conditions'],
                 'notes' => $data['notes'] ?? null,
                 'photos' => $photos,
             ],

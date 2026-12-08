@@ -39,11 +39,12 @@ class AdminRbacTest extends TestCase
         $owner = User::query()->where('role', User::ROLE_OWNER)->firstOrFail();
         $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
 
-        // Owner access: all operational modules + Kelola Akun Admin + Daftar Admin WA
+        // Owner access: all operational modules + Kelola Akun Admin + Daftar Admin WA (Master Leasing removed)
         $this->actingAs($owner)->get('/admin/dashboard')
             ->assertOk()
             ->assertSee('ESTIMASI NILAI STOK')
             ->assertSee('Kelola Akun Admin')
+            ->assertDontSee('Master Leasing')
             ->assertDontSee('Master Harga & Leasing')
             ->assertDontSee('Riwayat Perubahan');
         $this->actingAs($owner)->get('/admin/stok')->assertOk();
@@ -57,6 +58,7 @@ class AdminRbacTest extends TestCase
             ->assertSee('Admin Showroom')
             ->assertDontSee('Tim Pemasaran')
             ->assertDontSee('Tim Finance');
+        $this->actingAs($owner)->get('/admin/master-leasing')->assertNotFound();
         $this->actingAs($owner)->get('/admin/master-harga')->assertNotFound();
         $this->actingAs($owner)->get('/admin/audit-log')->assertNotFound();
 
@@ -171,5 +173,73 @@ class AdminRbacTest extends TestCase
         $this->assertStringStartsWith('FKT-BELI/', $tx->invoice_number);
         $this->assertSame(Submission::STATUS_DEAL, $sellSub->fresh()->status);
         $res->assertRedirect(route('admin.transactions.invoice', $tx));
+    }
+
+    public function test_sell_and_trade_in_disallow_manual_deal_status_render_clean_photo_json_and_support_trade_in_faktur(): void
+    {
+        $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
+        $targetUnit = Motorcycle::query()->ready()->firstOrFail();
+
+        $tradeInSub = Submission::query()->create([
+            'ticket_code' => 'TT-20261208-88',
+            'type' => Submission::TYPE_TRADE_IN,
+            'customer_name' => 'Asep TradeIn',
+            'customer_wa' => '6281233334444',
+            'customer_city' => 'Cimahi',
+            'target_motorcycle_id' => $targetUnit->id,
+            'payload_json' => [
+                'old_brand' => 'Honda',
+                'old_model' => 'Vario 125',
+                'old_year' => 2020,
+                'old_mileage' => 14000,
+                'old_plate_number' => 'D 9090 TT',
+                'trade_in_payment' => 'Bayar Tunai Selisih',
+                'photos' => [
+                    'front' => 'submissions/sample-front.jpg',
+                    'side' => 'submissions/sample-side.jpg',
+                ],
+            ],
+            'status' => Submission::STATUS_PENDING,
+        ]);
+
+        // Manual status=deal on trade_in must be rejected
+        $this->actingAs($admin)
+            ->patch(route('admin.submissions.status', $tradeInSub), ['status' => Submission::STATUS_DEAL])
+            ->assertSessionHasErrors('status');
+        $this->assertSame(Submission::STATUS_PENDING, $tradeInSub->fresh()->status);
+
+        // Trade-in tab must show Deal & Cetak Faktur button and single-escaped photo JSON (no &amp;quot;)
+        $page = $this->actingAs($admin)->get(route('admin.submissions.index', ['tab' => 'trade_in']));
+        $page->assertOk()
+            ->assertSee('Deal &amp; Cetak Faktur', false)
+            ->assertSee('Foto (2)')
+            ->assertDontSee('&amp;quot;', false);
+
+        // Submitting Deal & Cetak Faktur on Trade-In automatically flips status to deal and renders FAKTUR TUKAR TAMBAH
+        $res = $this->actingAs($admin)->post(route('admin.submissions.purchase', $tradeInSub), [
+            'party_name' => 'Asep TradeIn',
+            'party_nik' => '3273051908850009',
+            'party_wa' => '081233334444',
+            'party_address' => 'Jl. Amir Machmud No. 10, Cimahi',
+            'payment_method' => 'trade_in',
+            'final_price' => 14500000,
+            'document_checklist' => ['BPKB Asli', 'STNK Asli'],
+            'transaction_date' => now()->toDateString(),
+        ]);
+
+        $tx = Transaction::query()->where('submission_id', $tradeInSub->id)->firstOrFail();
+        $this->assertSame(Submission::STATUS_DEAL, $tradeInSub->fresh()->status);
+        $res->assertRedirect(route('admin.transactions.invoice', $tx));
+
+        $this->actingAs($admin)->get(route('admin.transactions.invoice', $tx))
+            ->assertOk()
+            ->assertSee('FAKTUR TUKAR TAMBAH')
+            ->assertSee('Honda Vario 125')
+            ->assertSee($targetUnit->full_name);
+
+        // Once dealt via faktur, manual status change must be blocked
+        $this->actingAs($admin)
+            ->patch(route('admin.submissions.status', $tradeInSub), ['status' => Submission::STATUS_PENDING])
+            ->assertSessionHasErrors('status');
     }
 }

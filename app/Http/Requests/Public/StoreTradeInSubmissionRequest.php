@@ -23,11 +23,12 @@ class StoreTradeInSubmissionRequest extends FormRequest
             'old_model' => ['required', 'string', 'max:120'],
             'old_year' => ['required', 'integer', 'min:2005', 'max:' . (now()->year + 1)],
             'old_mileage' => ['required', 'integer', 'min:0', 'max:500000'],
-            'old_plate_number' => ['nullable', 'string', 'max:25'],
-            'conditions' => ['nullable', 'array'],
+            'old_plate_number' => ['required', 'string', 'max:25'],
+            'conditions' => ['required', 'array', 'min:1'],
             'conditions.*' => ['string', 'max:80'],
             'trade_in_payment' => ['required', 'string', Rule::in(['Bayar Tunai Selisih', 'Konversi DP Kredit'])],
             'photo_front' => ['required', 'image', 'max:4096'],
+            'photo_rear' => ['required', 'image', 'max:4096'],
             'photo_side' => ['required', 'image', 'max:4096'],
             'photo_speedometer' => ['required', 'image', 'max:4096'],
             'customer_name' => ['required', 'string', 'max:120'],
@@ -43,10 +44,15 @@ class StoreTradeInSubmissionRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'old_plate_number.required' => 'Plat nomor motor lama wajib diisi.',
+            'conditions.required' => 'Pilih minimal 1 kondisi motor lama Anda.',
+            'conditions.min' => 'Pilih minimal 1 kondisi motor lama Anda.',
             'photo_front.required' => 'Foto tampak depan motor lama wajib diunggah.',
+            'photo_rear.required' => 'Foto tampak belakang motor lama wajib diunggah.',
             'photo_side.required' => 'Foto tampak samping motor lama wajib diunggah.',
             'photo_speedometer.required' => 'Foto speedometer motor lama wajib diunggah.',
             'photo_front.image' => 'Foto tampak depan harus berupa file gambar (JPG/PNG/WebP).',
+            'photo_rear.image' => 'Foto tampak belakang harus berupa file gambar (JPG/PNG/WebP).',
             'photo_side.image' => 'Foto tampak samping harus berupa file gambar (JPG/PNG/WebP).',
             'photo_speedometer.image' => 'Foto speedometer harus berupa file gambar (JPG/PNG/WebP).',
         ];

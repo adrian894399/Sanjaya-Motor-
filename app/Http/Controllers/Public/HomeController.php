@@ -11,27 +11,26 @@ use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function index(Request $request): View
+    public function index(): View
     {
-        $filters = $this->extractFilters($request, defaultStatus: 'all');
         $banners = Banner::query()->active()->get();
 
-        $query = Motorcycle::query()->with('primaryPhoto')->filter($filters);
-        $this->applySorting($query, $filters['sort']);
+        $featuredMotorcycles = Motorcycle::query()
+            ->with('primaryPhoto')
+            ->ready()
+            ->orderByRaw('CASE WHEN highlight_badge IS NOT NULL THEN 0 ELSE 1 END')
+            ->latest()
+            ->orderByDesc('id')
+            ->take(4)
+            ->get();
 
         return view('public.home', [
             'banners' => $banners,
-            'motorcycles' => $query->paginate(8)->withQueryString(),
-            'filters' => $filters,
+            'featuredMotorcycles' => $featuredMotorcycles,
             'stats' => [
                 'ready_count' => Motorcycle::query()->ready()->count(),
                 'total_count' => Motorcycle::query()->count(),
             ],
-            'brandCounts' => $this->brandCounts(),
-            'styleCounts' => $this->styleCounts(readyOnly: true),
-            'brands' => Motorcycle::BRANDS,
-            'styles' => Motorcycle::STYLES,
-            'years' => $this->availableYears(),
         ]);
     }
 
@@ -174,9 +173,10 @@ class HomeController extends Controller
     /**
      * @return array<string, int>
      */
-    private function brandCounts(): array
+    private function brandCounts(bool $readyOnly = false): array
     {
         return Motorcycle::query()
+            ->when($readyOnly, fn (Builder $q) => $q->ready())
             ->selectRaw('brand, COUNT(*) as total')
             ->groupBy('brand')
             ->pluck('total', 'brand')

@@ -2,9 +2,7 @@
     $navItems = [
         ['label' => 'Beranda', 'route' => 'public.home', 'active' => request()->routeIs('public.home')],
         ['label' => 'Katalog Motor', 'route' => 'public.catalog', 'active' => request()->routeIs('public.catalog', 'public.motorcycle.*')],
-        ['label' => 'Jual Motor', 'route' => 'public.sell.index', 'active' => request()->routeIs('public.sell.*')],
-        ['label' => 'Tukar Tambah', 'route' => 'public.trade-in.index', 'active' => request()->routeIs('public.trade-in.*')],
-        ['label' => 'Info Kredit', 'route' => 'public.credit.index', 'active' => request()->routeIs('public.credit.*')],
+        ['label' => 'Jual & Tukar Tambah Motor', 'route' => 'public.sell.index', 'active' => request()->routeIs('public.sell.*', 'public.sell-tradein.*', 'public.trade-in.*')],
     ];
 @endphp
 

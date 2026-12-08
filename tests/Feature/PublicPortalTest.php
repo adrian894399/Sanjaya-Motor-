@@ -29,8 +29,13 @@ class PublicPortalTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('SANJAYA MOTOR')
-            ->assertSee('Sprint S 150 i-get ABS')
-            ->assertSee('Garansi Mesin 30 Hari');
+            ->assertSee('Unit Ready Pilihan Minggu Ini')
+            ->assertSee('Kenapa Pilih Sanjaya Motor?')
+            ->assertSee('Cek Unit &amp; Test Ride Langsung di Otista Bandung', false)
+            ->assertSee('maps.google.com/maps')
+            ->assertDontSee('Jelajahi Berdasarkan Merek')
+            ->assertDontSee('Kategori Tipe Motor')
+            ->assertDontSee('Terapkan Filter');
 
         $this->get('/katalog?brand=Honda&style=Matic&status=ready')
             ->assertOk()
@@ -97,52 +102,49 @@ class PublicPortalTest extends TestCase
         $this->assertSame($before + 1, $admin->fresh()->total_clicks);
     }
 
-    public function test_credit_page_shows_leasing_detail_modal_and_generates_kr_ticket(): void
+    public function test_info_kredit_is_removed_nav_merges_sell_tradein_and_sold_cards_are_red_static_without_price(): void
     {
-        $motor = Motorcycle::query()->ready()->firstOrFail();
-        $leasing = LeasingRule::query()->active()->firstOrFail();
+        $this->get('/info-kredit')->assertNotFound();
 
-        $this->get(route('public.credit.index'))
+        $this->get('/')
             ->assertOk()
-            ->assertSee('FIFGROUP')
-            ->assertSee('ADIRA Finance')
-            ->assertSee('ACC Kilat 1 Hari')
-            ->assertSee('leasing-detail-modal')
-            ->assertSee('Lihat Detail &amp; Kelebihan', false);
+            ->assertSee('Jual &amp; Tukar Tambah Motor', false)
+            ->assertDontSee('Info Kredit');
 
-        $response = $this->post(route('public.credit.store'), [
-            'target_motorcycle_id' => $motor->id,
-            'leasing_rule_id' => $leasing->id,
-            'dp_amount' => 4000000,
-            'tenor_months' => 23,
-            'customer_name' => 'Bambang Sutrisno',
-            'customer_wa' => '085612345678',
-            'customer_city' => 'Dago, Kota Bandung',
-            'occupation' => 'Karyawan Swasta',
-            'verification_method' => 'Datang ke Showroom',
-        ]);
-
-        $submission = Submission::query()->where('customer_name', 'Bambang Sutrisno')->firstOrFail();
-        $this->assertStringStartsWith('KR-', $submission->ticket_code);
-        $this->assertGreaterThan(0, $submission->payload_json['monthly_installment']);
-
-        $response->assertRedirect(route('public.ticket.show', $submission->ticket_code));
-        $this->get(route('public.ticket.show', $submission->ticket_code))
+        $this->get('/jual-tukar-tambah')
             ->assertOk()
-            ->assertSee('#'.$submission->ticket_code);
+            ->assertSee('Jual Motor (Cash Instan)')
+            ->assertSee('Tukar Tambah (Trade-In)')
+            ->assertDontSee('Titip Showroom (Konsinyasi)')
+            ->assertDontSee('Jual / Titip Motor');
+
+        $soldUnit = Motorcycle::query()->sold()->firstOrFail();
+        $soldPriceFormatted = 'Rp ' . number_format($soldUnit->price, 0, ',', '.');
+
+        $this->get('/katalog?status=sold')
+            ->assertOk()
+            ->assertSee($soldUnit->full_name)
+            ->assertSee('bg-red-600')
+            ->assertSee('UNIT TELAH TERJUAL')
+            ->assertDontSee('Lihat Arsip')
+            ->assertDontSee('Harga Terakhir')
+            ->assertDontSee($soldPriceFormatted);
     }
 
-    public function test_sell_and_trade_in_require_all_three_photos_and_render_visual_picker(): void
+    public function test_sell_and_trade_in_require_plate_conditions_and_three_photos_and_render_visual_picker(): void
     {
         Storage::fake('public');
 
         $this->get(route('public.sell.index'))
             ->assertOk()
-            ->assertSee('Cash Instan')
-            ->assertSee('Wajib diisi semua')
+            ->assertSee('Jual Motor (Cash Instan)')
+            ->assertSee('Foto Tampak Belakang *')
+            ->assertSee('Foto Speedometer *')
+            ->assertSee('Wajib diisi semua 4 foto')
+            ->assertDontSee('Titip Showroom (Konsinyasi)')
             ->assertDontSee('Estimasi Taksiran Hybrid');
 
-        // Missing photos must fail validation on Sell
+        // Missing plate, conditions, and photos must fail validation on Sell
         $this->post(route('public.sell.store'), [
             'scheme' => 'sell',
             'brand' => 'Honda',
@@ -152,9 +154,9 @@ class PublicPortalTest extends TestCase
             'customer_name' => 'Tanpa Foto',
             'customer_wa' => '081398765432',
             'customer_city' => 'Bandung',
-        ])->assertSessionHasErrors(['photo_front', 'photo_side', 'photo_speedometer']);
+        ])->assertSessionHasErrors(['plate_number', 'conditions', 'photo_front', 'photo_rear', 'photo_side', 'photo_speedometer']);
 
-        // Valid Sell submission with 3 required photos
+        // Valid Sell submission with required plate, conditions, and 4 photos
         $sellRes = $this->post(route('public.sell.store'), [
             'scheme' => 'sell',
             'brand' => 'Honda',
@@ -167,6 +169,7 @@ class PublicPortalTest extends TestCase
             'customer_wa' => '081398765432',
             'customer_city' => 'Setiabudi, Bandung',
             'photo_front' => UploadedFile::fake()->image('front.jpg', 640, 480),
+            'photo_rear' => UploadedFile::fake()->image('rear.jpg', 640, 480),
             'photo_side' => UploadedFile::fake()->image('side.jpg', 640, 480),
             'photo_speedometer' => UploadedFile::fake()->image('speedo.jpg', 640, 480),
         ]);
@@ -174,19 +177,22 @@ class PublicPortalTest extends TestCase
         $sellSub = Submission::query()->where('customer_name', 'Cecep Supriatna')->firstOrFail();
         $this->assertStringStartsWith('JM-', $sellSub->ticket_code);
         $this->assertNull($sellSub->estimated_value);
-        $this->assertCount(3, $sellSub->payload_json['photos'] ?? []);
+        $this->assertCount(4, $sellSub->payload_json['photos'] ?? []);
         $sellRes->assertRedirect(route('public.ticket.show', $sellSub->ticket_code));
 
-        // Trade-In renders visual motor picker modal instead of plain select
+        // Trade-In renders visual motor picker modal & 2 navigation cards
         $targetMotor = Motorcycle::query()->ready()->firstOrFail();
         $this->get(route('public.trade-in.index'))
             ->assertOk()
-            ->assertSee('Tukar Tambah')
+            ->assertSee('Tukar Tambah (Trade-In)')
+            ->assertSee('Jual Motor (Cash Instan)')
             ->assertSee('tradein-motor-modal')
-            ->assertSee('Wajib diisi semua')
+            ->assertSee('Foto Tampak Belakang *')
+            ->assertSee('Foto Speedometer *')
+            ->assertSee('Wajib diisi semua 4 foto')
             ->assertDontSee('Estimasi Selisih Tukar Tambah');
 
-        // Missing photos must fail validation on Trade-In
+        // Missing plate, conditions, and photos must fail validation on Trade-In
         $this->post(route('public.trade-in.store'), [
             'target_motorcycle_id' => $targetMotor->id,
             'old_brand' => 'Honda',
@@ -197,21 +203,23 @@ class PublicPortalTest extends TestCase
             'customer_name' => 'Tanpa Foto TT',
             'customer_wa' => '087811223344',
             'customer_city' => 'Cimahi',
-        ])->assertSessionHasErrors(['photo_front', 'photo_side', 'photo_speedometer']);
+        ])->assertSessionHasErrors(['old_plate_number', 'conditions', 'photo_front', 'photo_rear', 'photo_side', 'photo_speedometer']);
 
-        // Valid Trade-In submission with 3 required photos
+        // Valid Trade-In submission with required plate, conditions, and 4 photos
         $tiRes = $this->post(route('public.trade-in.store'), [
             'target_motorcycle_id' => $targetMotor->id,
             'old_brand' => 'Honda',
             'old_model' => 'Beat CBS / Street',
             'old_year' => 2021,
             'old_mileage' => 15000,
+            'old_plate_number' => 'D 9876 ZZZ',
             'conditions' => ['Body Mulus Terawat'],
             'trade_in_payment' => 'Konversi DP Kredit',
             'customer_name' => 'Dewi Anggraeni',
             'customer_wa' => '087811223344',
             'customer_city' => 'Cimahi',
             'photo_front' => UploadedFile::fake()->image('ti-front.jpg', 640, 480),
+            'photo_rear' => UploadedFile::fake()->image('ti-rear.jpg', 640, 480),
             'photo_side' => UploadedFile::fake()->image('ti-side.jpg', 640, 480),
             'photo_speedometer' => UploadedFile::fake()->image('ti-speedo.jpg', 640, 480),
         ]);
@@ -219,7 +227,7 @@ class PublicPortalTest extends TestCase
         $tiSub = Submission::query()->where('customer_name', 'Dewi Anggraeni')->firstOrFail();
         $this->assertStringStartsWith('TT-', $tiSub->ticket_code);
         $this->assertNull($tiSub->estimated_value);
-        $this->assertCount(3, $tiSub->payload_json['photos'] ?? []);
+        $this->assertCount(4, $tiSub->payload_json['photos'] ?? []);
         $tiRes->assertRedirect(route('public.ticket.show', $tiSub->ticket_code));
     }
 }

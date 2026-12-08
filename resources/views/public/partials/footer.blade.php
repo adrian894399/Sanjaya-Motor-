@@ -38,8 +38,7 @@
                 <h3 class="text-sm font-extrabold text-ink mb-3">Layanan Pembeli</h3>
                 <ul class="space-y-2 text-xs sm:text-sm text-muted">
                     <li><a href="{{ route('public.catalog') }}" class="hover:text-navy font-medium transition">Katalog Motor Ready</a></li>
-                    <li><a href="{{ route('public.credit.index') }}" class="hover:text-navy font-medium transition">Simulasi Kredit Cicilan Ringan</a></li>
-                    <li><a href="{{ route('public.sell.index') }}" class="hover:text-navy font-medium transition">Jasa Titip Jual & Cash Instan</a></li>
+                    <li><a href="{{ route('public.sell.index') }}" class="hover:text-navy font-medium transition">Jual &amp; Tukar Tambah Motor</a></li>
                     <li><a href="{{ route('public.trade-in.index') }}" class="hover:text-navy font-medium transition">Tukar Tambah (Trade-In)</a></li>
                 </ul>
             </div>

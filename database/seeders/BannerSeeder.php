@@ -28,18 +28,18 @@ class BannerSeeder extends Seeder
                 'sort_order' => 1,
             ],
             [
-                'title' => 'Simulasi Kredit Transparan 4 Mitra Leasing Resmi',
-                'subtitle' => 'Bandingkan langsung cicilan FIFGROUP, ADIRA, WOM, dan OTO Finance mulai DP ringan proses cepat.',
+                'title' => 'Garansi Mesin 30 Hari & Surat Lengkap 100% Asli',
+                'subtitle' => 'Setiap unit motor bekas telah lulus inspeksi 50 titik mekanik showroom dengan jaminan BPKB & STNK asli bebas sengketa.',
                 'image_path' => file_exists(public_path('images/banners/banner-kredit.jpg'))
                     ? 'images/banners/banner-kredit.jpg'
                     : PlaceholderAssetGenerator::ensureBannerImage(
                         'banners/banner-kredit.svg',
-                        'KREDIT MUDAH & CEPAT',
-                        'Bandingkan 4 Leasing Sekaligus',
+                        'GARANSI MESIN 30 HARI',
+                        'Inspeksi 50 Titik & Surat Resmi',
                         '#1D4ED8'
                     ),
-                'cta_text' => 'Hitung Simulasi Kredit',
-                'cta_link' => '/info-kredit',
+                'cta_text' => 'Jelajahi Katalog Motor',
+                'cta_link' => '/katalog',
                 'is_active' => true,
                 'sort_order' => 2,
             ],

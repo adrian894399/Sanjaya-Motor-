@@ -1,6 +1,6 @@
 {{-- Modal Preview Foto Upload Pelanggan --}}
 <div id="submission-photos-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-xs">
-    <div class="bg-surface w-full max-w-3xl max-h-[90vh] rounded-[14px] border border-line shadow-2xl overflow-hidden flex flex-col">
+    <div class="bg-surface w-full max-w-4xl max-h-[90vh] rounded-[14px] border border-line shadow-2xl overflow-hidden flex flex-col">
         <div class="bg-navy px-5 py-4 flex items-center justify-between text-white shrink-0">
             <div>
                 <p id="sub-photos-ticket" class="text-[11px] font-bold uppercase tracking-wider text-gold">#TIKET</p>
@@ -10,7 +10,7 @@
         </div>
 
         <div class="flex-1 min-h-0 overflow-y-auto p-5">
-            <div id="sub-photos-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+            <div id="sub-photos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
         </div>
 
         <div class="px-5 py-3.5 bg-canvas border-t border-line flex justify-end shrink-0">

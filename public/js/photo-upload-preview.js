@@ -112,8 +112,41 @@
         });
     };
 
+    const initRequiredCheckboxGroups = () => {
+        document.querySelectorAll('[data-required-checkbox-group]').forEach((group) => {
+            const form = group.closest('form');
+            const checkboxes = () => Array.from(group.querySelectorAll('input[type="checkbox"]'));
+            if (!form) return;
+
+            const clearError = () => {
+                group.classList.remove('border-red-500', 'bg-red-50/40', 'p-3.5');
+                group.querySelector('[data-checkbox-error]')?.remove();
+            };
+
+            checkboxes().forEach((cb) => cb.addEventListener('change', () => {
+                if (checkboxes().some((c) => c.checked)) clearError();
+            }));
+
+            form.addEventListener('submit', (e) => {
+                if (!checkboxes().some((c) => c.checked)) {
+                    e.preventDefault();
+                    group.classList.add('border-red-500', 'bg-red-50/40', 'p-3.5');
+                    if (!group.querySelector('[data-checkbox-error]')) {
+                        const msg = document.createElement('p');
+                        msg.dataset.checkboxError = '1';
+                        msg.className = 'mt-1.5 text-xs font-semibold text-red-600';
+                        msg.textContent = 'Pilih minimal 1 kondisi unit sebelum mengirim.';
+                        group.appendChild(msg);
+                    }
+                    group.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        });
+    };
+
     document.addEventListener('DOMContentLoaded', () => {
         initSingleSlots();
         initMultiPreview();
+        initRequiredCheckboxGroups();
     });
 })();

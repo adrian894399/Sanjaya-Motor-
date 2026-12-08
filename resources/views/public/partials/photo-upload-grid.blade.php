@@ -1,6 +1,7 @@
 @php
     $slots = [
         ['name' => 'photo_front', 'label' => 'Foto Tampak Depan *', 'hint' => 'Terlihat lampu depan & body depan'],
+        ['name' => 'photo_rear', 'label' => 'Foto Tampak Belakang *', 'hint' => 'Terlihat lampu belakang & plat nomor'],
         ['name' => 'photo_side', 'label' => 'Foto Tampak Samping *', 'hint' => 'Terlihat sisi kiri/kanan utuh'],
         ['name' => 'photo_speedometer', 'label' => 'Foto Speedometer *', 'hint' => 'Terlihat jelas angka kilometer (KM)'],
     ];
@@ -8,11 +9,11 @@
 
 <div class="space-y-2.5">
     <div>
-        <p class="text-xs font-extrabold text-ink">Upload Foto Unit <span class="text-cta">(Wajib diisi semua • Maks. 4MB/foto)</span></p>
+        <p class="text-xs font-extrabold text-ink">Upload Foto Unit <span class="text-cta">(Wajib diisi semua 4 foto • Maks. 4MB/foto)</span></p>
         <p class="text-[11px] text-muted mt-0.5">Preview foto langsung muncul setelah dipilih — Anda dapat klik <strong>Ganti Foto</strong> atau <strong>Hapus</strong> jika salah pilih.</p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         @foreach ($slots as $slot)
             <div data-photo-slot class="relative rounded-[10px] border {{ $errors->has($slot['name']) ? 'border-red-400 bg-red-50/40' : 'border-line bg-canvas' }} p-3 flex flex-col justify-between gap-2.5">
                 <div>

@@ -1,19 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Tukar Tambah Motor (Trade-In) — SANJAYA MOTOR Bandung')
+@section('title', 'Jual & Tukar Tambah Motor (Trade-In) — SANJAYA MOTOR Bandung')
 
 @section('content')
-    <section class="bg-navy text-white py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <span class="inline-block px-3 py-1 rounded-full bg-gold text-gold-ink text-xs font-extrabold uppercase">Upgrade Unit Lebih Mudah</span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">Tukar Tambah (Trade-In) Motor Bekas</h1>
-            <p class="text-sm text-blue-100 mt-1 max-w-2xl">
-                Masukkan data motor lama Anda dan pilih unit ready incaran di Sanjaya Motor Bandung. Tim appraisal kami siap membantu penilaian transparan di showroom.
-            </p>
-        </div>
-    </section>
+    @include('public.partials.sell-tradein-tabs', ['activeTab' => 'trade-in'])
 
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+    <div id="tradein-form-section" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
         @if ($errors->any())
             <div class="mb-5 p-4 rounded-[12px] bg-red-50 border border-red-200 text-red-800 text-sm">
                 <p class="font-bold">Periksa kembali data tukar tambah Anda:</p>
@@ -65,13 +57,13 @@
                         <input type="number" name="old_mileage" value="{{ old('old_mileage', 15000) }}" min="0" required class="w-full h-10 px-3 text-sm bg-canvas border border-line rounded-[8px]">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-ink mb-1">Plat Nomor (Opsional)</label>
-                        <input type="text" name="old_plate_number" value="{{ old('old_plate_number') }}" placeholder="Contoh: D 5120 KBA" class="w-full h-10 px-3 text-sm bg-canvas border border-line rounded-[8px]">
+                        <label class="block text-xs font-bold text-ink mb-1">Plat Nomor *</label>
+                        <input type="text" name="old_plate_number" value="{{ old('old_plate_number') }}" required placeholder="Contoh: D 5120 KBA" class="w-full h-10 px-3 text-sm bg-canvas border border-line rounded-[8px]">
                     </div>
                 </div>
 
-                <div>
-                    <p class="text-xs font-bold text-ink mb-2">Kondisi Motor Lama (Opsional)</p>
+                <div data-required-checkbox-group class="p-3.5 rounded-[10px] border {{ $errors->has('conditions') ? 'border-red-400 bg-red-50/40' : 'border-transparent p-0' }}">
+                    <p class="text-xs font-bold text-ink mb-2">Kondisi Motor Lama * <span class="text-cta font-semibold">(Wajib pilih minimal 1)</span></p>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                         @foreach ($conditionOptions as $cond)
                             <label class="flex items-start gap-2.5 p-3 rounded-[8px] bg-canvas border border-line hover:border-navy cursor-pointer">
@@ -80,6 +72,9 @@
                             </label>
                         @endforeach
                     </div>
+                    @error('conditions')
+                        <p class="mt-1.5 text-xs font-semibold text-red-600">{{ $message }}</p>
+                    @enderror
                 </div>
             </div>
 
@@ -135,7 +130,7 @@
                             <input type="radio" name="trade_in_payment" value="Konversi DP Kredit" @checked(old('trade_in_payment') === 'Konversi DP Kredit') class="accent-[#EA580C]">
                             <div>
                                 <p class="text-xs font-extrabold text-ink">Konversi DP Kredit</p>
-                                <p class="text-[11px] text-muted">Motor lama jadi DP via 4 Leasing</p>
+                                <p class="text-[11px] text-muted">Motor lama jadi DP pengajuan kredit</p>
                             </div>
                         </label>
                     </div>

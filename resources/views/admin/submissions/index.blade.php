@@ -5,7 +5,7 @@
 @section('content')
     @php
         $tabs = [
-            'sell' => ['label' => 'Pengajuan Jual / Titip Motor', 'count' => $counts['sell']],
+            'sell' => ['label' => 'Pengajuan Jual Motor', 'count' => $counts['sell']],
             'trade_in' => ['label' => 'Pengajuan Tukar Tambah', 'count' => $counts['trade_in']],
             'credit' => ['label' => 'Pengajuan Kredit', 'count' => $counts['credit']],
             'bookings' => ['label' => 'Jadwal Cek Unit', 'count' => $counts['bookings']],
@@ -15,6 +15,12 @@
             'contacted' => 'Sudah Dihubungi',
             'inspection_scheduled' => 'Jadwal Inspeksi',
             'deal' => 'Deal / Selesai',
+            'rejected' => 'Dibatalkan',
+        ];
+        $editableStatuses = [
+            'pending' => 'Menunggu',
+            'contacted' => 'Sudah Dihubungi',
+            'inspection_scheduled' => 'Jadwal Inspeksi',
             'rejected' => 'Dibatalkan',
         ];
         $bookingStatuses = [
@@ -31,9 +37,11 @@
         ];
         $photoLabels = [
             'front' => 'Tampak Depan',
+            'rear' => 'Tampak Belakang',
             'side' => 'Tampak Samping',
             'speedometer' => 'Speedometer',
         ];
+        $isInvoiceTab = in_array($tab, ['sell', 'trade_in'], true);
     @endphp
 
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -143,6 +151,7 @@
                                 $unitSummary = $tab === 'trade_in'
                                     ? trim(($p['old_brand'] ?? '') . ' ' . ($p['old_model'] ?? '')) . ' (' . ($p['old_year'] ?? '-') . ')'
                                     : trim(($p['brand'] ?? '') . ' ' . ($p['model'] ?? '')) . ' (' . ($p['year'] ?? '-') . ')';
+                                $isDealt = $sub->status === \App\Models\Submission::STATUS_DEAL || $sub->transaction !== null;
                             @endphp
                             <tr class="hover:bg-canvas/70">
                                 <td class="px-4 py-3">
@@ -179,15 +188,21 @@
                                     @endif
                                 </td>
                                 <td class="px-4 py-3">
-                                    <form action="{{ route('admin.submissions.status', $sub) }}" method="POST">
-                                        @csrf
-                                        @method('PATCH')
-                                        <select name="status" onchange="this.form.submit()" class="h-8 px-2 text-xs font-bold bg-canvas border border-line rounded-[6px]">
-                                            @foreach ($statuses as $stKey => $stLabel)
-                                                <option value="{{ $stKey }}" @selected($sub->status === $stKey)>{{ $stLabel }}</option>
-                                            @endforeach
-                                        </select>
-                                    </form>
+                                    @if ($isInvoiceTab && $isDealt)
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 text-ready text-xs font-extrabold whitespace-nowrap">
+                                            &#10003; Deal / Selesai
+                                        </span>
+                                    @else
+                                        <form action="{{ route('admin.submissions.status', $sub) }}" method="POST">
+                                            @csrf
+                                            @method('PATCH')
+                                            <select name="status" onchange="this.form.submit()" class="h-8 px-2 text-xs font-bold bg-canvas border border-line rounded-[6px]">
+                                                @foreach ($isInvoiceTab ? $editableStatuses : $statuses as $stKey => $stLabel)
+                                                    <option value="{{ $stKey }}" @selected($sub->status === $stKey)>{{ $stLabel }}</option>
+                                                @endforeach
+                                            </select>
+                                        </form>
+                                    @endif
                                 </td>
                                 <td class="px-4 py-3 text-right">
                                     <div class="inline-flex items-center justify-end gap-1.5 flex-wrap">
@@ -197,7 +212,7 @@
                                                 data-open-photos-modal
                                                 data-ticket="#{{ $sub->ticket_code }}"
                                                 data-unit="{{ $unitSummary }}"
-                                                data-photos="{{ e(json_encode($photoItems)) }}"
+                                                data-photos="{{ json_encode($photoItems, JSON_UNESCAPED_SLASHES) }}"
                                                 class="px-2.5 py-1.5 rounded-[6px] bg-navy-light text-navy hover:bg-navy hover:text-white text-xs font-bold cursor-pointer transition"
                                             >
                                                 Foto ({{ count($photoItems) }})
@@ -208,24 +223,29 @@
                                             Follow Up WA
                                         </a>
 
-                                        @if ($tab === 'sell')
+                                        @if ($isInvoiceTab)
                                             @if ($sub->transaction)
                                                 <a href="{{ route('admin.transactions.invoice', $sub->transaction) }}" class="px-2.5 py-1.5 rounded-[6px] bg-navy text-white text-xs font-bold">
-                                                    Faktur Beli
+                                                    {{ $tab === 'trade_in' ? 'Faktur Tukar Tambah' : 'Faktur Beli' }}
                                                 </a>
                                             @else
                                                 <button
                                                     type="button"
                                                     data-open-purchase-modal
+                                                    data-sub-type="{{ $sub->type }}"
                                                     data-purchase-action="{{ route('admin.submissions.purchase', $sub) }}"
                                                     data-ticket="#{{ $sub->ticket_code }}"
+                                                    data-unit-label="{{ $unitSummary }}"
+                                                    data-target-unit="{{ $sub->targetMotorcycle?->full_name ?? '' }}"
+                                                    data-target-price="{{ $sub->targetMotorcycle?->price ?? ($p['target_unit_price'] ?? 0) }}"
+                                                    data-tradein-payment="{{ $p['trade_in_payment'] ?? '' }}"
                                                     data-party-name="{{ $sub->customer_name }}"
                                                     data-party-wa="{{ $sub->customer_wa }}"
                                                     data-party-city="{{ $sub->customer_city }}"
                                                     data-est-price="{{ $sub->estimated_value ?? 15000000 }}"
                                                     class="px-2.5 py-1.5 rounded-[6px] bg-cta text-white text-xs font-bold cursor-pointer"
                                                 >
-                                                    Deal &amp; Faktur Beli
+                                                    {{ $tab === 'trade_in' ? 'Deal & Cetak Faktur' : 'Deal & Faktur Beli' }}
                                                 </button>
                                             @endif
                                         @endif

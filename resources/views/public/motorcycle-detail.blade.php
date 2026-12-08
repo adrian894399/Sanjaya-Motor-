@@ -169,7 +169,7 @@
                                 data-wa-context="{{ $waMessage }}"
                                 class="w-full py-3 px-4 rounded-[8px] bg-whatsapp hover:bg-ready text-white text-sm font-extrabold shadow-xs transition cursor-pointer"
                             >
-                                Tanya Unit / Simulasi Kredit via WA
+                                Tanya Unit / Negosiasi via WA
                             </button>
 
                             <button
@@ -180,20 +180,12 @@
                                 Jadwalkan Cek Unit di Showroom
                             </button>
 
-                            <div class="grid grid-cols-2 gap-2.5 pt-1">
-                                <a
-                                    href="{{ route('public.credit.index', ['motor' => $motorcycle->id]) }}"
-                                    class="py-2.5 px-3 rounded-[8px] border border-cta text-cta hover:bg-cta-soft text-center text-xs font-bold transition"
-                                >
-                                    Hitung Kredit
-                                </a>
-                                <a
-                                    href="{{ route('public.trade-in.index', ['motor' => $motorcycle->id]) }}"
-                                    class="py-2.5 px-3 rounded-[8px] border border-navy text-navy hover:bg-navy-light text-center text-xs font-bold transition"
-                                >
-                                    Tukar Tambah
-                                </a>
-                            </div>
+                            <a
+                                href="{{ route('public.trade-in.index', ['motor' => $motorcycle->id]) }}"
+                                class="block w-full py-2.5 px-3 rounded-[8px] border border-navy text-navy hover:bg-navy-light text-center text-xs font-bold transition"
+                            >
+                                Ajukan Tukar Tambah ke Unit Ini
+                            </a>
                         </div>
                     @else
                         <div class="p-3.5 rounded-[8px] bg-slate-100 border border-line text-center">

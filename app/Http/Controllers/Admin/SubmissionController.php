@@ -97,14 +97,31 @@ class SubmissionController extends Controller
 
     public function updateStatus(Request $request, Submission $submission): RedirectResponse
     {
+        $requiresInvoiceForDeal = in_array($submission->type, [
+            Submission::TYPE_SELL,
+            Submission::TYPE_CONSIGNMENT,
+            Submission::TYPE_TRADE_IN,
+        ], true);
+
+        if ($requiresInvoiceForDeal && ($submission->status === Submission::STATUS_DEAL || $submission->transaction()->exists())) {
+            return back()->withErrors([
+                'status' => "Tiket #{$submission->ticket_code} sudah berstatus Deal / Selesai melalui Faktur dan tidak dapat diubah manual.",
+            ]);
+        }
+
+        $allowedStatuses = [
+            Submission::STATUS_PENDING,
+            Submission::STATUS_CONTACTED,
+            Submission::STATUS_INSPECTION,
+            Submission::STATUS_REJECTED,
+        ];
+
+        if (! $requiresInvoiceForDeal) {
+            $allowedStatuses[] = Submission::STATUS_DEAL;
+        }
+
         $validated = $request->validate([
-            'status' => ['required', Rule::in([
-                Submission::STATUS_PENDING,
-                Submission::STATUS_CONTACTED,
-                Submission::STATUS_INSPECTION,
-                Submission::STATUS_DEAL,
-                Submission::STATUS_REJECTED,
-            ])],
+            'status' => ['required', Rule::in($allowedStatuses)],
         ]);
 
         $submission->update([
@@ -120,15 +137,29 @@ class SubmissionController extends Controller
         Submission $submission,
         TransactionService $transactionService
     ): RedirectResponse {
+        abort_unless(in_array($submission->type, [
+            Submission::TYPE_SELL,
+            Submission::TYPE_CONSIGNMENT,
+            Submission::TYPE_TRADE_IN,
+        ], true), 422, 'Jenis pengajuan ini tidak menggunakan faktur pembelian / tukar tambah.');
+
+        if ($submission->transaction) {
+            return redirect()
+                ->route('admin.transactions.invoice', $submission->transaction)
+                ->with('success', "Faktur {$submission->transaction->invoice_number} sudah tersedia untuk tiket #{$submission->ticket_code}.");
+        }
+
         $transaction = $transactionService->recordPurchaseFromSubmission(
             $submission,
             $request->validated(),
             $request->user()
         );
 
+        $kindLabel = $submission->type === Submission::TYPE_TRADE_IN ? 'tukar tambah' : 'pembelian';
+
         return redirect()
             ->route('admin.transactions.invoice', $transaction)
-            ->with('success', "Transaksi pembelian tiket #{$submission->ticket_code} tercatat. Faktur {$transaction->invoice_number} siap dicetak.");
+            ->with('success', "Transaksi {$kindLabel} tiket #{$submission->ticket_code} tercatat (status otomatis Deal / Selesai). Faktur {$transaction->invoice_number} siap dicetak.");
     }
 
     public function updateBookingStatus(Request $request, InspectionBooking $booking): RedirectResponse

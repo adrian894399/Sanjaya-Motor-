@@ -22,7 +22,7 @@ class StorePurchaseTransactionRequest extends FormRequest
             'party_nik' => ['required', 'digits:16'],
             'party_wa' => ['required', 'string', 'min:9', 'max:25'],
             'party_address' => ['required', 'string', 'max:500'],
-            'payment_method' => ['required', Rule::in(['cash', 'transfer'])],
+            'payment_method' => ['required', Rule::in(['cash', 'transfer', 'trade_in'])],
             'final_price' => ['required', 'integer', 'min:1000000'],
             'bank_account_info' => ['nullable', 'string', 'max:200'],
             'document_checklist' => ['nullable', 'array'],
