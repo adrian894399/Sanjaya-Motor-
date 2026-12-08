@@ -33,6 +33,8 @@ class Banner extends Model
         return $query->where('is_active', true)->orderBy('sort_order');
     }
 
+    public const VIDEO_EXTENSIONS = ['mp4', 'webm', 'mov', 'm4v', 'ogv'];
+
     public function getImageUrlAttribute(): string
     {
         if (str_starts_with($this->image_path, 'http://') || str_starts_with($this->image_path, 'https://')) {
@@ -44,5 +46,13 @@ class Banner extends Model
         }
 
         return asset('storage/' . ltrim($this->image_path, '/'));
+    }
+
+    public function getIsVideoAttribute(): bool
+    {
+        $path = (string) parse_url($this->image_path, PHP_URL_PATH);
+        $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+
+        return in_array($ext, self::VIDEO_EXTENSIONS, true);
     }
 }

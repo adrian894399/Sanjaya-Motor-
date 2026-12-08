@@ -23,9 +23,14 @@ class ShowroomController extends Controller
     public function storeBanner(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'title' => ['required', 'string', 'max:150'],
+            'title' => ['nullable', 'string', 'max:150'],
             'subtitle' => ['nullable', 'string', 'max:255'],
-            'image' => ['required', 'image', 'max:4096'],
+            'image' => [
+                'required',
+                'file',
+                'mimetypes:image/jpeg,image/png,image/webp,image/gif,image/svg+xml,video/mp4,video/webm,video/quicktime',
+                'max:51200',
+            ],
             'cta_text' => ['nullable', 'string', 'max:60'],
             'cta_link' => ['nullable', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:1', 'max:99'],
@@ -33,13 +38,19 @@ class ShowroomController extends Controller
         ]);
 
         $path = $request->file('image')->store('banners', 'public');
+        $ctaText = filled($data['cta_text'] ?? null) ? trim((string) $data['cta_text']) : null;
+        $ctaLink = filled($data['cta_link'] ?? null) ? trim((string) $data['cta_link']) : null;
+
+        if ($ctaText !== null && $ctaLink === null) {
+            $ctaLink = '/katalog';
+        }
 
         Banner::query()->create([
-            'title' => $data['title'],
-            'subtitle' => $data['subtitle'] ?? null,
+            'title' => filled($data['title'] ?? null) ? trim((string) $data['title']) : null,
+            'subtitle' => filled($data['subtitle'] ?? null) ? trim((string) $data['subtitle']) : null,
             'image_path' => $path,
-            'cta_text' => $data['cta_text'] ?? 'Lihat Katalog',
-            'cta_link' => $data['cta_link'] ?? '/katalog',
+            'cta_text' => $ctaText,
+            'cta_link' => $ctaLink,
             'sort_order' => (int) ($data['sort_order'] ?? ((int) Banner::query()->max('sort_order') + 1)),
             'is_active' => $request->boolean('is_active', true),
         ]);

@@ -18,9 +18,43 @@
 
         const slides = Array.from(slider.querySelectorAll('[data-hero-slide]'));
         const dots = Array.from(slider.querySelectorAll('[data-hero-dot]'));
-        if (slides.length <= 1) return;
+        if (slides.length === 0) return;
+
+        // Wire mute/unmute buttons for video slides
+        slides.forEach((slide) => {
+            const video = slide.querySelector('[data-hero-video]');
+            const muteBtn = slide.querySelector('[data-hero-mute]');
+            const label = muteBtn?.querySelector('[data-mute-label]');
+            if (!video || !muteBtn) return;
+
+            muteBtn.addEventListener('click', () => {
+                video.muted = !video.muted;
+                if (label) {
+                    label.textContent = video.muted ? 'Suara Mati' : 'Suara Aktif';
+                }
+                muteBtn.setAttribute('aria-label', video.muted ? 'Aktifkan suara video' : 'Bisukan video');
+            });
+        });
+
+        const syncVideos = (activeIdx) => {
+            slides.forEach((slide, idx) => {
+                const video = slide.querySelector('[data-hero-video]');
+                if (!video) return;
+                if (idx === activeIdx) {
+                    video.play().catch(() => {});
+                } else {
+                    video.pause();
+                }
+            });
+        };
+
+        if (slides.length <= 1) {
+            syncVideos(0);
+            return;
+        }
 
         let activeIndex = 0;
+        let autoTimer = null;
 
         const goTo = (index) => {
             activeIndex = (index + slides.length) % slides.length;
@@ -30,19 +64,51 @@
             });
             dots.forEach((dot, idx) => {
                 dot.classList.toggle('w-7', idx === activeIndex);
-                dot.classList.toggle('bg-gold', idx === activeIndex);
+                dot.classList.toggle('bg-navy', idx === activeIndex);
                 dot.classList.toggle('w-2', idx !== activeIndex);
-                dot.classList.toggle('bg-white/50', idx !== activeIndex);
+                dot.classList.toggle('bg-slate-300', idx !== activeIndex);
             });
+            syncVideos(activeIndex);
         };
 
-        slider.querySelector('[data-hero-prev]')?.addEventListener('click', () => goTo(activeIndex - 1));
-        slider.querySelector('[data-hero-next]')?.addEventListener('click', () => goTo(activeIndex + 1));
-        dots.forEach((dot) => {
-            dot.addEventListener('click', () => goTo(Number(dot.dataset.heroDot || 0)));
+        const startAuto = () => {
+            if (autoTimer) window.clearInterval(autoTimer);
+            autoTimer = window.setInterval(() => goTo(activeIndex + 1), 7000);
+        };
+
+        const stopAuto = () => {
+            if (autoTimer) {
+                window.clearInterval(autoTimer);
+                autoTimer = null;
+            }
+        };
+
+        slider.querySelectorAll('[data-hero-prev]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                goTo(activeIndex - 1);
+                startAuto();
+            });
         });
 
-        window.setInterval(() => goTo(activeIndex + 1), 6500);
+        slider.querySelectorAll('[data-hero-next]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                goTo(activeIndex + 1);
+                startAuto();
+            });
+        });
+
+        dots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+                goTo(Number(dot.dataset.heroDot || 0));
+                startAuto();
+            });
+        });
+
+        slider.addEventListener('mouseenter', stopAuto);
+        slider.addEventListener('mouseleave', startAuto);
+
+        syncVideos(0);
+        startAuto();
     };
 
     const initSmartBack = () => {

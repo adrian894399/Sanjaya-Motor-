@@ -21,7 +21,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h2 class="text-base font-extrabold text-[#0B1C30]">Slider Banner Halaman Utama</h2>
-                        <p class="text-xs text-muted">Banner aktif akan tampil otomatis di Hero Promo Slider beranda pembeli.</p>
+                        <p class="text-xs text-muted">Mendukung banner foto landscape (1920&times;860) maupun video promosi (MP4/WEBM).</p>
                     </div>
                     <button type="button" data-open-modal="upload-banner-modal" class="px-4 py-2 rounded-[8px] bg-cta hover:bg-cta-hover text-white text-xs font-extrabold cursor-pointer">
                         + Upload Banner Baru
@@ -38,24 +38,46 @@
                         <p class="text-base font-extrabold text-cta mt-0.5">{{ $banners->where('is_active', true)->count() }} Tayang</p>
                     </div>
                     <div class="p-3 rounded-[8px] bg-canvas border border-line">
-                        <p class="text-[10px] font-bold uppercase text-muted">Rasio Standar</p>
-                        <p class="text-base font-extrabold text-navy mt-0.5">16 : 9</p>
+                        <p class="text-[10px] font-bold uppercase text-muted">Format Banner</p>
+                        <p class="text-base font-extrabold text-navy mt-0.5">Foto &amp; Video</p>
                     </div>
                 </div>
 
                 <div class="space-y-3">
                     @forelse ($banners as $banner)
                         <div class="p-3.5 rounded-[10px] border border-line bg-canvas/50 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-                            <img src="{{ $banner->image_url }}" alt="{{ $banner->title }}" class="w-full sm:w-40 h-24 rounded-[8px] object-cover bg-slate-200 shrink-0">
+                            <div class="w-full sm:w-44 aspect-[1920/860] rounded-[8px] overflow-hidden bg-slate-900 border border-line flex items-center justify-center shrink-0 relative">
+                                @if ($banner->is_video)
+                                    <video src="{{ $banner->image_url }}" muted playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                                    <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-slate-950/80 text-white text-[9px] font-extrabold tracking-wider">VIDEO</span>
+                                @else
+                                    <img src="{{ $banner->image_url }}" alt="{{ $banner->title ?: 'Banner Promo #' . $banner->sort_order }}" class="w-full h-full object-cover">
+                                @endif
+                            </div>
                             <div class="flex-1 min-w-0 space-y-1">
-                                <div class="flex items-center gap-2">
+                                <div class="flex flex-wrap items-center gap-2">
                                     <span class="px-2 py-0.5 rounded bg-navy-light text-navy text-[10px] font-extrabold">Urutan #{{ $banner->sort_order }}</span>
                                     <span class="px-2 py-0.5 rounded text-[10px] font-extrabold {{ $banner->is_active ? 'bg-emerald-100 text-ready' : 'bg-slate-200 text-sold' }}">
                                         {{ $banner->is_active ? 'Aktif' : 'Nonaktif' }}
                                     </span>
                                 </div>
-                                <p class="text-sm font-bold text-ink truncate">{{ $banner->title }}</p>
-                                <p class="text-xs text-muted line-clamp-1">{{ $banner->subtitle }}</p>
+                                <p class="text-sm font-bold text-ink truncate">
+                                    {{ $banner->title ?: 'Banner Promo #' . $banner->sort_order }}
+                                </p>
+                                @if ($banner->cta_text)
+                                    <p class="text-xs text-muted truncate">
+                                        Tombol CTA: <span class="font-semibold text-ink">{{ $banner->cta_text }}</span>
+                                        @if ($banner->cta_link)
+                                            &rarr; <span class="font-mono text-[11px]">{{ $banner->cta_link }}</span>
+                                        @endif
+                                    </p>
+                                @elseif ($banner->cta_link)
+                                    <p class="text-xs text-muted truncate">
+                                        Link Banner: <span class="font-mono text-[11px]">{{ $banner->cta_link }}</span>
+                                    </p>
+                                @else
+                                    <p class="text-xs text-muted">Full gambar promo (tanpa tombol CTA)</p>
+                                @endif
                                 <div class="pt-1.5 flex items-center gap-2">
                                     <form action="{{ route('admin.showroom.banners.toggle', $banner) }}" method="POST">
                                         @csrf
@@ -153,37 +175,48 @@
                 <h2 class="text-base font-extrabold">Upload Banner Promo Baru</h2>
                 <button type="button" data-close-modal class="w-8 h-8 rounded bg-white/10 text-white cursor-pointer">&times;</button>
             </div>
-            <form action="{{ route('admin.showroom.banners.store') }}" method="POST" enctype="multipart/form-data" class="p-5 space-y-3.5">
+            <form action="{{ route('admin.showroom.banners.store') }}" method="POST" enctype="multipart/form-data" class="p-5 space-y-4">
                 @csrf
-                <div><label class="block text-xs font-bold mb-1">Judul Banner *</label><input type="text" name="title" required class="w-full h-10 px-3 text-sm bg-canvas border border-line rounded-[8px]"></div>
-                <div><label class="block text-xs font-bold mb-1">Subjudul / Deskripsi Singkat</label><input type="text" name="subtitle" class="w-full h-10 px-3 text-sm bg-canvas border border-line rounded-[8px]"></div>
 
                 <div data-photo-slot class="relative space-y-1.5">
-                    <label class="block text-xs font-bold text-ink">Gambar Banner (16:9, Maks. 4MB) *</label>
-                    <input type="file" name="image" accept="image/*" required data-photo-input class="sr-only">
+                    <label class="block text-xs font-bold text-ink">Foto atau Video Banner Promo (Maks. 50MB) *</label>
+                    <input type="file" name="image" accept="image/*,video/mp4,video/webm,video/quicktime" required data-photo-input class="sr-only">
 
-                    <button type="button" data-photo-trigger class="w-full h-32 rounded-[10px] border-2 border-dashed border-line hover:border-navy bg-canvas flex flex-col items-center justify-center gap-1.5 text-center p-3 transition cursor-pointer">
-                        <span class="text-xs font-bold text-navy">+ Pilih Gambar Banner</span>
-                        <span class="text-[11px] text-muted">Klik untuk memilih gambar 16:9 (JPG/PNG/WEBP)</span>
+                    <button type="button" data-photo-trigger class="w-full h-36 rounded-[10px] border-2 border-dashed border-line hover:border-navy bg-canvas flex flex-col items-center justify-center gap-1.5 text-center p-3 transition cursor-pointer">
+                        <span class="text-xs font-bold text-navy">+ Pilih Foto atau Video Promo</span>
+                        <span class="text-[11px] text-muted">Foto landscape (JPG/PNG/WEBP) atau Video promosi (MP4/WEBM/MOV)</span>
                     </button>
 
                     <div data-photo-preview-wrap class="hidden rounded-[10px] border border-line bg-canvas p-2.5 space-y-2">
-                        <img data-photo-preview-img src="" alt="Preview Banner" class="w-full h-32 object-cover rounded-[8px] bg-slate-100">
+                        <div class="w-full aspect-[1920/860] rounded-[8px] overflow-hidden bg-slate-900 flex items-center justify-center">
+                            <img data-photo-preview-img src="" alt="Preview Banner" class="w-full h-full object-contain">
+                            <video data-photo-preview-video src="" controls muted playsinline class="hidden w-full h-full object-contain"></video>
+                        </div>
                         <p data-photo-filename class="text-[11px] text-muted truncate"></p>
                         <div class="grid grid-cols-2 gap-2">
-                            <button type="button" data-photo-trigger class="py-1.5 rounded-[6px] bg-navy-light text-navy hover:bg-navy hover:text-white text-xs font-bold transition cursor-pointer">Ganti Foto</button>
+                            <button type="button" data-photo-trigger class="py-1.5 rounded-[6px] bg-navy-light text-navy hover:bg-navy hover:text-white text-xs font-bold transition cursor-pointer">Ganti File</button>
                             <button type="button" data-photo-clear class="py-1.5 rounded-[6px] bg-red-50 text-red-700 hover:bg-red-600 hover:text-white text-xs font-bold transition cursor-pointer">Hapus</button>
                         </div>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
-                    <div><label class="block text-xs font-bold mb-1">Teks Tombol CTA</label><input type="text" name="cta_text" value="Lihat Katalog" class="w-full h-10 px-3 text-sm bg-canvas border border-line rounded-[8px]"></div>
-                    <div><label class="block text-xs font-bold mb-1">Link CTA</label><input type="text" name="cta_link" value="/katalog" class="w-full h-10 px-3 text-sm bg-canvas border border-line rounded-[8px]"></div>
+                <div class="space-y-1.5">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Teks Tombol CTA <span class="font-normal text-muted">(Opsional)</span></label>
+                            <input type="text" name="cta_text" placeholder="Contoh: Lihat Katalog" class="w-full h-10 px-3 text-sm bg-canvas border border-line rounded-[8px]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Link CTA <span class="font-normal text-muted">(Opsional)</span></label>
+                            <input type="text" name="cta_link" placeholder="Contoh: /katalog" class="w-full h-10 px-3 text-sm bg-canvas border border-line rounded-[8px]">
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-muted">Kosongkan keduanya jika banner ingin tampil full foto tanpa tombol.</p>
                 </div>
+
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" data-close-modal class="px-4 py-2 rounded-[8px] border border-line text-xs font-bold text-muted cursor-pointer">Batal</button>
-                    <button type="submit" class="px-5 py-2 rounded-[8px] bg-cta text-white text-xs font-extrabold cursor-pointer">Unggah Banner</button>
+                    <button type="submit" class="px-5 py-2 rounded-[8px] bg-cta hover:bg-cta-hover text-white text-xs font-extrabold cursor-pointer">Unggah Banner</button>
                 </div>
             </form>
         </div>

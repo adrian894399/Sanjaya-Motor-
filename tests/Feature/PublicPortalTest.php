@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Banner;
 use App\Models\InspectionBooking;
 use App\Models\LeasingRule;
 use App\Models\Motorcycle;
@@ -229,5 +230,63 @@ class PublicPortalTest extends TestCase
         $this->assertNull($tiSub->estimated_value);
         $this->assertCount(4, $tiSub->payload_json['photos'] ?? []);
         $tiRes->assertRedirect(route('public.ticket.show', $tiSub->ticket_code));
+    }
+
+    public function test_banner_upload_works_without_title_or_subtitle_and_renders_full_image_hero(): void
+    {
+        Storage::fake('public');
+        Banner::query()->delete();
+
+        $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
+
+        $this->actingAs($admin)->get(route('admin.showroom.index'))
+            ->assertOk()
+            ->assertDontSee('Judul Banner *')
+            ->assertDontSee('Subjudul / Deskripsi Singkat');
+
+        // Upload banner without title, subtitle, or CTA
+        $this->actingAs($admin)->post(route('admin.showroom.banners.store'), [
+            'image' => UploadedFile::fake()->image('promo-portrait.jpg', 800, 1200),
+        ])->assertRedirect();
+
+        $plainBanner = Banner::query()->firstOrFail();
+        $this->assertNull($plainBanner->title);
+        $this->assertNull($plainBanner->subtitle);
+        $this->assertNull($plainBanner->cta_text);
+        $this->assertNull($plainBanner->cta_link);
+
+        // Upload banner with optional CTA button only
+        $this->actingAs($admin)->post(route('admin.showroom.banners.store'), [
+            'image' => UploadedFile::fake()->image('promo-square.jpg', 1080, 1080),
+            'cta_text' => 'Cek Stok Sekarang',
+            'cta_link' => '/katalog',
+        ])->assertRedirect();
+
+        $ctaBanner = Banner::query()->where('id', '!=', $plainBanner->id)->firstOrFail();
+        $this->assertNull($ctaBanner->title);
+        $this->assertSame('Cek Stok Sekarang', $ctaBanner->cta_text);
+        $this->assertSame('/katalog', $ctaBanner->cta_link);
+
+        // Upload promo video banner (MP4) without title/subtitle
+        $this->actingAs($admin)->post(route('admin.showroom.banners.store'), [
+            'image' => UploadedFile::fake()->create('promo-showroom.mp4', 1024, 'video/mp4'),
+            'cta_text' => 'Jual Motor Sekarang',
+            'cta_link' => '/jual-motor',
+        ])->assertRedirect();
+
+        $videoBanner = Banner::query()->where('cta_text', 'Jual Motor Sekarang')->firstOrFail();
+        $this->assertTrue($videoBanner->is_video);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee($plainBanner->image_url, false)
+            ->assertSee($ctaBanner->image_url, false)
+            ->assertSee($videoBanner->image_url, false)
+            ->assertSee('<video', false)
+            ->assertSee('Cek Stok Sekarang')
+            ->assertSee('Jual Motor Sekarang')
+            ->assertDontSee('100% Lolos Inspeksi 50 Titik')
+            ->assertDontSee('+ Unit Ready')
+            ->assertDontSee('CASH INSTAN &bull; TUKAR TAMBAH', false);
     }
 }

@@ -13,6 +13,7 @@
             const emptyBtn = slot.querySelector(':scope > [data-photo-trigger]');
             const previewWrap = slot.querySelector('[data-photo-preview-wrap]');
             const previewImg = slot.querySelector('[data-photo-preview-img]');
+            const previewVideo = slot.querySelector('[data-photo-preview-video]');
             const fileNameEl = slot.querySelector('[data-photo-filename]');
             const clearBtn = slot.querySelector('[data-photo-clear]');
             let objectUrl = null;
@@ -22,7 +23,23 @@
             const showPreview = (file) => {
                 if (objectUrl) URL.revokeObjectURL(objectUrl);
                 objectUrl = URL.createObjectURL(file);
-                previewImg.src = objectUrl;
+                const isVideo = file.type && file.type.startsWith('video/');
+
+                if (isVideo && previewVideo) {
+                    previewImg.classList.add('hidden');
+                    previewImg.src = '';
+                    previewVideo.src = objectUrl;
+                    previewVideo.classList.remove('hidden');
+                } else {
+                    if (previewVideo) {
+                        previewVideo.pause();
+                        previewVideo.src = '';
+                        previewVideo.classList.add('hidden');
+                    }
+                    previewImg.src = objectUrl;
+                    previewImg.classList.remove('hidden');
+                }
+
                 if (fileNameEl) fileNameEl.textContent = `${file.name} (${formatSize(file.size)})`;
                 emptyBtn.classList.add('hidden');
                 previewWrap.classList.remove('hidden');
@@ -37,6 +54,12 @@
                 }
                 input.value = '';
                 previewImg.src = '';
+                previewImg.classList.remove('hidden');
+                if (previewVideo) {
+                    previewVideo.pause();
+                    previewVideo.src = '';
+                    previewVideo.classList.add('hidden');
+                }
                 if (fileNameEl) fileNameEl.textContent = '';
                 previewWrap.classList.add('hidden');
                 emptyBtn.classList.remove('hidden');
