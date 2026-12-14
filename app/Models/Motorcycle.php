@@ -159,7 +159,7 @@ class Motorcycle extends Model
             ->when($filters['max_price'] ?? null, fn (Builder $q, $max) => $q->where('price', '<=', (int) $max))
             ->when($filters['mileage_range'] ?? null, function (Builder $q, string $km): void {
                 match ($km) {
-                    'under_10k' => $q->where('mileage', '<', 10000),
+                    'under_10k' => $q->where('mileage', '>', 0)->where('mileage', '<', 10000),
                     '10k_25k' => $q->whereBetween('mileage', [10000, 25000]),
                     'over_25k' => $q->where('mileage', '>', 25000),
                     default => null,

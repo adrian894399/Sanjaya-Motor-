@@ -35,7 +35,7 @@
 
         <div class="p-3 sm:p-4 flex flex-col flex-1">
             <div class="flex items-center justify-between text-[11px] font-semibold text-muted">
-                <span>{{ $motorcycle->style }} &bull; {{ $motorcycle->engine_cc }} cc</span>
+                <span>{{ $motorcycle->style }} &bull; {{ $motorcycle->engine_cc > 0 ? $motorcycle->engine_cc . ' cc' : 'Listrik (EV)' }}</span>
                 <span class="font-bold text-ink">{{ $motorcycle->year }}</span>
             </div>
 
@@ -46,7 +46,7 @@
             </h3>
 
             <div class="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-muted">
-                <span>{{ number_format($motorcycle->mileage, 0, ',', '.') }} km</span>
+                <span>{{ $motorcycle->mileage > 0 ? number_format($motorcycle->mileage, 0, ',', '.') . ' km' : 'Cek di Showroom' }}</span>
                 <span class="font-semibold text-ready truncate max-w-[130px]">&#10003; {{ $motorcycle->tax_status }}</span>
             </div>
 
@@ -100,7 +100,7 @@
 
         <div class="p-3 sm:p-4 flex flex-col flex-1">
             <div class="flex items-center justify-between text-[11px] font-semibold text-red-100">
-                <span>{{ $motorcycle->style }} &bull; {{ $motorcycle->engine_cc }} cc</span>
+                <span>{{ $motorcycle->style }} &bull; {{ $motorcycle->engine_cc > 0 ? $motorcycle->engine_cc . ' cc' : 'Listrik (EV)' }}</span>
                 <span class="font-bold text-white">{{ $motorcycle->year }}</span>
             </div>
 
@@ -109,7 +109,7 @@
             </h3>
 
             <div class="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-red-100">
-                <span>{{ number_format($motorcycle->mileage, 0, ',', '.') }} km</span>
+                <span>{{ $motorcycle->mileage > 0 ? number_format($motorcycle->mileage, 0, ',', '.') . ' km' : 'Terjual' }}</span>
                 <span class="font-semibold text-white truncate max-w-[130px]">&#10003; {{ $motorcycle->tax_status }}</span>
             </div>
 

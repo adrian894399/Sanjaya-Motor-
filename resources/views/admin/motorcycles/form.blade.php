@@ -63,20 +63,20 @@
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-ink mb-1">Kapasitas Mesin (CC) *</label>
-                <input type="number" name="engine_cc" value="{{ old('engine_cc', $motorcycle->engine_cc ?? 150) }}" min="50" required class="w-full h-10 px-3 text-sm bg-canvas border border-line rounded-[8px]">
+                <label class="block text-xs font-bold text-ink mb-1">Kapasitas Mesin (CC, 0 jika Listrik) *</label>
+                <input type="number" name="engine_cc" value="{{ old('engine_cc', $motorcycle->engine_cc ?? 150) }}" min="0" required class="w-full h-10 px-3 text-sm bg-canvas border border-line rounded-[8px]">
             </div>
 
             <div>
                 <label class="block text-xs font-bold text-ink mb-1">Harga Jual Showroom (Rp) *</label>
-                <input type="number" name="price" value="{{ old('price', $motorcycle->price) }}" min="1000000" step="100000" required class="w-full h-10 px-3 text-sm font-extrabold text-cta bg-canvas border border-line rounded-[8px]">
+                <input type="number" name="price" value="{{ old('price', $motorcycle->price) }}" min="0" step="100000" required class="w-full h-10 px-3 text-sm font-extrabold text-cta bg-canvas border border-line rounded-[8px]">
             </div>
 
             <div>
                 <label class="block text-xs font-bold text-ink mb-1">Badge Highlight (Opsional)</label>
                 <select name="highlight_badge" class="w-full h-10 px-3 text-sm bg-canvas border border-line rounded-[8px]">
                     <option value="">-- Tanpa Badge --</option>
-                    @foreach (['KM Rendah', 'Unit Pilihan', 'Kredit Mudah'] as $badge)
+                    @foreach (['KM Rendah', 'Unit Pilihan', 'Kredit Mudah', 'Tahun 2026', 'Motor Listrik'] as $badge)
                         <option value="{{ $badge }}" @selected(old('highlight_badge', $motorcycle->highlight_badge) === $badge)>{{ $badge }}</option>
                     @endforeach
                 </select>
@@ -85,19 +85,19 @@
 
         {{-- Legalitas & Identitas Dokumen (Untuk Faktur A4) --}}
         <div class="pt-5 border-t border-line">
-            <h2 class="text-sm font-extrabold text-navy mb-3">Legalitas Unit (Wajib untuk Faktur Resmi A4)</h2>
+            <h2 class="text-sm font-extrabold text-navy mb-3">Legalitas Unit (Untuk Faktur Resmi A4)</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
                     <label class="block text-xs font-bold text-ink mb-1">Nomor Polisi / Plat *</label>
                     <input type="text" name="plate_number" value="{{ old('plate_number', $motorcycle->plate_number) }}" required placeholder="D 4821 VAF" class="w-full h-10 px-3 text-sm bg-canvas border border-line rounded-[8px]">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-ink mb-1">Nomor Rangka *</label>
-                    <input type="text" name="frame_number" value="{{ old('frame_number', $motorcycle->frame_number) }}" required placeholder="MH1KF0119PK..." class="w-full h-10 px-3 text-sm font-mono bg-canvas border border-line rounded-[8px]">
+                    <label class="block text-xs font-bold text-ink mb-1">Nomor Rangka (Opsional)</label>
+                    <input type="text" name="frame_number" value="{{ old('frame_number', $motorcycle->frame_number) }}" placeholder="MH1KF0119PK..." class="w-full h-10 px-3 text-sm font-mono bg-canvas border border-line rounded-[8px]">
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-ink mb-1">Nomor Mesin *</label>
-                    <input type="text" name="engine_number" value="{{ old('engine_number', $motorcycle->engine_number) }}" required placeholder="KF01E110..." class="w-full h-10 px-3 text-sm font-mono bg-canvas border border-line rounded-[8px]">
+                    <label class="block text-xs font-bold text-ink mb-1">Nomor Mesin (Opsional)</label>
+                    <input type="text" name="engine_number" value="{{ old('engine_number', $motorcycle->engine_number) }}" placeholder="KF01E110..." class="w-full h-10 px-3 text-sm font-mono bg-canvas border border-line rounded-[8px]">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-ink mb-1">Status Pajak *</label>

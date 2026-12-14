@@ -30,7 +30,7 @@ class TransactionController extends Controller
             'transaction' => $transaction,
             'settings' => ShowroomSetting::getAllCached(),
             'isPdfMode' => true,
-        ])->setPaper('a4', 'portrait');
+        ])->setPaper('a5', 'landscape');
 
         $safeFilename = str_replace('/', '-', $transaction->invoice_number) . '.pdf';
 

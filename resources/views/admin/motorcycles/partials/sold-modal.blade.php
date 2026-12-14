@@ -90,6 +90,33 @@
                 </div>
             </div>
 
+            {{-- Data Dokumen Tambahan Kwitansi (Opsional) --}}
+            <div class="pt-4 border-t border-line space-y-3">
+                <p class="text-xs font-extrabold text-navy">Data Dokumen Kwitansi (Opsional — untuk tampilan Kwitansi Penjualan)</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-ink mb-1">No. Faktur Pabrik</label>
+                        <input type="text" name="factory_invoice_number" placeholder="Contoh: FH/AB/353078/I" class="w-full h-9 px-3 text-xs bg-canvas border border-line rounded-[8px]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-ink mb-1">No. BPKB</label>
+                        <input type="text" name="bpkb_number" placeholder="Contoh: H03855184" class="w-full h-9 px-3 text-xs bg-canvas border border-line rounded-[8px]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-ink mb-1">An. BPKB</label>
+                        <input type="text" name="bpkb_name" placeholder="Nama pemilik di BPKB" class="w-full h-9 px-3 text-xs bg-canvas border border-line rounded-[8px]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-ink mb-1">Tgl. STNK</label>
+                        <input type="text" name="stnk_date" placeholder="Contoh: 04/08/2027" class="w-full h-9 px-3 text-xs bg-canvas border border-line rounded-[8px]">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-ink mb-1">Keterangan Kwitansi</label>
+                        <input type="text" name="notes" placeholder="Contoh: UANG MUKA Rp. 1.000.000,- + Sub Rp. 1.400.000,- = Rp. 2.400.000,-" class="w-full h-9 px-3 text-xs bg-canvas border border-line rounded-[8px]">
+                    </div>
+                </div>
+            </div>
+
             {{-- Handover Document Checklist --}}
             <div class="pt-4 border-t border-line">
                 <p class="text-xs font-bold text-ink mb-2">Checklist Kelengkapan Serah Terima Dokumen</p>
@@ -106,7 +133,7 @@
             <div class="pt-3 border-t border-line flex items-center justify-end gap-2.5">
                 <button type="button" data-close-sold-modal class="px-4 py-2.5 rounded-[8px] border border-line text-xs font-bold text-muted cursor-pointer">Batal</button>
                 <button type="submit" class="px-5 py-2.5 rounded-[8px] bg-cta hover:bg-cta-hover text-white text-xs sm:text-sm font-extrabold transition cursor-pointer">
-                    Simpan Transaksi &amp; Buka Faktur A4
+                    Simpan Transaksi &amp; Buka Kwitansi
                 </button>
             </div>
         </form>

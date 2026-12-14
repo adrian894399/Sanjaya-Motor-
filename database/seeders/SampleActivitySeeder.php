@@ -19,10 +19,13 @@ class SampleActivitySeeder extends Seeder
         $marketing = User::query()->where('role', User::ROLE_ADMIN)->first() ?? $owner;
         $finance = $marketing;
 
-        $vario = Motorcycle::query()->where('plate_number', 'D 4821 VAF')->first();
-        $nmax = Motorcycle::query()->where('plate_number', 'D 6190 ZBC')->first();
-        $supraSold = Motorcycle::query()->where('plate_number', 'D 3107 HBD')->first();
-        $fazzioSold = Motorcycle::query()->where('plate_number', 'D 5842 YFZ')->first();
+        $vario = Motorcycle::query()->ready()->where('brand', 'Honda')->first()
+            ?? Motorcycle::query()->ready()->first();
+        $nmax = Motorcycle::query()->ready()->where('brand', 'Yamaha')->first()
+            ?? Motorcycle::query()->ready()->skip(1)->first();
+        $soldUnits = Motorcycle::query()->sold()->take(2)->get();
+        $supraSold = $soldUnits->get(0);
+        $fazzioSold = $soldUnits->get(1);
         $fif = Leasing::query()->where('code', 'FIF')->first();
         $adira = Leasing::query()->where('code', 'ADIRA')->first();
 

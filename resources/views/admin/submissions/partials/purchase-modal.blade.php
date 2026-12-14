@@ -61,6 +61,22 @@
                     <label class="block text-xs font-bold text-ink mb-1">Info Rekening / Catatan Pembayaran (Opsional)</label>
                     <input type="text" name="bank_account_info" placeholder="Contoh: BCA 7770451889 a.n. Nama Penjual atau Pelunasan Selisih Tunai" class="w-full h-10 px-3 text-sm bg-canvas border border-line rounded-[8px]">
                 </div>
+                <div>
+                    <label class="block text-xs font-bold text-ink mb-1">No. BPKB (Opsional)</label>
+                    <input type="text" name="bpkb_number" placeholder="Contoh: H03855184" class="w-full h-9 px-3 text-xs bg-canvas border border-line rounded-[8px]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-ink mb-1">An. BPKB (Opsional)</label>
+                    <input type="text" name="bpkb_name" placeholder="Nama pemilik di BPKB" class="w-full h-9 px-3 text-xs bg-canvas border border-line rounded-[8px]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-ink mb-1">No. Faktur Pabrik (Opsional)</label>
+                    <input type="text" name="factory_invoice_number" placeholder="Contoh: FH/AB/353078/I" class="w-full h-9 px-3 text-xs bg-canvas border border-line rounded-[8px]">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-ink mb-1">Tgl. STNK (Opsional)</label>
+                    <input type="text" name="stnk_date" placeholder="Contoh: 04/08/2027" class="w-full h-9 px-3 text-xs bg-canvas border border-line rounded-[8px]">
+                </div>
             </div>
 
             <div>

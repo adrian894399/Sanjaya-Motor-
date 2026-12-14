@@ -46,11 +46,11 @@
                 </span>
                 <span class="inline-flex items-center gap-1 truncate">
                     <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    {{ number_format($motorcycle->mileage, 0, ',', '.') }} km
+                    {{ $motorcycle->mileage > 0 ? number_format($motorcycle->mileage, 0, ',', '.') . ' km' : 'Cek Unit' }}
                 </span>
                 <span class="inline-flex items-center gap-1 truncate">
                     <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                    {{ $motorcycle->engine_cc }}cc
+                    {{ $motorcycle->engine_cc > 0 ? $motorcycle->engine_cc . 'cc' : 'Listrik' }}
                 </span>
             </div>
 
@@ -131,11 +131,11 @@
                 </span>
                 <span class="inline-flex items-center gap-1 truncate">
                     <svg class="w-3.5 h-3.5 text-red-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    {{ number_format($motorcycle->mileage, 0, ',', '.') }} km
+                    {{ $motorcycle->mileage > 0 ? number_format($motorcycle->mileage, 0, ',', '.') . ' km' : 'Terjual' }}
                 </span>
                 <span class="inline-flex items-center gap-1 truncate">
                     <svg class="w-3.5 h-3.5 text-red-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                    {{ $motorcycle->engine_cc }}cc
+                    {{ $motorcycle->engine_cc > 0 ? $motorcycle->engine_cc . 'cc' : 'Listrik' }}
                 </span>
             </div>
 

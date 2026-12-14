@@ -129,7 +129,7 @@ class AdminRbacTest extends TestCase
         $this->actingAs($admin)->get(route('admin.transactions.invoice', $tx))
             ->assertOk()
             ->assertSee($tx->invoice_number)
-            ->assertSee('Asep Sunandar');
+            ->assertSee('ASEP SUNANDAR');
 
         $pdfRes = $this->actingAs($admin)->get(route('admin.transactions.pdf', $tx));
         $pdfRes->assertOk();
@@ -233,9 +233,10 @@ class AdminRbacTest extends TestCase
 
         $this->actingAs($admin)->get(route('admin.transactions.invoice', $tx))
             ->assertOk()
-            ->assertSee('FAKTUR TUKAR TAMBAH')
-            ->assertSee('Honda Vario 125')
-            ->assertSee($targetUnit->full_name);
+            ->assertSee('KWITANSI TUKAR TAMBAH')
+            ->assertSee('HONDA')
+            ->assertSee('VARIO 125')
+            ->assertSee(strtoupper($targetUnit->full_name));
 
         // Once dealt via faktur, manual status change must be blocked
         $this->actingAs($admin)

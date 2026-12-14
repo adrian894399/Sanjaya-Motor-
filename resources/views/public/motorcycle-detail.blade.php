@@ -9,9 +9,9 @@
         $specs = [
             ['label' => 'Merek', 'value' => $motorcycle->brand],
             ['label' => 'Tahun Rakitan', 'value' => $motorcycle->year],
-            ['label' => 'Kilometer', 'value' => number_format($motorcycle->mileage, 0, ',', '.') . ' km'],
+            ['label' => 'Kilometer', 'value' => $motorcycle->mileage > 0 ? number_format($motorcycle->mileage, 0, ',', '.') . ' km' : 'Cek di Showroom'],
             ['label' => 'Tipe / Style', 'value' => $motorcycle->style],
-            ['label' => 'Kapasitas Mesin', 'value' => $motorcycle->engine_cc . ' cc'],
+            ['label' => 'Kapasitas Mesin', 'value' => $motorcycle->engine_cc > 0 ? $motorcycle->engine_cc . ' cc' : 'Listrik (EV)'],
             ['label' => 'Warna', 'value' => $motorcycle->color],
             ['label' => 'Plat Nomor', 'value' => $motorcycle->plate_number ?: 'Plat D Bandung'],
             ['label' => 'Status Pajak', 'value' => $motorcycle->tax_status],
@@ -149,17 +149,19 @@
                         <p class="text-xs text-muted mt-1">Plat {{ $motorcycle->plate_number }} • {{ $motorcycle->tax_status }}</p>
                     </div>
 
-                    <div class="p-4 rounded-[10px] bg-cta-soft border border-cta/20">
-                        <p class="text-xs font-semibold text-muted">Harga Cash Showroom</p>
-                        <p class="text-2xl sm:text-3xl font-extrabold text-cta mt-0.5">
-                            Rp {{ number_format($motorcycle->price, 0, ',', '.') }}
-                        </p>
-                        @if ($lowestMonthly && $isReady)
-                            <p class="text-xs font-semibold text-ink mt-2">
-                                Estimasi Kredit mulai <strong class="text-navy">Rp {{ number_format($lowestMonthly, 0, ',', '.') }}/bln</strong> (Cash & Kredit 4 Leasing)
+                    @if ($isReady && $motorcycle->price > 0)
+                        <div class="p-4 rounded-[10px] bg-cta-soft border border-cta/20">
+                            <p class="text-xs font-semibold text-muted">Harga Cash Showroom</p>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-cta mt-0.5">
+                                Rp {{ number_format($motorcycle->price, 0, ',', '.') }}
                             </p>
-                        @endif
-                    </div>
+                            @if ($lowestMonthly)
+                                <p class="text-xs font-semibold text-ink mt-2">
+                                    Estimasi Kredit mulai <strong class="text-navy">Rp {{ number_format($lowestMonthly, 0, ',', '.') }}/bln</strong> (Cash & Kredit 4 Leasing)
+                                </p>
+                            @endif
+                        </div>
+                    @endif
 
                     @if ($isReady)
                         <div class="space-y-2.5">

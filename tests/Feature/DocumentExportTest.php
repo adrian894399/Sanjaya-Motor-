@@ -34,8 +34,9 @@ class DocumentExportTest extends TestCase
 
         $this->actingAs($owner)->get(route('admin.transactions.invoice', $saleTx))
             ->assertOk()
-            ->assertSee('FAKTUR PENJUALAN UNIT')
-            ->assertSee('GARANSI MESIN 30 HARI')
+            ->assertSee('KWITANSI PENJUALAN')
+            ->assertSee('Jl. Ibu Inggit Garnasih (Ciateul) No. 147')
+            ->assertSee('Setelah bukti pembayaran ini ditandatangani')
             ->assertSee($saleTx->invoice_number);
 
         $salePdf = $this->actingAs($owner)->get(route('admin.transactions.pdf', $saleTx));
@@ -44,8 +45,8 @@ class DocumentExportTest extends TestCase
 
         $this->actingAs($owner)->get(route('admin.transactions.invoice', $purchaseTx))
             ->assertOk()
-            ->assertSee('FAKTUR PEMBELIAN UNIT')
-            ->assertSee('PERNYATAAN LEGALITAS KEPEMILIKAN')
+            ->assertSee('KWITANSI PEMBELIAN')
+            ->assertSee('Setelah bukti pembayaran ini ditandatangani')
             ->assertSee($purchaseTx->invoice_number);
 
         $purchasePdf = $this->actingAs($owner)->get(route('admin.transactions.pdf', $purchaseTx));

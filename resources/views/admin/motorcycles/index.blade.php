@@ -108,10 +108,10 @@
                             </td>
                             <td class="px-4 py-3">
                                 <p class="font-bold text-ink">{{ $unit->year }}</p>
-                                <p class="text-[11px] text-muted">{{ number_format($unit->mileage, 0, ',', '.') }} km</p>
+                                <p class="text-[11px] text-muted">{{ $unit->mileage > 0 ? number_format($unit->mileage, 0, ',', '.') . ' km' : '-' }}</p>
                             </td>
                             <td class="px-4 py-3 font-extrabold {{ $isReady ? 'text-cta' : 'text-sold' }}">
-                                Rp {{ number_format($unit->price, 0, ',', '.') }}
+                                {{ $unit->price > 0 ? 'Rp ' . number_format($unit->price, 0, ',', '.') : 'Terjual' }}
                             </td>
                             <td class="px-4 py-3">
                                 <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold {{ $isReady ? 'bg-blue-50 text-navy' : 'bg-slate-200 text-sold' }}">

@@ -1,0 +1,292 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px 16px 40px;
+    background: #E2E8F0;
+    font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif;
+    color: #111827;
+}
+
+.toolbar {
+    max-width: 210mm;
+    margin: 0 auto 14px;
+    padding: 11px 16px;
+    background: #1E3A8A;
+    color: #FFFFFF;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.toolbar-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-back {
+    color: #DBEAFE;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.btn-back:hover {
+    color: #FFFFFF;
+}
+
+.btn-print,
+.btn-pdf {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-print {
+    background: #FFFFFF;
+    color: #1E3A8A;
+}
+
+.btn-pdf {
+    background: #EA580C;
+    color: #FFFFFF;
+}
+
+/* Authentic A5 Landscape Continuous-Form Receipt Sheet */
+.kw-sheet {
+    max-width: 210mm;
+    min-height: 148mm;
+    margin: 0 auto;
+    background: #FFFFFF;
+    padding: 10mm 12mm 9mm;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11.5px;
+    line-height: 1.42;
+    color: #111827;
+}
+
+.kw-header-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 3px;
+}
+
+.kw-brand-table {
+    border-collapse: collapse;
+}
+
+.kw-logo {
+    width: 40px;
+    height: 40px;
+    vertical-align: middle;
+    display: block;
+}
+
+.kw-brand-name {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    color: #1F2937;
+    margin: 0;
+    line-height: 1.05;
+    font-family: 'Arial Black', Impact, Arial, sans-serif;
+}
+
+.kw-address {
+    font-size: 10px;
+    color: #374151;
+    margin: 2px 0 0;
+}
+
+.kw-doc-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: #111827;
+    text-align: right;
+    vertical-align: bottom;
+    padding-bottom: 3px;
+    white-space: nowrap;
+}
+
+.kw-tagline-ribbon {
+    border-top: 1.5px solid #1F2937;
+    border-bottom: 1px solid #1F2937;
+    text-align: center;
+    font-size: 9.5px;
+    font-style: italic;
+    color: #374151;
+    padding: 2.5px 6px;
+    margin-bottom: 10px;
+}
+
+.kw-info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 4px;
+}
+
+.kw-info-table td {
+    padding: 2px 0;
+    vertical-align: top;
+}
+
+.kw-label {
+    width: 92px;
+    white-space: nowrap;
+    color: #1F2937;
+}
+
+.kw-colon {
+    width: 12px;
+    text-align: center;
+}
+
+.kw-payer-block {
+    padding-left: 104px;
+    margin: 2px 0 8px;
+    line-height: 1.45;
+    font-weight: 600;
+}
+
+.kw-payer-block p {
+    margin: 0;
+}
+
+.kw-statement {
+    margin: 7px 0 5px;
+}
+
+.kw-spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 7px;
+}
+
+.kw-spec-table td {
+    padding: 2px 0;
+    vertical-align: top;
+    font-size: 11px;
+}
+
+.kw-sp-lbl {
+    white-space: nowrap;
+    padding-right: 6px;
+    color: #1F2937;
+}
+
+.kw-sp-col {
+    width: 10px;
+    text-align: center;
+}
+
+.kw-sp-val {
+    padding-right: 12px;
+    font-weight: 600;
+}
+
+.kw-notes-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 10px;
+}
+
+.kw-notes-table td {
+    vertical-align: top;
+    font-size: 11px;
+}
+
+.kw-total-table {
+    width: 46%;
+    border-collapse: collapse;
+    border-top: 3px double #111827;
+    border-bottom: 3px double #111827;
+    margin: 6px 0 12px;
+}
+
+.kw-total-table td {
+    padding: 5px 6px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #111827;
+}
+
+.kw-total-amount {
+    text-align: right;
+    letter-spacing: 0.5px;
+}
+
+.kw-sig-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 4px;
+}
+
+.kw-sig-table td {
+    vertical-align: top;
+    text-align: center;
+    font-size: 11.5px;
+}
+
+.kw-sig-space {
+    height: 60px;
+}
+
+.kw-sig-space-right {
+    height: 44px;
+}
+
+.kw-sig-name {
+    border-bottom: 1px solid #1F2937;
+    padding-bottom: 2px;
+    font-weight: 700;
+    display: inline-block;
+    min-width: 180px;
+}
+
+.kw-disclaimer {
+    margin-top: 8px;
+    padding-top: 4px;
+    border-top: 1px solid #6B7280;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #1F2937;
+    text-align: left;
+}
+
+@media print {
+    @page {
+        size: A5 landscape;
+        margin: 6mm 8mm;
+    }
+
+    body {
+        background: #FFFFFF;
+        padding: 0;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .kw-sheet {
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+        min-height: auto;
+        padding: 0;
+    }
+}

@@ -1,0 +1,1547 @@
+<?php
+
+return array (
+  0 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Scoopy Sporty',
+    'style' => 'Matic',
+    'year' => 2025,
+    'color' => 'Biru Putih',
+    'mileage' => 0,
+    'engine_cc' => 110,
+    'plate_number' => 'D 4331 VFS',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Honda All New Scoopy Sporty tahun 2025 (D 4331 VFS) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-4331-vfs-main.jpg',
+    ),
+  ),
+  1 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'Sonic 150R',
+    'style' => 'Bebek',
+    'year' => 2023,
+    'color' => 'Merah Putih',
+    'mileage' => 0,
+    'engine_cc' => 150,
+    'plate_number' => 'D 4533 AEB',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Honda Sonic 150R tahun 2023 (D 4533 AEB) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-4533-aeb-main.jpg',
+    ),
+  ),
+  2 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Scoopy Sporty',
+    'style' => 'Matic',
+    'year' => 2023,
+    'color' => 'Merah Hitam',
+    'mileage' => 0,
+    'engine_cc' => 110,
+    'plate_number' => 'D 4546 ZFP',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Honda All New Scoopy Sporty tahun 2023 (D 4546 ZFP) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-4546-zfp-main.jpg',
+    ),
+  ),
+  3 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'Genio CBS-ISS',
+    'style' => 'Matic',
+    'year' => 2025,
+    'color' => 'Hitam Doff',
+    'mileage' => 10810,
+    'engine_cc' => 110,
+    'plate_number' => 'D 5395 VFT',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Honda Genio CBS-ISS tahun 2025 (D 5395 VFT) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-5395-vft-main.jpg',
+      1 => 'images/motorcycles/d-5395-vft-speedo.jpg',
+    ),
+  ),
+  4 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Beat CBS',
+    'style' => 'Matic',
+    'year' => 2024,
+    'color' => 'Merah Hitam',
+    'mileage' => 15627,
+    'engine_cc' => 110,
+    'plate_number' => 'D 5523 AEN',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Honda All New Beat CBS tahun 2024 (D 5523 AEN) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-5523-aen-main.jpg',
+      1 => 'images/motorcycles/d-5523-aen-speedo.jpg',
+    ),
+  ),
+  5 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Beat CBS MB',
+    'style' => 'Matic',
+    'year' => 2025,
+    'color' => 'Hitam',
+    'mileage' => 0,
+    'engine_cc' => 110,
+    'plate_number' => 'D 5655 UFR',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Honda All New Beat CBS MB tahun 2025 (D 5655 UFR) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-5655-ufr-main.jpg',
+    ),
+  ),
+  6 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Beat CBS MB',
+    'style' => 'Matic',
+    'year' => 2025,
+    'color' => 'Hitam Merah',
+    'mileage' => 13218,
+    'engine_cc' => 110,
+    'plate_number' => 'D 3297 UFP',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Honda All New Beat CBS MB tahun 2025 (D 3297 UFP) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-3297-ufp-main.jpg',
+      1 => 'images/motorcycles/d-3297-ufp-speedo.jpg',
+    ),
+  ),
+  7 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Beat CBS MB',
+    'style' => 'Matic',
+    'year' => 2026,
+    'color' => 'Merah Hitam',
+    'mileage' => 6280,
+    'engine_cc' => 110,
+    'plate_number' => 'D 5809 UFV',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Honda All New Beat CBS MB tahun 2026 (D 5809 UFV) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-5809-ufv-main.jpg',
+      1 => 'images/motorcycles/d-5809-ufv-speedo.jpg',
+    ),
+  ),
+  8 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Beat Deluxe MB',
+    'style' => 'Matic',
+    'year' => 2025,
+    'color' => 'Hitam Doff',
+    'mileage' => 6311,
+    'engine_cc' => 110,
+    'plate_number' => 'D 5870 ZFY',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Honda All New Beat Deluxe MB tahun 2025 (D 5870 ZFY) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-5870-zfy-main.jpg',
+      1 => 'images/motorcycles/d-5870-zfy-speedo.jpg',
+    ),
+  ),
+  9 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Beat Deluxe Smart Key',
+    'style' => 'Matic',
+    'year' => 2026,
+    'color' => 'Biru Doff',
+    'mileage' => 1204,
+    'engine_cc' => 110,
+    'plate_number' => 'D 5592 ZGE',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Honda All New Beat Deluxe Smart Key tahun 2026 (D 5592 ZGE) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-5592-zge-main.jpg',
+      1 => 'images/motorcycles/d-5592-zge-speedo.jpg',
+    ),
+  ),
+  10 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Scoopy Prestige',
+    'style' => 'Matic',
+    'year' => 2022,
+    'color' => 'Putih',
+    'mileage' => 7445,
+    'engine_cc' => 110,
+    'plate_number' => 'D 5503 ADP',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Honda All New Scoopy Prestige tahun 2022 (D 5503 ADP) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-5503-adp-main.jpg',
+      1 => 'images/motorcycles/d-5503-adp-speedo.jpg',
+    ),
+  ),
+  11 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'Sonic 150R Standard',
+    'style' => 'Bebek',
+    'year' => 2021,
+    'color' => 'Hitam Merah',
+    'mileage' => 10056,
+    'engine_cc' => 150,
+    'plate_number' => 'D 4742 ADH',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Honda Sonic 150R Standard tahun 2021 (D 4742 ADH) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-4742-adh-main.jpg',
+      1 => 'images/motorcycles/d-4742-adh-speedo.jpg',
+    ),
+  ),
+  12 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'New Sonic 150R Standard',
+    'style' => 'Bebek',
+    'year' => 2024,
+    'color' => 'Merah Putih',
+    'mileage' => 11900,
+    'engine_cc' => 150,
+    'plate_number' => 'D 2126 UFF',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Honda New Sonic 150R Standard tahun 2024 (D 2126 UFF) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-2126-uff-main.jpg',
+      1 => 'images/motorcycles/d-2126-uff-speedo.jpg',
+    ),
+  ),
+  13 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'Vario 125 eSP CBS New',
+    'style' => 'Matic',
+    'year' => 2019,
+    'color' => 'Hitam Merah',
+    'mileage' => 22939,
+    'engine_cc' => 125,
+    'plate_number' => 'D 5801 ACK',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Honda Vario 125 eSP CBS New tahun 2019 (D 5801 ACK) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-5801-ack-main.jpg',
+      1 => 'images/motorcycles/d-5801-ack-speedo.jpg',
+    ),
+  ),
+  14 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Vario 160 CBS',
+    'style' => 'Matic',
+    'year' => 2024,
+    'color' => 'Hitam Doff',
+    'mileage' => 24149,
+    'engine_cc' => 160,
+    'plate_number' => 'D 5271 VFP',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Honda All New Vario 160 CBS tahun 2024 (D 5271 VFP) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-5271-vfp-main.jpg',
+      1 => 'images/motorcycles/d-5271-vfp-speedo.jpg',
+    ),
+  ),
+  15 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Vario 160 CBS',
+    'style' => 'Matic',
+    'year' => 2025,
+    'color' => 'Hitam',
+    'mileage' => 5367,
+    'engine_cc' => 160,
+    'plate_number' => 'D 4314 AFE',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Honda All New Vario 160 CBS tahun 2025 (D 4314 AFE) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-4314-afe-main.jpg',
+      1 => 'images/motorcycles/d-4314-afe-speedo.jpg',
+    ),
+  ),
+  16 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Beat CBS',
+    'style' => 'Matic',
+    'year' => 2024,
+    'color' => 'Biru Hitam',
+    'mileage' => 0,
+    'engine_cc' => 110,
+    'plate_number' => 'D 4965 AEO',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 16000000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda All New Beat CBS tahun 2024 (D 4965 AEO) warna Biru Hitam lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 1.600.000 dengan angsuran 35x Rp 790.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-4965-aeo-main.jpg',
+    ),
+  ),
+  17 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Beat CBS',
+    'style' => 'Matic',
+    'year' => 2023,
+    'color' => 'Biru Hitam',
+    'mileage' => 0,
+    'engine_cc' => 110,
+    'plate_number' => 'D 6748 AEF',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 15400000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda All New Beat CBS tahun 2023 (D 6748 AEF) warna Biru Hitam lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 1.600.000 dengan angsuran 35x Rp 764.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-6748-aef-main.jpg',
+    ),
+  ),
+  18 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Beat CBS MB',
+    'style' => 'Matic',
+    'year' => 2026,
+    'color' => 'Hitam',
+    'mileage' => 0,
+    'engine_cc' => 110,
+    'plate_number' => 'D 3471 ALO',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 17500000,
+    'highlight_badge' => 'Tahun 2026',
+    'status' => 'ready',
+    'description' => 'Unit Honda All New Beat CBS MB tahun 2026 (D 3471 ALO) warna Hitam lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 1.700.000 dengan angsuran 35x Rp 816.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-3471-alo-main.jpg',
+    ),
+  ),
+  19 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Beat CBS MB',
+    'style' => 'Matic',
+    'year' => 2026,
+    'color' => 'Hitam Merah',
+    'mileage' => 0,
+    'engine_cc' => 110,
+    'plate_number' => 'D 5325 UFX',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 17500000,
+    'highlight_badge' => 'Tahun 2026',
+    'status' => 'ready',
+    'description' => 'Unit Honda All New Beat CBS MB tahun 2026 (D 5325 UFX) warna Hitam Merah lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 1.700.000 dengan angsuran 35x Rp 816.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-5325-ufx-main.jpg',
+    ),
+  ),
+  20 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Beat Deluxe',
+    'style' => 'Matic',
+    'year' => 2021,
+    'color' => 'Silver',
+    'mileage' => 0,
+    'engine_cc' => 110,
+    'plate_number' => 'D 5432 UEN',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 15000000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda All New Beat Deluxe tahun 2021 (D 5432 UEN) warna Silver lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 1.500.000 dengan angsuran 35x Rp 755.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-5432-uen-main.jpg',
+    ),
+  ),
+  21 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Beat Deluxe Smart Key',
+    'style' => 'Matic',
+    'year' => 2026,
+    'color' => 'Hitam Doff',
+    'mileage' => 17479,
+    'engine_cc' => 110,
+    'plate_number' => 'D 4839 UFW',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 18900000,
+    'highlight_badge' => 'Tahun 2026',
+    'status' => 'ready',
+    'description' => 'Unit Honda All New Beat Deluxe Smart Key tahun 2026 (D 4839 UFW) warna Hitam Doff lolos inspeksi showroom Sanjaya Motor Bandung. Odometer terverifikasi 17.479 km. Tersedia kredit DP mulai Rp 2.000.000 dengan angsuran 35x Rp 866.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-4839-ufw-main.jpg',
+      1 => 'images/motorcycles/d-4839-ufw-speedo.jpg',
+    ),
+  ),
+  22 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Beat Street',
+    'style' => 'Matic',
+    'year' => 2024,
+    'color' => 'Hitam Doff',
+    'mileage' => 0,
+    'engine_cc' => 110,
+    'plate_number' => 'D 3269 ZFT',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 17100000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda All New Beat Street tahun 2024 (D 3269 ZFT) warna Hitam Doff lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 1.900.000 dengan angsuran 35x Rp 800.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-3269-zft-main.jpg',
+    ),
+  ),
+  23 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Beat Street',
+    'style' => 'Matic',
+    'year' => 2023,
+    'color' => 'Silver',
+    'mileage' => 0,
+    'engine_cc' => 110,
+    'plate_number' => 'D 6985 AEG',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 16200000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda All New Beat Street tahun 2023 (D 6985 AEG) warna Silver lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 1.600.000 dengan angsuran 35x Rp 779.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-6985-aeg-main.jpg',
+    ),
+  ),
+  24 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Scoopy Prestige',
+    'style' => 'Matic',
+    'year' => 2024,
+    'color' => 'Sesuai Unit Showroom',
+    'mileage' => 0,
+    'engine_cc' => 110,
+    'plate_number' => 'D 3240 AER',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 21000000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda All New Scoopy Prestige tahun 2024 (D 3240 AER) warna Sesuai Unit Showroom lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 2.300.000 dengan angsuran 35x Rp 979.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+    ),
+  ),
+  25 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Scoopy Prestige',
+    'style' => 'Matic',
+    'year' => 2024,
+    'color' => 'Sesuai Unit Showroom',
+    'mileage' => 0,
+    'engine_cc' => 110,
+    'plate_number' => 'D 3352 AET',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 21000000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda All New Scoopy Prestige tahun 2024 (D 3352 AET) warna Sesuai Unit Showroom lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 2.300.000 dengan angsuran 35x Rp 979.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+    ),
+  ),
+  26 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Scoopy Prestige',
+    'style' => 'Matic',
+    'year' => 2021,
+    'color' => 'Hitam Doff',
+    'mileage' => 19734,
+    'engine_cc' => 110,
+    'plate_number' => 'D 4143 ZDW',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 18800000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda All New Scoopy Prestige tahun 2021 (D 4143 ZDW) warna Hitam Doff lolos inspeksi showroom Sanjaya Motor Bandung. Odometer terverifikasi 19.734 km. Tersedia kredit DP mulai Rp 1.700.000 dengan angsuran 35x Rp 930.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-4143-zdw-main.jpg',
+      1 => 'images/motorcycles/d-4143-zdw-speedo.jpg',
+    ),
+  ),
+  27 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Vario 160 ABS',
+    'style' => 'Matic',
+    'year' => 2022,
+    'color' => 'Hitam Doff',
+    'mileage' => 25521,
+    'engine_cc' => 160,
+    'plate_number' => 'D 4368 ADS',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 24900000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda All New Vario 160 ABS tahun 2022 (D 4368 ADS) warna Hitam Doff lolos inspeksi showroom Sanjaya Motor Bandung. Odometer terverifikasi 25.521 km. Tersedia kredit DP mulai Rp 3.300.000 dengan angsuran 35x Rp 1.168.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-4368-ads-main.jpg',
+      1 => 'images/motorcycles/d-4368-ads-speedo.jpg',
+    ),
+  ),
+  28 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Vario 160 ABS',
+    'style' => 'Matic',
+    'year' => 2024,
+    'color' => 'Hitam Doff',
+    'mileage' => 14141,
+    'engine_cc' => 160,
+    'plate_number' => 'D 4538 AEY',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 27100000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda All New Vario 160 ABS tahun 2024 (D 4538 AEY) warna Hitam Doff lolos inspeksi showroom Sanjaya Motor Bandung. Odometer terverifikasi 14.141 km. Tersedia kredit DP mulai Rp 4.000.000 dengan angsuran 35x Rp 1.204.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-4538-aey-main.jpg',
+      1 => 'images/motorcycles/d-4538-aey-speedo.jpg',
+    ),
+  ),
+  29 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Vario 160 ABS',
+    'style' => 'Matic',
+    'year' => 2024,
+    'color' => 'Hitam Doff',
+    'mileage' => 10303,
+    'engine_cc' => 160,
+    'plate_number' => 'D 6532 AEO',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 27200000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda All New Vario 160 ABS tahun 2024 (D 6532 AEO) warna Hitam Doff lolos inspeksi showroom Sanjaya Motor Bandung. Odometer terverifikasi 10.303 km. Tersedia kredit DP mulai Rp 4.100.000 dengan angsuran 35x Rp 1.204.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-6532-aeo-main.jpg',
+      1 => 'images/motorcycles/d-6532-aeo-speedo.jpg',
+    ),
+  ),
+  30 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Vario 160 ABS',
+    'style' => 'Matic',
+    'year' => 2022,
+    'color' => 'Hitam Doff',
+    'mileage' => 0,
+    'engine_cc' => 160,
+    'plate_number' => 'D 6965 VEZ',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 25200000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda All New Vario 160 ABS tahun 2022 (D 6965 VEZ) warna Hitam Doff lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 3.600.000 dengan angsuran 35x Rp 1.168.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-6965-vez-main.jpg',
+      1 => 'images/motorcycles/d-6965-vez-speedo.jpg',
+    ),
+  ),
+  31 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Vario 160 CBS',
+    'style' => 'Matic',
+    'year' => 2023,
+    'color' => 'Sesuai Unit Showroom',
+    'mileage' => 0,
+    'engine_cc' => 160,
+    'plate_number' => 'D 4094 AEM',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 23300000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda All New Vario 160 CBS tahun 2023 (D 4094 AEM) warna Sesuai Unit Showroom lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 2.900.000 dengan angsuran 35x Rp 1.066.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+    ),
+  ),
+  32 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'CUV e: (Listrik)',
+    'style' => 'Matic',
+    'year' => 2025,
+    'color' => 'Putih',
+    'mileage' => 2571,
+    'engine_cc' => 0,
+    'plate_number' => 'D 6919 UFP',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 29000000,
+    'highlight_badge' => 'Motor Listrik',
+    'status' => 'ready',
+    'description' => 'Unit motor listrik Honda CUV e: (Listrik) tahun 2025 (D 6919 UFP) warna Putih siap pakai di showroom Sanjaya Motor Bandung. Pembelian tunai (cash), surat lengkap BPKB/STNK asli, garansi resmi showroom 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-6919-ufp-main.jpg',
+      1 => 'images/motorcycles/d-6919-ufp-speedo.jpg',
+    ),
+  ),
+  33 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'Genio CBS',
+    'style' => 'Matic',
+    'year' => 2024,
+    'color' => 'Sesuai Unit Showroom',
+    'mileage' => 0,
+    'engine_cc' => 110,
+    'plate_number' => 'D 4512 UFM',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 17600000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda Genio CBS tahun 2024 (D 4512 UFM) warna Sesuai Unit Showroom lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 2.400.000 dengan angsuran 35x Rp 800.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+    ),
+  ),
+  34 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'Genio CBS',
+    'style' => 'Matic',
+    'year' => 2022,
+    'color' => 'Merah Hitam',
+    'mileage' => 0,
+    'engine_cc' => 110,
+    'plate_number' => 'D 4841 UET',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 16600000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda Genio CBS tahun 2022 (D 4841 UET) warna Merah Hitam lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 2.500.000 dengan angsuran 35x Rp 771.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-4841-uet-main.jpg',
+    ),
+  ),
+  35 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'Genio CBS',
+    'style' => 'Matic',
+    'year' => 2022,
+    'color' => 'Hitam',
+    'mileage' => 21821,
+    'engine_cc' => 110,
+    'plate_number' => 'D 5259 ADT',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 16400000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda Genio CBS tahun 2022 (D 5259 ADT) warna Hitam lolos inspeksi showroom Sanjaya Motor Bandung. Odometer terverifikasi 21.821 km. Tersedia kredit DP mulai Rp 2.300.000 dengan angsuran 35x Rp 771.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-5259-adt-main.jpg',
+      1 => 'images/motorcycles/d-5259-adt-speedo.jpg',
+    ),
+  ),
+  36 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'Genio CBS-ISS',
+    'style' => 'Matic',
+    'year' => 2024,
+    'color' => 'Biru Doff',
+    'mileage' => 17665,
+    'engine_cc' => 110,
+    'plate_number' => 'D 3053 AEP',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 18100000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda Genio CBS-ISS tahun 2024 (D 3053 AEP) warna Biru Doff lolos inspeksi showroom Sanjaya Motor Bandung. Odometer terverifikasi 17.665 km. Tersedia kredit DP mulai Rp 2.600.000 dengan angsuran 35x Rp 815.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-3053-aep-main.jpg',
+      1 => 'images/motorcycles/d-3053-aep-speedo.jpg',
+    ),
+  ),
+  37 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'New Sonic 150R Standard',
+    'style' => 'Bebek',
+    'year' => 2024,
+    'color' => 'Sesuai Unit Showroom',
+    'mileage' => 0,
+    'engine_cc' => 150,
+    'plate_number' => 'D 4725 AES',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 22300000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda New Sonic 150R Standard tahun 2024 (D 4725 AES) warna Sesuai Unit Showroom lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 5.400.000 dengan angsuran 35x Rp 887.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+    ),
+  ),
+  38 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'PCX 160 ABS',
+    'style' => 'Matic',
+    'year' => 2023,
+    'color' => 'Putih',
+    'mileage' => 0,
+    'engine_cc' => 160,
+    'plate_number' => 'D 6000 KEW',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 31600000,
+    'highlight_badge' => 'Unit Pilihan',
+    'status' => 'ready',
+    'description' => 'Unit Honda PCX 160 ABS tahun 2023 (D 6000 KEW) warna Putih lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 3.600.000 dengan angsuran 35x Rp 1.455.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-6000-kew-main.jpg',
+    ),
+  ),
+  39 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'PCX 160 ABS',
+    'style' => 'Matic',
+    'year' => 2026,
+    'color' => 'Sesuai Unit Showroom',
+    'mileage' => 0,
+    'engine_cc' => 160,
+    'plate_number' => 'D 6556 ALN',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 34900000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda PCX 160 ABS tahun 2026 (D 6556 ALN) warna Sesuai Unit Showroom lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 4.300.000 dengan angsuran 35x Rp 1.550.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+    ),
+  ),
+  40 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'PCX 160 ABS',
+    'style' => 'Matic',
+    'year' => 2024,
+    'color' => 'Merah Doff',
+    'mileage' => 24587,
+    'engine_cc' => 160,
+    'plate_number' => 'Z 4137 DBL',
+    'tax_status' => 'Plat Z • Surat Lengkap',
+    'price' => 31400000,
+    'highlight_badge' => 'Unit Pilihan',
+    'status' => 'ready',
+    'description' => 'Unit Honda PCX 160 ABS tahun 2024 (Z 4137 DBL) warna Merah Doff lolos inspeksi showroom Sanjaya Motor Bandung. Odometer terverifikasi 24.587 km. Tersedia kredit DP mulai Rp 3.400.000 dengan angsuran 35x Rp 1.501.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/z-4137-dbl-main.jpg',
+      1 => 'images/motorcycles/z-4137-dbl-speedo.jpg',
+    ),
+  ),
+  41 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'Sonic 150R Standard',
+    'style' => 'Bebek',
+    'year' => 2022,
+    'color' => 'Hitam Merah',
+    'mileage' => 34261,
+    'engine_cc' => 150,
+    'plate_number' => 'D 6628 UEV',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 18600000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Honda Sonic 150R Standard tahun 2022 (D 6628 UEV) warna Hitam Merah lolos inspeksi showroom Sanjaya Motor Bandung. Odometer terverifikasi 34.261 km. Tersedia kredit DP mulai Rp 3.000.000 dengan angsuran 35x Rp 850.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-6628-uev-main.jpg',
+      1 => 'images/motorcycles/d-6628-uev-speedo.jpg',
+    ),
+  ),
+  42 => 
+  array (
+    'brand' => 'Kawasaki',
+    'model' => 'Ninja 250 ABS SE Smart Key',
+    'style' => 'Sport',
+    'year' => 2022,
+    'color' => 'Hitam Hijau (KRT)',
+    'mileage' => 0,
+    'engine_cc' => 250,
+    'plate_number' => 'D 4290 VFE',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 51000000,
+    'highlight_badge' => 'Unit Pilihan',
+    'status' => 'ready',
+    'description' => 'Unit Kawasaki Ninja 250 ABS SE Smart Key tahun 2022 (D 4290 VFE) warna Hitam Hijau (KRT) lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 6.000.000 dengan angsuran 35x Rp 2.680.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-4290-vfe-main.jpg',
+    ),
+  ),
+  43 => 
+  array (
+    'brand' => 'Kawasaki',
+    'model' => 'Ninja 250R FI',
+    'style' => 'Sport',
+    'year' => 2022,
+    'color' => 'Merah',
+    'mileage' => 17660,
+    'engine_cc' => 250,
+    'plate_number' => 'D 5450 ZFE',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 47300000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Kawasaki Ninja 250R FI tahun 2022 (D 5450 ZFE) warna Merah lolos inspeksi showroom Sanjaya Motor Bandung. Odometer terverifikasi 17.660 km. Tersedia kredit DP mulai Rp 6.600.000 dengan angsuran 35x Rp 2.418.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-5450-zfe-main.jpg',
+      1 => 'images/motorcycles/d-5450-zfe-speedo.jpg',
+    ),
+  ),
+  44 => 
+  array (
+    'brand' => 'Kawasaki',
+    'model' => 'W175 SE',
+    'style' => 'Sport',
+    'year' => 2021,
+    'color' => 'Sesuai Unit Showroom',
+    'mileage' => 0,
+    'engine_cc' => 177,
+    'plate_number' => 'Z 6261 AAJ',
+    'tax_status' => 'Plat Z • Surat Lengkap',
+    'price' => 24000000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Kawasaki W175 SE tahun 2021 (Z 6261 AAJ) warna Sesuai Unit Showroom lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 3.400.000 dengan angsuran 35x Rp 1.237.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+    ),
+  ),
+  45 => 
+  array (
+    'brand' => 'Vespa',
+    'model' => 'LX 125 i-Get FL',
+    'style' => 'Matic',
+    'year' => 2023,
+    'color' => 'Merah',
+    'mileage' => 0,
+    'engine_cc' => 125,
+    'plate_number' => 'D 6514 VFK',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Vespa LX 125 i-Get FL tahun 2023 (D 6514 VFK) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-6514-vfk-main.jpg',
+    ),
+  ),
+  46 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'MT-15',
+    'style' => 'Sport',
+    'year' => 2019,
+    'color' => 'Abu-abu Velg Merah',
+    'mileage' => 0,
+    'engine_cc' => 155,
+    'plate_number' => 'Z 2446 RN',
+    'tax_status' => 'Plat Z • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Yamaha MT-15 tahun 2019 (Z 2446 RN) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/z-2446-rn-main.jpg',
+    ),
+  ),
+  47 => 
+  array (
+    'brand' => 'Honda',
+    'model' => 'All New Vario 160 ABS',
+    'style' => 'Matic',
+    'year' => 2023,
+    'color' => 'Putih',
+    'mileage' => 18796,
+    'engine_cc' => 160,
+    'plate_number' => 'D 5735 UFC',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Honda All New Vario 160 ABS tahun 2023 (D 5735 UFC) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-5735-ufc-main.jpg',
+      1 => 'images/motorcycles/d-5735-ufc-speedo.jpg',
+    ),
+  ),
+  48 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'R15 VVA',
+    'style' => 'Sport',
+    'year' => 2019,
+    'color' => 'Hitam',
+    'mileage' => 25972,
+    'engine_cc' => 155,
+    'plate_number' => 'D 6413 ACR',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Yamaha R15 VVA tahun 2019 (D 6413 ACR) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-6413-acr-main.jpg',
+      1 => 'images/motorcycles/d-6413-acr-speedo.jpg',
+    ),
+  ),
+  49 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'Vixion New VVA',
+    'style' => 'Sport',
+    'year' => 2023,
+    'color' => 'Biru Silver',
+    'mileage' => 8962,
+    'engine_cc' => 150,
+    'plate_number' => 'D 6897 AEN',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Yamaha Vixion New VVA tahun 2023 (D 6897 AEN) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-6897-aen-main.jpg',
+      1 => 'images/motorcycles/d-6897-aen-speedo.jpg',
+    ),
+  ),
+  50 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'FreeGo 125',
+    'style' => 'Matic',
+    'year' => 2025,
+    'color' => 'Putih Biru',
+    'mileage' => 4827,
+    'engine_cc' => 125,
+    'plate_number' => 'D 4511 AFE',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Yamaha FreeGo 125 tahun 2025 (D 4511 AFE) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-4511-afe-main.jpg',
+      1 => 'images/motorcycles/d-4511-afe-speedo.jpg',
+    ),
+  ),
+  51 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'Gear 125',
+    'style' => 'Matic',
+    'year' => 2023,
+    'color' => 'Biru Doff',
+    'mileage' => 17758,
+    'engine_cc' => 125,
+    'plate_number' => 'D 4421 BOS',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Yamaha Gear 125 tahun 2023 (D 4421 BOS) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-4421-bos-main.jpg',
+      1 => 'images/motorcycles/d-4421-bos-speedo.jpg',
+    ),
+  ),
+  52 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'Lexi LX 155 S',
+    'style' => 'Matic',
+    'year' => 2024,
+    'color' => 'Hitam Doff',
+    'mileage' => 6314,
+    'engine_cc' => 155,
+    'plate_number' => 'D 3378 AER',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Yamaha Lexi LX 155 S tahun 2024 (D 3378 AER) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-3378-aer-main.jpg',
+      1 => 'images/motorcycles/d-3378-aer-speedo.jpg',
+    ),
+  ),
+  53 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'Mio M3 125 CW',
+    'style' => 'Matic',
+    'year' => 2023,
+    'color' => 'Hitam Doff',
+    'mileage' => 20633,
+    'engine_cc' => 125,
+    'plate_number' => 'D 3425 AEJ',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 0,
+    'highlight_badge' => NULL,
+    'status' => 'sold',
+    'description' => 'Unit Yamaha Mio M3 125 CW tahun 2023 (D 3425 AEJ) telah terjual melalui showroom Sanjaya Motor Bandung.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-3425-aej-main.jpg',
+      1 => 'images/motorcycles/d-3425-aej-speedo.jpg',
+    ),
+  ),
+  54 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'Aerox Alpha CyberCity',
+    'style' => 'Matic',
+    'year' => 2025,
+    'color' => 'CyberCity Blue',
+    'mileage' => 7788,
+    'engine_cc' => 155,
+    'plate_number' => 'D 4437 AFB',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 30900000,
+    'highlight_badge' => 'KM Rendah',
+    'status' => 'ready',
+    'description' => 'Unit Yamaha Aerox Alpha CyberCity tahun 2025 (D 4437 AFB) warna CyberCity Blue lolos inspeksi showroom Sanjaya Motor Bandung. Odometer terverifikasi 7.788 km. Tersedia kredit DP mulai Rp 5.300.000 dengan angsuran 35x Rp 1.316.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-4437-afb-main.jpg',
+      1 => 'images/motorcycles/d-4437-afb-speedo.jpg',
+    ),
+  ),
+  55 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'All New Aerox 155 VVA',
+    'style' => 'Matic',
+    'year' => 2026,
+    'color' => 'Abu-abu Hitam',
+    'mileage' => 0,
+    'engine_cc' => 155,
+    'plate_number' => 'D 6358 UFX',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 28100000,
+    'highlight_badge' => 'Tahun 2026',
+    'status' => 'ready',
+    'description' => 'Unit Yamaha All New Aerox 155 VVA tahun 2026 (D 6358 UFX) warna Abu-abu Hitam lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 3.800.000 dengan angsuran 35x Rp 1.250.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-6358-ufx-main.jpg',
+    ),
+  ),
+  56 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'All New Aerox 155 VVA ABS',
+    'style' => 'Matic',
+    'year' => 2024,
+    'color' => 'Sesuai Unit Showroom',
+    'mileage' => 0,
+    'engine_cc' => 155,
+    'plate_number' => 'D 2489 AEQ',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 28400000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Yamaha All New Aerox 155 VVA ABS tahun 2024 (D 2489 AEQ) warna Sesuai Unit Showroom lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 4.000.000 dengan angsuran 35x Rp 1.286.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+    ),
+  ),
+  57 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'All New NMAX 155 ABS Connected',
+    'style' => 'Matic',
+    'year' => 2021,
+    'color' => 'Sesuai Unit Showroom',
+    'mileage' => 0,
+    'engine_cc' => 155,
+    'plate_number' => 'D 2416 ADP',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 28700000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Yamaha All New NMAX 155 ABS Connected tahun 2021 (D 2416 ADP) warna Sesuai Unit Showroom lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 3.200.000 dengan angsuran 35x Rp 1.434.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+    ),
+  ),
+  58 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'All New R15 V4 Connected',
+    'style' => 'Sport',
+    'year' => 2023,
+    'color' => 'Biru Hitam',
+    'mileage' => 10951,
+    'engine_cc' => 155,
+    'plate_number' => 'D 3758 AEP',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 25500000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Yamaha All New R15 V4 Connected tahun 2023 (D 3758 AEP) warna Biru Hitam lolos inspeksi showroom Sanjaya Motor Bandung. Odometer terverifikasi 10.951 km. Tersedia kredit DP mulai Rp 2.900.000 dengan angsuran 35x Rp 1.441.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-3758-aep-main.jpg',
+      1 => 'images/motorcycles/d-3758-aep-speedo.jpg',
+    ),
+  ),
+  59 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'All New XSR 155',
+    'style' => 'Sport',
+    'year' => 2023,
+    'color' => 'Sesuai Unit Showroom',
+    'mileage' => 0,
+    'engine_cc' => 155,
+    'plate_number' => 'D 2839 AEB',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 33600000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Yamaha All New XSR 155 tahun 2023 (D 2839 AEB) warna Sesuai Unit Showroom lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 6.700.000 dengan angsuran 35x Rp 1.415.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+    ),
+  ),
+  60 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'Fazzio Hybrid',
+    'style' => 'Matic',
+    'year' => 2026,
+    'color' => 'Hitam Merah',
+    'mileage' => 0,
+    'engine_cc' => 125,
+    'plate_number' => 'D 5157 ZGF',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 21200000,
+    'highlight_badge' => 'Tahun 2026',
+    'status' => 'ready',
+    'description' => 'Unit Yamaha Fazzio Hybrid tahun 2026 (D 5157 ZGF) warna Hitam Merah lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 2.300.000 dengan angsuran 35x Rp 977.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-5157-zgf-main.jpg',
+    ),
+  ),
+  61 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'FreeGo 125',
+    'style' => 'Matic',
+    'year' => 2023,
+    'color' => 'Merah Putih',
+    'mileage' => 0,
+    'engine_cc' => 125,
+    'plate_number' => 'D 2543 VFG',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 18800000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Yamaha FreeGo 125 tahun 2023 (D 2543 VFG) warna Merah Putih lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 4.300.000 dengan angsuran 35x Rp 773.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-2543-vfg-main.jpg',
+    ),
+  ),
+  62 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'FreeGo 125 S',
+    'style' => 'Matic',
+    'year' => 2025,
+    'color' => 'Hitam Doff',
+    'mileage' => 11106,
+    'engine_cc' => 125,
+    'plate_number' => 'D 4479 VFW',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 21500000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Yamaha FreeGo 125 S tahun 2025 (D 4479 VFW) warna Hitam Doff lolos inspeksi showroom Sanjaya Motor Bandung. Odometer terverifikasi 11.106 km. Tersedia kredit DP mulai Rp 4.900.000 dengan angsuran 35x Rp 861.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-4479-vfw-main.jpg',
+      1 => 'images/motorcycles/d-4479-vfw-speedo.jpg',
+    ),
+  ),
+  63 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'Gear 125',
+    'style' => 'Matic',
+    'year' => 2023,
+    'color' => 'Sesuai Unit Showroom',
+    'mileage' => 0,
+    'engine_cc' => 125,
+    'plate_number' => 'D 2363 SBW',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 15500000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Yamaha Gear 125 tahun 2023 (D 2363 SBW) warna Sesuai Unit Showroom lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 2.400.000 dengan angsuran 35x Rp 701.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+    ),
+  ),
+  64 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'Gear 125',
+    'style' => 'Matic',
+    'year' => 2022,
+    'color' => 'Sesuai Unit Showroom',
+    'mileage' => 0,
+    'engine_cc' => 125,
+    'plate_number' => 'D 3617 ADT',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 14900000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Yamaha Gear 125 tahun 2022 (D 3617 ADT) warna Sesuai Unit Showroom lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 2.300.000 dengan angsuran 35x Rp 699.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+    ),
+  ),
+  65 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'Gear 125',
+    'style' => 'Matic',
+    'year' => 2022,
+    'color' => 'Putih Biru',
+    'mileage' => 30440,
+    'engine_cc' => 125,
+    'plate_number' => 'D 4453 UEQ',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 14700000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Yamaha Gear 125 tahun 2022 (D 4453 UEQ) warna Putih Biru lolos inspeksi showroom Sanjaya Motor Bandung. Odometer terverifikasi 30.440 km. Tersedia kredit DP mulai Rp 2.100.000 dengan angsuran 35x Rp 699.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-4453-ueq-main.jpg',
+      1 => 'images/motorcycles/d-4453-ueq-speedo.jpg',
+    ),
+  ),
+  66 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'Gear 125',
+    'style' => 'Matic',
+    'year' => 2022,
+    'color' => 'Sesuai Unit Showroom',
+    'mileage' => 0,
+    'engine_cc' => 125,
+    'plate_number' => 'D 4735 ADT',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 14900000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Yamaha Gear 125 tahun 2022 (D 4735 ADT) warna Sesuai Unit Showroom lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 2.300.000 dengan angsuran 35x Rp 699.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+    ),
+  ),
+  67 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'Gear 125',
+    'style' => 'Matic',
+    'year' => 2024,
+    'color' => 'Hitam Ungu',
+    'mileage' => 13555,
+    'engine_cc' => 125,
+    'plate_number' => 'D 6982 ZFQ',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 16100000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Yamaha Gear 125 tahun 2024 (D 6982 ZFQ) warna Hitam Ungu lolos inspeksi showroom Sanjaya Motor Bandung. Odometer terverifikasi 13.555 km. Tersedia kredit DP mulai Rp 2.600.000 dengan angsuran 35x Rp 721.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-6982-zfq-main.jpg',
+      1 => 'images/motorcycles/d-6982-zfq-speedo.jpg',
+    ),
+  ),
+  68 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'Gear 125 S',
+    'style' => 'Matic',
+    'year' => 2024,
+    'color' => 'Biru Doff',
+    'mileage' => 5615,
+    'engine_cc' => 125,
+    'plate_number' => 'D 5878 AEU',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 16600000,
+    'highlight_badge' => 'KM Rendah',
+    'status' => 'ready',
+    'description' => 'Unit Yamaha Gear 125 S tahun 2024 (D 5878 AEU) warna Biru Doff lolos inspeksi showroom Sanjaya Motor Bandung. Odometer terverifikasi 5.615 km. Tersedia kredit DP mulai Rp 2.600.000 dengan angsuran 35x Rp 747.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-5878-aeu-main.jpg',
+      1 => 'images/motorcycles/d-5878-aeu-speedo.jpg',
+    ),
+  ),
+  69 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'Gear 125 S',
+    'style' => 'Matic',
+    'year' => 2024,
+    'color' => 'Biru Doff',
+    'mileage' => 0,
+    'engine_cc' => 125,
+    'plate_number' => 'D 2494 AEY',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 16800000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Yamaha Gear 125 S tahun 2024 (D 2494 AEY) warna Biru Doff lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 2.800.000 dengan angsuran 35x Rp 747.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-2494-aey-main.jpg',
+    ),
+  ),
+  70 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'Grand Filano Hybrid Neo',
+    'style' => 'Matic',
+    'year' => 2024,
+    'color' => 'Kuning Pastel',
+    'mileage' => 0,
+    'engine_cc' => 125,
+    'plate_number' => 'D 6957 AES',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 24600000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Yamaha Grand Filano Hybrid Neo tahun 2024 (D 6957 AES) warna Kuning Pastel lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 2.700.000 dengan angsuran 35x Rp 1.156.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-6957-aes-main.jpg',
+    ),
+  ),
+  71 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'MT-15',
+    'style' => 'Sport',
+    'year' => 2019,
+    'color' => 'Sesuai Unit Showroom',
+    'mileage' => 0,
+    'engine_cc' => 155,
+    'plate_number' => 'D 3538 ADE',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 22300000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Yamaha MT-15 tahun 2019 (D 3538 ADE) warna Sesuai Unit Showroom lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 3.900.000 dengan angsuran 35x Rp 1.022.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+    ),
+  ),
+  72 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'NMAX Turbo Tech MAX',
+    'style' => 'Matic',
+    'year' => 2025,
+    'color' => 'Hitam Doff (Magma Black)',
+    'mileage' => 0,
+    'engine_cc' => 155,
+    'plate_number' => 'D 3556 AFB',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 38700000,
+    'highlight_badge' => 'Unit Pilihan',
+    'status' => 'ready',
+    'description' => 'Unit Yamaha NMAX Turbo Tech MAX tahun 2025 (D 3556 AFB) warna Hitam Doff (Magma Black) lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 5.800.000 dengan angsuran 35x Rp 1.685.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-3556-afb-main.jpg',
+    ),
+  ),
+  73 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'NMAX Turbo Tech MAX',
+    'style' => 'Matic',
+    'year' => 2025,
+    'color' => 'Hitam Doff (Magma Black)',
+    'mileage' => 987,
+    'engine_cc' => 155,
+    'plate_number' => 'D 4526 UFN',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 39800000,
+    'highlight_badge' => 'KM Rendah',
+    'status' => 'ready',
+    'description' => 'Unit Yamaha NMAX Turbo Tech MAX tahun 2025 (D 4526 UFN) warna Hitam Doff (Magma Black) lolos inspeksi showroom Sanjaya Motor Bandung. Odometer terverifikasi 987 km. Tersedia kredit DP mulai Rp 6.900.000 dengan angsuran 35x Rp 1.685.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-4526-ufn-main.jpg',
+      1 => 'images/motorcycles/d-4526-ufn-speedo.jpg',
+    ),
+  ),
+  74 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'NMAX Turbo Tech MAX',
+    'style' => 'Matic',
+    'year' => 2025,
+    'color' => 'Sesuai Unit Showroom',
+    'mileage' => 0,
+    'engine_cc' => 155,
+    'plate_number' => 'D 6956 AFA',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 38700000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Yamaha NMAX Turbo Tech MAX tahun 2025 (D 6956 AFA) warna Sesuai Unit Showroom lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 5.800.000 dengan angsuran 35x Rp 1.685.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+    ),
+  ),
+  75 => 
+  array (
+    'brand' => 'Yamaha',
+    'model' => 'XSR 155',
+    'style' => 'Sport',
+    'year' => 2021,
+    'color' => 'Hijau Doff',
+    'mileage' => 0,
+    'engine_cc' => 155,
+    'plate_number' => 'D 6173 ADM',
+    'tax_status' => 'Plat D Bandung • Surat Lengkap',
+    'price' => 25900000,
+    'highlight_badge' => NULL,
+    'status' => 'ready',
+    'description' => 'Unit Yamaha XSR 155 tahun 2021 (D 6173 ADM) warna Hijau Doff lolos inspeksi showroom Sanjaya Motor Bandung. Tersedia kredit DP mulai Rp 3.100.000 dengan angsuran 35x Rp 1.397.000/bln. Surat lengkap BPKB & STNK asli, garansi mesin 30 hari.',
+    'photos' => 
+    array (
+      0 => 'images/motorcycles/d-6173-adm-main.jpg',
+    ),
+  ),
+);

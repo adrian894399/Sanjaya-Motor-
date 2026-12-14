@@ -42,12 +42,12 @@ class PublicPortalTest extends TestCase
             ->assertOk()
             ->assertSee('Katalog Motor Bekas Pilihan')
             ->assertSee('Filter Aktif:')
-            ->assertSee('Vario 160 ABS Grande')
-            ->assertDontSee('Ninja 250 FI Smart Key');
+            ->assertSee('PCX 160 ABS')
+            ->assertDontSee('Ninja 250 ABS SE Smart Key');
 
         $this->get('/katalog?brands[]=Honda&brands[]=Yamaha&price_range=15_25&mileage_range=under_10k')
             ->assertOk()
-            ->assertSee('Vario 160 ABS Grande')
+            ->assertSee('Gear 125 S')
             ->assertSee('Jaminan Buyback 30 Hari');
     }
 
@@ -119,7 +119,7 @@ class PublicPortalTest extends TestCase
             ->assertDontSee('Titip Showroom (Konsinyasi)')
             ->assertDontSee('Jual / Titip Motor');
 
-        $soldUnit = Motorcycle::query()->sold()->firstOrFail();
+        $soldUnit = Motorcycle::query()->sold()->latest()->orderByDesc('id')->firstOrFail();
         $soldPriceFormatted = 'Rp ' . number_format($soldUnit->price, 0, ',', '.');
 
         $this->get('/katalog?status=sold')
@@ -128,8 +128,10 @@ class PublicPortalTest extends TestCase
             ->assertSee('bg-red-600')
             ->assertSee('UNIT TELAH TERJUAL')
             ->assertDontSee('Lihat Arsip')
-            ->assertDontSee('Harga Terakhir')
-            ->assertDontSee($soldPriceFormatted);
+            ->assertDontSee('Harga Terakhir');
+        if ($soldUnit->price > 0) {
+            $this->get('/katalog?status=sold')->assertDontSee($soldPriceFormatted);
+        }
     }
 
     public function test_sell_and_trade_in_require_plate_conditions_and_three_photos_and_render_visual_picker(): void
