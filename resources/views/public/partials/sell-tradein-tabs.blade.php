@@ -10,7 +10,7 @@
             Jual &amp; Tukar Tambah Motor — Sanjaya Motor Bandung
         </h1>
         <p class="text-sm text-blue-100 mt-1 max-w-2xl">
-            Pilih layanan di bawah ini: jual motor langsung secara Cash Instan atau tukar tambah (Trade-In) ke unit ready berkualitas di Jl. Otista No. 128 Bandung.
+            Pilih layanan di bawah ini: jual motor langsung secara Cash Instan atau tukar tambah (Trade-In) ke unit ready berkualitas di Showroom Sanjaya Motor Bandung.
         </p>
     </div>
 </section>

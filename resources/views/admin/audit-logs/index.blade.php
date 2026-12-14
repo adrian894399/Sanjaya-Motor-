@@ -104,7 +104,7 @@
         <div class="max-w-2xl">
             <h2 class="text-base font-extrabold">Kerahasiaan &amp; Akuntabilitas Data Terjamin</h2>
             <p class="text-xs sm:text-sm text-blue-100 mt-1">
-                Seluruh log mutasi harga acuan, potongan kondisi, serta parameter leasing tersimpan permanen untuk audit kepatuhan Sanjaya Motor Otista 128.
+                Seluruh log mutasi harga acuan, potongan kondisi, serta parameter leasing tersimpan permanen untuk audit kepatuhan Showroom Sanjaya Motor Bandung.
             </p>
         </div>
 

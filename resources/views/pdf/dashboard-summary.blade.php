@@ -23,7 +23,7 @@
                         @endif
                         <td>
                             <p class="brand">LAPORAN RINGKASAN SHOWROOM</p>
-                            <p class="sub">{{ $settings['showroom_name'] ?? 'SANJAYA MOTOR' }} &bull; {{ $settings['address'] ?? 'Jl. Otista No. 128, Bandung' }}</p>
+                            <p class="sub">{{ $settings['showroom_name'] ?? 'SANJAYA MOTOR' }} &bull; {{ $settings['address'] ?? 'Jl. Ibu Inggit Garnasih (Ciateul) No. 147, Bandung' }}</p>
                             <p class="sub">Periode {{ now()->translatedFormat('F Y') }} &bull; Dicetak oleh {{ $user->name }} ({{ $user->roleLabel() }})</p>
                         </td>
                     </tr>

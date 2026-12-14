@@ -25,7 +25,7 @@
                         @endif
                         <td>
                             <p class="brand">SERTIFIKAT INTEGRITAS AUDIT LOG</p>
-                            <p class="sub">{{ $settings['showroom_name'] ?? 'SANJAYA MOTOR' }} &bull; {{ $settings['address'] ?? 'Jl. Otto Iskandardinata No. 128, Kota Bandung' }}</p>
+                            <p class="sub">{{ $settings['showroom_name'] ?? 'SANJAYA MOTOR' }} &bull; {{ $settings['address'] ?? 'Jl. Ibu Inggit Garnasih (Ciateul) No. 147, Kota Bandung' }}</p>
                             <p class="sub">Dicetak: {{ $generatedAt->translatedFormat('d F Y, H:i') }} WIB &bull; Otorisasi: {{ $owner?->name }} (OWNER)</p>
                         </td>
                     </tr>

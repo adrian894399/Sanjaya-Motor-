@@ -79,7 +79,7 @@ class AuditLogController extends Controller
     {
         $logs = RuleAuditLog::query()->with('user')->latest('created_at')->limit(50)->get();
         $settings = ShowroomSetting::getAllCached();
-        $integrityHash = strtoupper(hash('sha256', $logs->pluck('id')->implode('-') . '|SANJAYA-OTISTA-128'));
+        $integrityHash = strtoupper(hash('sha256', $logs->pluck('id')->implode('-') . '|SANJAYA-CIATEUL-147'));
 
         $pdf = Pdf::loadView('pdf.sertifikat-audit', [
             'logs' => $logs,

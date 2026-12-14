@@ -36,7 +36,7 @@
     <div class="rounded-[12px] bg-[#EFF4FF] border border-blue-100 p-5">
         <div class="bg-white rounded-[10px] p-4 shadow-xs space-y-2">
             <div class="flex items-center justify-between text-xs font-bold">
-                <span class="text-muted uppercase">Kapasitas Slot Otista 128</span>
+                <span class="text-muted uppercase">Kapasitas Slot Showroom</span>
                 <span class="text-ink">{{ $slotPercent }}% Terisi</span>
             </div>
             <div class="flex items-center justify-between text-xs">

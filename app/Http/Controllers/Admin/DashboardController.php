@@ -170,7 +170,7 @@ class DashboardController extends Controller
                     'status' => $bk->status,
                     'status_label' => $bookingStatusLabels[$bk->status] ?? ucfirst($bk->status),
                     'detail_url' => route('admin.submissions.index', ['tab' => 'bookings']),
-                    'wa_text' => "Halo {$bk->customer_name}, kami dari Sanjaya Motor Bandung mengonfirmasi jadwal cek unit {$unitName} pada {$visitDate} sesi {$bk->visit_slot} di Jl. Otista No. 128.",
+                    'wa_text' => "Halo {$bk->customer_name}, kami dari Sanjaya Motor Bandung mengonfirmasi jadwal cek unit {$unitName} pada {$visitDate} sesi {$bk->visit_slot} di Jl. Ibu Inggit Garnasih (Ciateul) No. 147, Bandung.",
                     'created_at' => $bk->created_at,
                 ];
             });

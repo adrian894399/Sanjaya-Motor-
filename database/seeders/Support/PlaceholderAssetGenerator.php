@@ -47,7 +47,7 @@ class PlaceholderAssetGenerator
   </g>
   <text x="480" y="455" text-anchor="middle" fill="#FACC15" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2">{$safeBrand} • {$year}</text>
   <text x="480" y="505" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="38" font-weight="800">{$safeModel}</text>
-  <text x="480" y="555" text-anchor="middle" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="17">Jl. Otto Iskandardinata No. 128, Bandung • Garansi Mesin 30 Hari</text>
+  <text x="480" y="555" text-anchor="middle" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="17">Jl. Ibu Inggit Garnasih No. 147, Bandung • Pusat Motor Bekas Sejak 1981</text>
 </svg>
 SVG;
 
@@ -90,7 +90,7 @@ SVG;
   </g>
   <text x="480" y="490" text-anchor="middle" fill="#FACC15" font-family="Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="2">{$safeEyebrow}</text>
   <text x="480" y="542" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="34" font-weight="800">{$safeTitle}</text>
-  <text x="480" y="586" text-anchor="middle" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="18">SANJAYA MOTOR — Jl. Otista No. 128, Kota Bandung</text>
+  <text x="480" y="586" text-anchor="middle" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="18">SANJAYA MOTOR — Jl. Ibu Inggit Garnasih No. 147, Kota Bandung</text>
 </svg>
 SVG;
 

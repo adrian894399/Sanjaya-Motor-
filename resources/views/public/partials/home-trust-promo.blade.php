@@ -31,7 +31,7 @@
 {{-- 5-Column Trust Strip: Kenapa Pilih Sanjaya Motor? --}}
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
     <div class="text-center max-w-2xl mx-auto mb-8">
-        <p class="text-xs font-extrabold uppercase tracking-wider text-cta">JAMINAN KUALITAS OTISTA 128</p>
+        <p class="text-xs font-extrabold uppercase tracking-wider text-cta">JAMINAN KUALITAS SEJAK 1981</p>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">Kenapa Pilih Sanjaya Motor?</h2>
     </div>
 

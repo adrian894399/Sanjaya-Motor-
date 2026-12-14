@@ -7,7 +7,7 @@
         <div>
             <p class="text-[11px] font-extrabold uppercase tracking-wider text-navy">MANAJEMEN TAMPILAN WEB</p>
             <h1 class="text-2xl font-extrabold text-[#0B1C30] tracking-tight mt-0.5">Banner Promo &amp; Pengaturan Showroom</h1>
-            <p class="text-sm text-muted">Atur slider banner beranda dan identitas kontak showroom Otista 128</p>
+            <p class="text-sm text-muted">Atur slider banner beranda dan identitas kontak Showroom Sanjaya Motor Bandung</p>
         </div>
         <span class="px-3.5 py-2 rounded-full bg-navy-light text-navy text-xs font-bold w-fit">
             &bull; Semua Perubahan Langsung Sinkron ke Web Pembeli

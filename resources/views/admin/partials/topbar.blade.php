@@ -22,7 +22,7 @@
 
         <div class="flex items-center gap-2 min-w-0">
             <span class="hidden sm:inline-flex w-8 h-8 rounded-[8px] bg-cta-soft text-cta items-center justify-center font-bold text-sm shrink-0">&#8962;</span>
-            <p class="text-sm sm:text-base font-bold text-ink truncate">Panel Manajemen Showroom Otista 128</p>
+            <p class="text-sm sm:text-base font-bold text-ink truncate">Panel Manajemen Showroom Sanjaya Motor</p>
         </div>
     </div>
 

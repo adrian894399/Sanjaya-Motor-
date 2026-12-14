@@ -49,7 +49,7 @@
                     <p class="text-sm font-extrabold">Jadwal Cek Unit Berhasil Tercatat ({{ $bs['code'] ?? '#BK' }})!</p>
                     <p class="text-xs sm:text-sm mt-1">
                         Terima kasih <strong>{{ $bs['customer_name'] }}</strong>, jadwal pengecekan <strong>{{ $bs['unit'] }}</strong> tercatat untuk
-                        <strong>{{ $bs['visit_date'] }}</strong> sesi <strong>{{ $bs['visit_slot'] }}</strong> di Jl. Otista No. 128, Bandung.
+                        <strong>{{ $bs['visit_date'] }}</strong> sesi <strong>{{ $bs['visit_slot'] }}</strong> di Jl. Ibu Inggit Garnasih (Ciateul) No. 147, Bandung.
                     </p>
                 </div>
                 <button
@@ -206,7 +206,7 @@
 
                     <div class="pt-4 border-t border-line text-xs text-muted space-y-1">
                         <p class="font-bold text-ink">Lokasi Pengecekan Fisik:</p>
-                        <p>{{ $showroomSettings['address'] ?? 'Jl. Otto Iskandardinata (Otista) No. 128, Kota Bandung' }}</p>
+                        <p>{{ $showroomSettings['address'] ?? 'Jl. Ibu Inggit Garnasih (Ciateul) No. 147, Kota Bandung' }}</p>
                     </div>
                 </div>
             </aside>

@@ -34,7 +34,7 @@
                 </div>
                 <div class="w-11 h-11 rounded-[8px] bg-[#DCE9FF] text-navy flex items-center justify-center font-extrabold text-sm">ST</div>
             </div>
-            <p class="text-xs text-muted">Siap tayang &amp; cek fisik di Showroom Otista 128</p>
+            <p class="text-xs text-muted">Siap tayang &amp; cek fisik di Showroom Sanjaya Motor</p>
         </div>
 
         <div class="sm-card p-5 flex flex-col justify-between gap-5">

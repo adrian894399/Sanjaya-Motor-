@@ -91,7 +91,7 @@ class ExcelExportService
         }
         $colsXml .= '</cols>';
 
-        $subtitle = 'SANJAYA MOTOR BANDUNG (Jl. Otista No. 128) — Diekspor: ' . now()->translatedFormat('d F Y H:i') . ' WIB | Total: ' . count($rows) . ' data';
+        $subtitle = 'SANJAYA MOTOR BANDUNG (Jl. Ibu Inggit Garnasih No. 147) — Diekspor: ' . now()->translatedFormat('d F Y H:i') . ' WIB | Total: ' . count($rows) . ' data';
 
         $sheetData = '<sheetData>';
         $sheetData .= '<row r="1" ht="26" customHeight="1">' . $this->inlineCell('A1', $reportHeading, 1) . '</row>';

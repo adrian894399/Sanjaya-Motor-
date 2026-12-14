@@ -28,9 +28,9 @@
             <div>
                 <h3 class="text-sm font-extrabold text-ink mb-3">Lokasi & Kontak</h3>
                 <p class="text-xs sm:text-sm text-muted leading-relaxed">
-                    {{ $showroomSettings['address'] ?? 'Jl. Otto Iskandardinata (Otista) No. 128, Kota Bandung' }}
+                    {{ $showroomSettings['address'] ?? 'Jl. Ibu Inggit Garnasih (Ciateul) No. 147, Kota Bandung' }}
                 </p>
-                <p class="text-xs text-muted mt-2">Telepon: {{ $showroomSettings['phone_display'] ?? '(022) 420-8128' }}</p>
+                <p class="text-xs text-muted mt-2">Telepon: {{ $showroomSettings['phone_display'] ?? '(022) 5200541' }}</p>
                 <p class="text-xs text-muted">Email: {{ $showroomSettings['email'] ?? 'halo@sanjayamotor.id' }}</p>
             </div>
 

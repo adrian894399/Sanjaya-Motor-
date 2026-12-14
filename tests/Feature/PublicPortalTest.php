@@ -32,8 +32,10 @@ class PublicPortalTest extends TestCase
             ->assertSee('SANJAYA MOTOR')
             ->assertSee('Unit Ready Pilihan Minggu Ini')
             ->assertSee('Kenapa Pilih Sanjaya Motor?')
-            ->assertSee('Cek Unit &amp; Test Ride Langsung di Otista Bandung', false)
-            ->assertSee('maps.google.com/maps')
+            ->assertSee('Cek Unit &amp; Test Ride Langsung di Showroom Sanjaya Motor', false)
+            ->assertSee('google.com/maps/embed')
+            ->assertSee('Jl. Ibu Inggit Garnasih')
+            ->assertDontSee('Otista')
             ->assertDontSee('Jelajahi Berdasarkan Merek')
             ->assertDontSee('Kategori Tipe Motor')
             ->assertDontSee('Terapkan Filter');

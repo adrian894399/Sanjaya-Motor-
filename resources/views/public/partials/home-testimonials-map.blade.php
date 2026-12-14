@@ -4,7 +4,7 @@
             'initials' => 'RP',
             'name' => 'Rizky Pratama',
             'unit' => 'Honda Vario 160 ABS',
-            'quote' => 'Ambil Vario 160 di Sanjaya Motor Otista, kondisi bodi dan mesin benar-benar masih segar dengan kilometer rendah. Surat BPKB dan faktur langsung dicek bersama sebelum transaksi.',
+            'quote' => 'Ambil Vario 160 di Showroom Sanjaya Motor Bandung, kondisi bodi dan mesin benar-benar masih segar dengan kilometer rendah. Surat BPKB dan faktur langsung dicek bersama sebelum transaksi.',
         ],
         [
             'initials' => 'SR',
@@ -20,13 +20,13 @@
         ],
     ];
 
-    $address = $showroomSettings['address'] ?? 'Jl. Otto Iskandardinata (Otista) No. 128, Kota Bandung, Jawa Barat 40242';
+    $address = $showroomSettings['address'] ?? 'Jl. Ibu Inggit Garnasih (Ciateul) No. 147, Ciateul, Kec. Regol, Kota Bandung, Jawa Barat 40252';
     $openingHours = $showroomSettings['opening_hours'] ?? 'Senin – Sabtu: 08.30 – 17.30 WIB • Minggu: 09.00 – 16.00 WIB';
-    $phoneDisplay = $showroomSettings['phone_display'] ?? '(022) 420-8128 / 0812-2001-0128';
+    $phoneDisplay = $showroomSettings['phone_display'] ?? '(022) 5200541';
     $mapsUrl = ! empty($showroomSettings['maps_url'])
         ? $showroomSettings['maps_url']
-        : 'https://maps.google.com/?q=' . urlencode('Jl. Otto Iskandardinata No. 128, Bandung');
-    $mapsEmbedUrl = 'https://maps.google.com/maps?q=' . urlencode('Jl. Otto Iskandardinata No. 128, Bandung') . '&t=&z=16&ie=UTF8&iwloc=&output=embed';
+        : 'https://maps.google.com/?q=' . urlencode('Sanjaya Motor, Jl. Ibu Inggit Garnasih No. 147, Bandung');
+    $mapsEmbedUrl = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.6511050933746!2d107.60809287358683!3d-6.932238267853792!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e88342d00ca7%3A0x89844127f80a58ff!2sSanjaya%20Motor!5e0!3m2!1sen!2sid!4v1754452400815!5m2!1sen!2sid';
 @endphp
 
 {{-- Customer Testimonials --}}
@@ -70,7 +70,7 @@
             <div>
                 <p class="text-xs font-extrabold uppercase tracking-wider text-cta">LOKASI SHOWROOM</p>
                 <h2 class="text-xl sm:text-2xl font-extrabold text-ink mt-1 leading-snug">
-                    Cek Unit &amp; Test Ride Langsung di Otista Bandung
+                    Cek Unit &amp; Test Ride Langsung di Showroom Sanjaya Motor
                 </h2>
             </div>
 
@@ -119,7 +119,7 @@
                 <button
                     type="button"
                     data-open-wa-modal
-                    data-wa-context="Halo Admin Sanjaya Motor Bandung, saya berencana berkunjung ke showroom Jl. Otista No. 128 untuk cek unit."
+                    data-wa-context="Halo Admin Sanjaya Motor Bandung, saya berencana berkunjung ke showroom Jl. Ibu Inggit Garnasih (Ciateul) No. 147 untuk cek unit."
                     class="px-4 py-2.5 rounded-[8px] bg-whatsapp hover:bg-ready text-white text-xs sm:text-sm font-extrabold transition cursor-pointer"
                 >
                     Chat WhatsApp Showroom
@@ -131,7 +131,7 @@
         <div class="lg:col-span-7 p-4 sm:p-5 bg-canvas flex">
             <div class="relative w-full min-h-[340px] lg:min-h-[380px] rounded-[12px] border border-line overflow-hidden bg-slate-100 shadow-xs">
                 <iframe
-                    title="Peta Lokasi Showroom Sanjaya Motor — Jl. Otto Iskandardinata No. 128, Bandung"
+                    title="Peta Lokasi Showroom Sanjaya Motor — Jl. Ibu Inggit Garnasih (Ciateul) No. 147, Bandung"
                     src="{{ $mapsEmbedUrl }}"
                     class="w-full h-full min-h-[340px] lg:min-h-[380px] border-0"
                     loading="lazy"

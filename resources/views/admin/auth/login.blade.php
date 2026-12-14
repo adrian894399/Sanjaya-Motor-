@@ -157,7 +157,7 @@
                 <span>SSL 256-bit Encrypted Connection</span>
                 <span class="inline-flex items-center gap-1.5">
                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    Showroom Otista 128 &bull; System v2.4
+                    Showroom Sanjaya Motor Bandung &bull; System v2.4
                 </span>
             </div>
         </section>

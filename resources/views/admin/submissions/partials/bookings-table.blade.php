@@ -15,7 +15,7 @@
                     $bkCode = '#BK-' . str_pad((string) $bk->id, 4, '0', STR_PAD_LEFT);
                     $unitName = $bk->motorcycle?->full_name ?? 'Unit Showroom';
                     $visitFmt = $bk->visit_date?->translatedFormat('d F Y') ?? '-';
-                    $waMsg = "Halo {$bk->customer_name}, kami dari Sanjaya Motor Bandung mengonfirmasi jadwal cek unit {$unitName} ({$bkCode}) pada {$visitFmt} sesi {$bk->visit_slot} di Jl. Otista No. 128.";
+                    $waMsg = "Halo {$bk->customer_name}, kami dari Sanjaya Motor Bandung mengonfirmasi jadwal cek unit {$unitName} ({$bkCode}) pada {$visitFmt} sesi {$bk->visit_slot} di Jl. Ibu Inggit Garnasih (Ciateul) No. 147, Bandung.";
                 @endphp
                 <tr class="hover:bg-canvas/70">
                     <td class="px-4 py-3">
