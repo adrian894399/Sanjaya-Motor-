@@ -12,6 +12,7 @@ use App\Models\Submission;
 use App\Models\Transaction;
 use App\Services\ExcelExportService;
 use App\Services\TransactionService;
+use App\Services\WatermarkService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -20,6 +21,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class MotorcycleController extends Controller
 {
+    public function __construct(private readonly WatermarkService $watermarkService) {}
     public function index(Request $request): View
     {
         $filters = [
@@ -154,8 +156,9 @@ class MotorcycleController extends Controller
     {
         abort_unless($photo->motorcycle_id === $motorcycle->id, 404);
 
-        if (! str_starts_with($photo->file_path, 'http') && ! str_starts_with($photo->file_path, 'images/')) {
+        if (! str_starts_with($photo->file_path, 'http') && ! str_starts_with(ltrim($photo->file_path, '/'), 'images/')) {
             Storage::disk('public')->delete($photo->file_path);
+            $this->watermarkService->deleteBackup($photo->file_path);
         }
 
         $wasPrimary = $photo->is_primary;
@@ -257,6 +260,8 @@ class MotorcycleController extends Controller
 
         foreach ($photos as $index => $file) {
             $path = $file->store('motorcycles', 'public');
+            $this->watermarkService->backupAndApply($path);
+
             $motorcycle->photos()->create([
                 'file_path' => $path,
                 'is_primary' => $makeFirstPrimary && $index === 0,

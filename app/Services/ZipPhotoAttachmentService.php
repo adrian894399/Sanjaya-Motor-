@@ -14,7 +14,10 @@ class ZipPhotoAttachmentService
 {
     private const IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
 
-    public function __construct(private readonly ZipReaderService $zipReader) {}
+    public function __construct(
+        private readonly ZipReaderService $zipReader,
+        private readonly WatermarkService $watermarkService,
+    ) {}
 
     /**
      * @return array<string, array<int, array{name: string, method: int, comp_size: int, uncomp_size: int, local_offset: int}>>
@@ -77,7 +80,9 @@ class ZipPhotoAttachmentService
 
             $optimized = $this->optimizeImageBinary($binary);
             $storagePath = "motorcycles/import-{$slug}-" . ($order + 1) . '.jpg';
+            $this->watermarkService->deleteBackup($storagePath);
             Storage::disk('public')->put($storagePath, $optimized);
+            $this->watermarkService->backupAndApply($storagePath);
 
             MotorcyclePhoto::query()->updateOrCreate(
                 [

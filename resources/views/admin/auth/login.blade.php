@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login Admin Showroom — SANJAYA MOTOR Bandung</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/sanjaya-logo.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-[#0F172A] text-ink antialiased min-h-screen">
@@ -14,7 +15,7 @@
             <div class="pointer-events-none absolute bottom-10 right-0 w-80 h-80 rounded-full bg-amber-400/10 blur-3xl"></div>
 
             <div class="relative z-10 flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-[12px] bg-white/10 border border-white/20 backdrop-blur p-2 flex items-center justify-center shadow-inner">
+                <div class="w-12 h-12 rounded-[12px] bg-white p-1.5 flex items-center justify-center shadow-sm">
                     <img src="{{ asset('images/sanjaya-logo.png') }}" alt="Logo Sanjaya Motor" class="w-full h-full object-contain">
                 </div>
                 <div>
