@@ -155,11 +155,9 @@
                             <p class="text-2xl sm:text-3xl font-extrabold text-cta mt-0.5">
                                 Rp {{ number_format($motorcycle->price, 0, ',', '.') }}
                             </p>
-                            @if ($lowestMonthly)
-                                <p class="text-xs font-semibold text-ink mt-2">
-                                    Estimasi Kredit mulai <strong class="text-navy">Rp {{ number_format($lowestMonthly, 0, ',', '.') }}/bln</strong> (Cash & Kredit 4 Leasing)
-                                </p>
-                            @endif
+                            <p class="text-xs font-semibold text-ink mt-2">
+                                Tersedia Pembelian <strong class="text-navy">Cash &amp; Kredit Showroom</strong> — tanya simulasi langsung via WA
+                            </p>
                         </div>
                     @endif
 

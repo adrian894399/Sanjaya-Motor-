@@ -27,7 +27,8 @@ class DashboardController extends Controller
             ->whereMonth('transaction_date', now()->month)
             ->count();
 
-        $pendingSubmissions = Submission::query()->where('status', Submission::STATUS_PENDING)->count();
+        $activeSubTypes = [Submission::TYPE_SELL, Submission::TYPE_CONSIGNMENT, Submission::TYPE_TRADE_IN];
+        $pendingSubmissions = Submission::query()->ofType($activeSubTypes)->where('status', Submission::STATUS_PENDING)->count();
         $pendingBookings = InspectionBooking::query()->where('status', 'pending')->count();
 
         $readyAssetValue = (int) Motorcycle::query()->ready()->sum('price');
@@ -110,6 +111,7 @@ class DashboardController extends Controller
     private function buildRecentActivities(): Collection
     {
         $subRows = Submission::query()
+            ->ofType([Submission::TYPE_SELL, Submission::TYPE_CONSIGNMENT, Submission::TYPE_TRADE_IN])
             ->with('targetMotorcycle')
             ->latest()
             ->limit(6)
@@ -118,13 +120,10 @@ class DashboardController extends Controller
                 $p = $sub->payload_json ?? [];
                 $detail = $sub->targetMotorcycle?->full_name
                     ?? trim(($p['brand'] ?? '') . ' ' . ($p['model'] ?? '-'));
-                $subInfo = $sub->type === Submission::TYPE_CREDIT
-                    ? (($p['leasing_name'] ?? 'Leasing') . ' • Rp ' . number_format((int) ($p['monthly_installment'] ?? 0), 0, ',', '.') . '/bln')
-                    : ($p['scheme'] ?? ($p['trade_in_payment'] ?? 'Pengajuan Web'));
+                $subInfo = $p['scheme'] ?? ($p['trade_in_payment'] ?? 'Pengajuan Web');
 
                 $tab = match ($sub->type) {
                     Submission::TYPE_TRADE_IN => 'trade_in',
-                    Submission::TYPE_CREDIT => 'credit',
                     default => 'sell',
                 };
 

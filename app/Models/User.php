@@ -17,10 +17,6 @@ class User extends Authenticatable
 
     public const ROLE_ADMIN = 'admin';
 
-    public const ROLE_FINANCE = 'finance';
-
-    public const ROLE_MARKETING = 'marketing';
-
     protected $fillable = [
         'name',
         'email',
@@ -62,18 +58,11 @@ class User extends Authenticatable
         return in_array($this->role, (array) $roles, true);
     }
 
-    public function canManageLeasing(): bool
-    {
-        return in_array($this->role, [self::ROLE_OWNER, self::ROLE_FINANCE, self::ROLE_ADMIN], true);
-    }
-
     public function roleLabel(): string
     {
         return match ($this->role) {
             self::ROLE_OWNER => 'Owner (Super Admin)',
             self::ROLE_ADMIN => 'Admin Showroom',
-            self::ROLE_FINANCE => 'Finance',
-            self::ROLE_MARKETING => 'Marketing',
             default => ucfirst((string) $this->role),
         };
     }
@@ -96,15 +85,5 @@ class User extends Authenticatable
     public function transactions(): HasMany
     {
         return $this->hasMany(Transaction::class, 'created_by');
-    }
-
-    public function auditLogs(): HasMany
-    {
-        return $this->hasMany(RuleAuditLog::class, 'user_id');
-    }
-
-    public function leasingRuleLogs(): HasMany
-    {
-        return $this->hasMany(LeasingRuleLog::class, 'user_id');
     }
 }

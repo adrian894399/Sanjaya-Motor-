@@ -15,8 +15,6 @@ class DatabaseSeeder extends Seeder
             BannerSeeder::class,
             TestimonialSeeder::class,
             LeasingSeeder::class,
-            LeasingRuleSeeder::class,
-            ReferencePriceSeeder::class,
             MotorcycleSeeder::class,
             SampleActivitySeeder::class,
         ]);

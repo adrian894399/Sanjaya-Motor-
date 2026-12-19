@@ -7,7 +7,6 @@
         $tabs = [
             'sell' => ['label' => 'Pengajuan Jual Motor', 'count' => $counts['sell']],
             'trade_in' => ['label' => 'Pengajuan Tukar Tambah', 'count' => $counts['trade_in']],
-            'credit' => ['label' => 'Pengajuan Kredit', 'count' => $counts['credit']],
             'bookings' => ['label' => 'Jadwal Cek Unit', 'count' => $counts['bookings']],
         ];
         $statuses = [
@@ -47,7 +46,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <h1 class="text-2xl font-extrabold text-[#0B1C30] tracking-tight">Pengajuan Masuk Pelanggan</h1>
-            <p class="text-sm text-muted">Kelola permohonan jual motor, tukar tambah, kredit multi-leasing, dan jadwal cek unit showroom</p>
+            <p class="text-sm text-muted">Kelola permohonan jual motor, tukar tambah, dan jadwal cek unit showroom</p>
         </div>
         <a href="{{ route('admin.submissions.export', ['tab' => $tab]) }}" class="px-4 py-2.5 rounded-[8px] bg-white border border-line text-navy hover:bg-canvas text-xs sm:text-sm font-bold shadow-xs transition w-fit">
             Export {{ $tab === 'bookings' ? 'Jadwal Cek Unit' : 'Data Pengajuan' }} (Excel)
@@ -58,7 +57,7 @@
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="sm-card p-4">
             <p class="text-[11px] font-bold uppercase text-muted">TOTAL PENGAJUAN &amp; JADWAL</p>
-            <p class="text-2xl font-extrabold text-ink mt-1">{{ $counts['sell'] + $counts['trade_in'] + $counts['credit'] + $counts['bookings'] }}</p>
+            <p class="text-2xl font-extrabold text-ink mt-1">{{ $counts['sell'] + $counts['trade_in'] + $counts['bookings'] }}</p>
         </div>
         <div class="sm-card p-4">
             <p class="text-[11px] font-bold uppercase text-muted">MENUNGGU RESPON WA</p>
@@ -107,15 +106,6 @@
                 @endforeach
             </select>
 
-            @if ($tab === 'credit')
-                <select name="leasing" class="h-10 px-3 text-xs sm:text-sm bg-canvas border border-line rounded-[8px]">
-                    <option value="">Semua Mitra Leasing</option>
-                    @foreach ($leasings as $leasing)
-                        <option value="{{ $leasing->code }}" @selected($leasingCode === $leasing->code)>{{ $leasing->name }}</option>
-                    @endforeach
-                </select>
-            @endif
-
             <button type="submit" class="h-10 px-4 rounded-[8px] bg-navy text-white text-xs font-bold cursor-pointer">Terapkan</button>
         </form>
 
@@ -128,7 +118,7 @@
                         <tr>
                             <th class="px-4 py-3 font-bold">Tiket &amp; Pemohon</th>
                             <th class="px-4 py-3 font-bold">Detail Unit &amp; Skema</th>
-                            <th class="px-4 py-3 font-bold">{{ $tab === 'credit' ? 'Simulasi Cicilan' : 'Info / Kondisi' }}</th>
+                            <th class="px-4 py-3 font-bold">Info / Kondisi</th>
                             <th class="px-4 py-3 font-bold">Status Proses</th>
                             <th class="px-4 py-3 font-bold text-right">Aksi</th>
                         </tr>
@@ -160,11 +150,7 @@
                                     <p class="text-[11px] text-muted">{{ $sub->customer_wa }} &bull; {{ $sub->customer_city ?: '-' }}</p>
                                 </td>
                                 <td class="px-4 py-3">
-                                    @if ($tab === 'credit')
-                                        <p class="font-bold text-ink">{{ $sub->targetMotorcycle?->full_name ?? '-' }}</p>
-                                        <p class="text-[11px] text-navy font-bold">{{ $p['leasing_name'] ?? '-' }} &bull; DP Rp {{ number_format((int) ($p['dp_amount'] ?? 0), 0, ',', '.') }} &bull; {{ $p['tenor_months'] ?? '-' }} bln</p>
-                                        <p class="text-[11px] text-muted">{{ $p['occupation'] ?? '-' }} ({{ $p['verification_method'] ?? '-' }})</p>
-                                    @elseif ($tab === 'trade_in')
+                                    @if ($tab === 'trade_in')
                                         <p class="font-bold text-ink">Lama: {{ $unitSummary }}</p>
                                         <p class="text-[11px] text-navy font-semibold">&rarr; Incaran: {{ $sub->targetMotorcycle?->full_name ?? '-' }}</p>
                                         <p class="text-[11px] text-muted">Opsi: {{ $p['trade_in_payment'] ?? '-' }}</p>
@@ -175,9 +161,7 @@
                                     @endif
                                 </td>
                                 <td class="px-4 py-3">
-                                    @if ($tab === 'credit')
-                                        <span class="font-bold text-cta">Rp {{ number_format((int) ($p['monthly_installment'] ?? 0), 0, ',', '.') }}/bln</span>
-                                    @elseif ($tab === 'trade_in')
+                                    @if ($tab === 'trade_in')
                                         <p class="text-xs font-bold text-cta">Target: Rp {{ number_format((int) ($sub->targetMotorcycle?->price ?? ($p['target_unit_price'] ?? 0)), 0, ',', '.') }}</p>
                                         <p class="text-[11px] text-muted">{{ implode(', ', $formattedConditions) ?: 'Menunggu inspeksi' }}</p>
                                     @else

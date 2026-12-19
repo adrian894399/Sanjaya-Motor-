@@ -45,7 +45,10 @@ class AppServiceProvider extends ServiceProvider
                 return;
             }
 
-            $pendingSubs = Submission::query()->where('status', Submission::STATUS_PENDING)->count();
+            $pendingSubs = Submission::query()
+                ->ofType([Submission::TYPE_SELL, Submission::TYPE_CONSIGNMENT, Submission::TYPE_TRADE_IN])
+                ->where('status', Submission::STATUS_PENDING)
+                ->count();
             $pendingBookings = InspectionBooking::query()->where('status', 'pending')->count();
 
             $view->with('pendingSubmissionsCount', $pendingSubs + $pendingBookings);

@@ -6,14 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Public\StoreBookingRequest;
 use App\Models\InspectionBooking;
 use App\Models\Motorcycle;
-use App\Services\CreditCalculatorService;
 use App\Services\SubmissionService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
 class MotorcycleDetailController extends Controller
 {
-    public function show(Motorcycle $motorcycle, CreditCalculatorService $creditCalculator): View
+    public function show(Motorcycle $motorcycle): View
     {
         $motorcycle->load(['photos', 'primaryPhoto']);
 
@@ -26,14 +25,11 @@ class MotorcycleDetailController extends Controller
             ->limit(4)
             ->get();
 
-        $lowestMonthly = $creditCalculator->resolveLowestMonthlyEstimate($motorcycle->price);
-
         $waMessage = "Halo Admin Sanjaya Motor Bandung, saya tertarik dengan unit {$motorcycle->full_name} ({$motorcycle->year}, Plat {$motorcycle->plate_number}) seharga Rp " . number_format($motorcycle->price, 0, ',', '.') . '. Apakah unit ini masih tersedia?';
 
         return view('public.motorcycle-detail', [
             'motorcycle' => $motorcycle,
             'relatedUnits' => $relatedUnits,
-            'lowestMonthly' => $lowestMonthly,
             'bookingSlots' => InspectionBooking::SLOTS,
             'waMessage' => $waMessage,
         ]);

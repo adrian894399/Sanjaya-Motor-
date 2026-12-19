@@ -28,11 +28,6 @@ class Leasing extends Model
         ];
     }
 
-    public function tenors(): HasMany
-    {
-        return $this->hasMany(LeasingTenor::class)->orderBy('tenor_months');
-    }
-
     public function transactions(): HasMany
     {
         return $this->hasMany(Transaction::class);

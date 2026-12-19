@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StorePurchaseTransactionRequest;
 use App\Models\InspectionBooking;
-use App\Models\Leasing;
 use App\Models\Submission;
 use App\Services\ExcelExportService;
 use App\Services\TransactionService;
@@ -20,22 +19,24 @@ class SubmissionController extends Controller
     public function index(Request $request): View
     {
         $tab = (string) $request->query('tab', 'sell');
+        if (! in_array($tab, ['sell', 'trade_in', 'bookings'], true)) {
+            $tab = 'sell';
+        }
         $search = trim((string) $request->query('search', ''));
         $status = trim((string) $request->query('status', ''));
-        $leasingCode = trim((string) $request->query('leasing', ''));
 
-        $pendingSubs = Submission::query()->where('status', Submission::STATUS_PENDING)->count();
+        $activeSubTypes = [Submission::TYPE_SELL, Submission::TYPE_CONSIGNMENT, Submission::TYPE_TRADE_IN];
+        $pendingSubs = Submission::query()->ofType($activeSubTypes)->where('status', Submission::STATUS_PENDING)->count();
         $pendingBookings = InspectionBooking::query()->where('status', 'pending')->count();
 
         $counts = [
             'sell' => Submission::query()->ofType([Submission::TYPE_SELL, Submission::TYPE_CONSIGNMENT])->count(),
             'trade_in' => Submission::query()->ofType(Submission::TYPE_TRADE_IN)->count(),
-            'credit' => Submission::query()->ofType(Submission::TYPE_CREDIT)->count(),
             'bookings' => InspectionBooking::query()->count(),
             'pending_bookings' => $pendingBookings,
             'pending' => $pendingSubs + $pendingBookings,
-            'inspection' => Submission::query()->where('status', Submission::STATUS_INSPECTION)->count() + $pendingBookings,
-            'deal' => Submission::query()->where('status', Submission::STATUS_DEAL)->count() + InspectionBooking::query()->where('status', 'completed')->count(),
+            'inspection' => Submission::query()->ofType($activeSubTypes)->where('status', Submission::STATUS_INSPECTION)->count() + $pendingBookings,
+            'deal' => Submission::query()->ofType($activeSubTypes)->where('status', Submission::STATUS_DEAL)->count() + InspectionBooking::query()->where('status', 'completed')->count(),
         ];
 
         $submissions = collect();
@@ -62,7 +63,6 @@ class SubmissionController extends Controller
         } else {
             $types = match ($tab) {
                 'trade_in' => [Submission::TYPE_TRADE_IN],
-                'credit' => [Submission::TYPE_CREDIT],
                 default => [Submission::TYPE_SELL, Submission::TYPE_CONSIGNMENT],
             };
 
@@ -77,7 +77,6 @@ class SubmissionController extends Controller
                     });
                 })
                 ->when($status !== '', fn ($q) => $q->where('status', $status))
-                ->when($tab === 'credit' && $leasingCode !== '', fn ($q) => $q->where('payload_json->leasing_code', $leasingCode))
                 ->latest()
                 ->paginate(10)
                 ->withQueryString();
@@ -87,11 +86,9 @@ class SubmissionController extends Controller
             'tab' => $tab,
             'search' => $search,
             'status' => $status,
-            'leasingCode' => $leasingCode,
             'counts' => $counts,
             'submissions' => $submissions,
             'bookings' => $bookings,
-            'leasings' => Leasing::query()->active()->get(),
         ]);
     }
 
@@ -209,18 +206,18 @@ class SubmissionController extends Controller
             );
         }
 
-        $query = Submission::query()->with('targetMotorcycle')->latest();
+        $query = Submission::query()
+            ->ofType([Submission::TYPE_SELL, Submission::TYPE_CONSIGNMENT, Submission::TYPE_TRADE_IN])
+            ->with('targetMotorcycle')
+            ->latest();
         $label = 'SEMUA PENGAJUAN PELANGGAN';
 
         if ($tab === 'sell') {
             $query->ofType([Submission::TYPE_SELL, Submission::TYPE_CONSIGNMENT]);
-            $label = 'PENGAJUAN JUAL & TITIP MOTOR';
+            $label = 'PENGAJUAN JUAL MOTOR';
         } elseif ($tab === 'trade_in') {
             $query->ofType(Submission::TYPE_TRADE_IN);
             $label = 'PENGAJUAN TUKAR TAMBAH (TRADE-IN)';
-        } elseif ($tab === 'credit') {
-            $query->ofType(Submission::TYPE_CREDIT);
-            $label = 'PENGAJUAN KREDIT MULTI-LEASING';
         }
 
         $rowsData = $query->get();
@@ -231,7 +228,6 @@ class SubmissionController extends Controller
         foreach ($rowsData as $idx => $row) {
             $p = $row->payload_json ?? [];
             $detail = match ($row->type) {
-                Submission::TYPE_CREDIT => ($row->targetMotorcycle?->full_name ?? '-') . ' | ' . ($p['leasing_name'] ?? '-') . ' | DP Rp ' . number_format((int) ($p['dp_amount'] ?? 0), 0, ',', '.') . ' | ' . ($p['tenor_months'] ?? '-') . ' bln',
                 Submission::TYPE_TRADE_IN => trim(($p['old_brand'] ?? '') . ' ' . ($p['old_model'] ?? '') . ' (' . ($p['old_year'] ?? '-') . ')') . ' -> ' . ($row->targetMotorcycle?->full_name ?? '-'),
                 default => trim(($p['brand'] ?? '') . ' ' . ($p['model'] ?? '') . ' (' . ($p['year'] ?? '-') . ')') . ' | Plat ' . ($p['plate_number'] ?? '-'),
             };

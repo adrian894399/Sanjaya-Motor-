@@ -52,7 +52,7 @@ class MotorcycleController extends Controller
             ->withQueryString();
 
         $webSubmissions = Submission::query()
-            ->whereIn('type', [Submission::TYPE_CREDIT, Submission::TYPE_TRADE_IN])
+            ->where('type', Submission::TYPE_TRADE_IN)
             ->whereNotIn('status', [Submission::STATUS_DEAL, Submission::STATUS_REJECTED])
             ->latest()
             ->limit(30)
@@ -64,10 +64,10 @@ class MotorcycleController extends Controller
                 'customer_wa' => $s->customer_wa,
                 'customer_city' => $s->customer_city ?? '',
                 'target_motorcycle_id' => $s->target_motorcycle_id,
-                'payment_method' => $s->type === Submission::TYPE_CREDIT ? 'credit' : 'cash',
-                'leasing_id' => $s->payload_json['leasing_id'] ?? null,
-                'dp_amount' => $s->payload_json['dp_amount'] ?? null,
-                'tenor_months' => $s->payload_json['tenor_months'] ?? null,
+                'payment_method' => 'cash',
+                'leasing_id' => null,
+                'dp_amount' => null,
+                'tenor_months' => null,
             ]);
 
         return view('admin.motorcycles.index', [

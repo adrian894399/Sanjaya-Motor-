@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Models\Banner;
 use App\Models\InspectionBooking;
-use App\Models\LeasingRule;
 use App\Models\Motorcycle;
 use App\Models\Submission;
 use App\Models\User;

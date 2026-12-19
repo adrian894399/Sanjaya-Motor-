@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\InspectionBooking;
 use App\Models\Leasing;
 use App\Models\Motorcycle;
-use App\Models\RuleAuditLog;
 use App\Models\Submission;
 use App\Models\Transaction;
 use App\Models\User;
@@ -28,29 +27,6 @@ class SampleActivitySeeder extends Seeder
         $fazzioSold = $soldUnits->get(1);
         $fif = Leasing::query()->where('code', 'FIF')->first();
         $adira = Leasing::query()->where('code', 'ADIRA')->first();
-
-        $creditSub = Submission::query()->updateOrCreate(
-            ['ticket_code' => 'KR-20261128-01'],
-            [
-                'type' => Submission::TYPE_CREDIT,
-                'customer_name' => 'Rizky Ramadhan',
-                'customer_wa' => '6285722104455',
-                'customer_city' => 'Antapani, Kota Bandung',
-                'target_motorcycle_id' => $vario?->id,
-                'payload_json' => [
-                    'leasing_code' => 'FIF',
-                    'leasing_name' => 'FIFGROUP',
-                    'dp_amount' => 4500000,
-                    'tenor_months' => 23,
-                    'monthly_installment' => 1320000,
-                    'occupation' => 'Karyawan Swasta',
-                    'verification_method' => 'Datang ke Showroom',
-                ],
-                'estimated_value' => $vario?->price,
-                'status' => Submission::STATUS_PENDING,
-                'handled_by' => $marketing?->id,
-            ]
-        );
 
         $sellDealSub = Submission::query()->updateOrCreate(
             ['ticket_code' => 'JM-20261125-01'],
@@ -146,7 +122,7 @@ class SampleActivitySeeder extends Seeder
                 [
                     'type' => Transaction::TYPE_SALE,
                     'motorcycle_id' => $fazzioSold->id,
-                    'submission_id' => $creditSub->id,
+                    'submission_id' => null,
                     'party_name' => 'Intan Permatasari',
                     'party_nik' => '3273225208960002',
                     'party_wa' => '6285620118899',
@@ -185,34 +161,5 @@ class SampleActivitySeeder extends Seeder
                 'transaction_date' => now()->subDays(5)->toDateString(),
             ]
         );
-
-        if (RuleAuditLog::query()->count() === 0) {
-            RuleAuditLog::query()->insert([
-                [
-                    'user_id' => $owner?->id,
-                    'category' => 'Leasing',
-                    'item_name' => 'FIFGROUP — Tenor 23 Bulan (Bunga Flat)',
-                    'old_value' => '1.90% / bulan',
-                    'new_value' => '1.85% / bulan',
-                    'created_at' => now()->subDays(6),
-                ],
-                [
-                    'user_id' => $finance?->id,
-                    'category' => 'Harga Acuan',
-                    'item_name' => 'Honda Vario 160 ABS (2023)',
-                    'old_value' => 'Rp 20.000.000 – Rp 22.000.000',
-                    'new_value' => 'Rp 20.500.000 – Rp 22.500.000',
-                    'created_at' => now()->subDays(3),
-                ],
-                [
-                    'user_id' => $finance?->id,
-                    'category' => 'Aturan Potongan',
-                    'item_name' => 'Pajak Telat (1 Tahun)',
-                    'old_value' => 'Rp 450.000',
-                    'new_value' => 'Rp 500.000',
-                    'created_at' => now()->subDays(1),
-                ],
-            ]);
-        }
     }
 }
