@@ -20,30 +20,237 @@
         const dots = Array.from(slider.querySelectorAll('[data-hero-dot]'));
         if (slides.length === 0) return;
 
-        // Wire mute/unmute buttons for video slides
-        slides.forEach((slide) => {
-            const video = slide.querySelector('[data-hero-video]');
-            const muteBtn = slide.querySelector('[data-hero-mute]');
-            const label = muteBtn?.querySelector('[data-mute-label]');
-            if (!video || !muteBtn) return;
+        const updatePlayUi = (slide, video) => {
+            const playBtn = slide.querySelector('[data-hero-play-toggle]');
+            if (!playBtn) return;
+            const pauseIcon = playBtn.querySelector('[data-icon-pause]');
+            const playIcon = playBtn.querySelector('[data-icon-play]');
+            const isPaused = video.paused;
 
-            muteBtn.addEventListener('click', () => {
-                video.muted = !video.muted;
-                if (label) {
-                    label.textContent = video.muted ? 'Suara Mati' : 'Suara Aktif';
+            if (pauseIcon) pauseIcon.classList.toggle('hidden', isPaused);
+            if (playIcon) playIcon.classList.toggle('hidden', !isPaused);
+            playBtn.dataset.paused = isPaused ? 'true' : 'false';
+            playBtn.setAttribute('aria-label', isPaused ? 'Putar video' : 'Jeda video');
+        };
+
+        const updateMuteUi = (slide, video) => {
+            const muteBtn = slide.querySelector('[data-hero-mute]');
+            if (!muteBtn) return;
+            const label = muteBtn.querySelector('[data-mute-label]');
+            const soundOnIcon = muteBtn.querySelector('[data-icon-sound-on]');
+            const soundOffIcon = muteBtn.querySelector('[data-icon-sound-off]');
+            const isMuted = video.muted;
+
+            if (label) label.textContent = isMuted ? 'Suara Mati' : 'Suara Aktif';
+            if (soundOnIcon) soundOnIcon.classList.toggle('hidden', isMuted);
+            if (soundOffIcon) soundOffIcon.classList.toggle('hidden', !isMuted);
+            muteBtn.setAttribute('aria-label', isMuted ? 'Aktifkan suara video' : 'Bisukan video');
+        };
+
+        let activeIndex = 0;
+        let autoTimer = null;
+
+        const stopAuto = () => {
+            if (autoTimer) {
+                window.clearInterval(autoTimer);
+                autoTimer = null;
+            }
+        };
+
+        const startAuto = () => {
+            if (slides.length <= 1) return;
+            const activeVideo = slides[activeIndex]?.querySelector('[data-hero-video]');
+            // Do not auto-advance on a fixed timer while a video banner is active; wait until video finishes
+            if (activeVideo) {
+                stopAuto();
+                return;
+            }
+            if (autoTimer) window.clearInterval(autoTimer);
+            autoTimer = window.setInterval(() => goTo(activeIndex + 1), 7000);
+        };
+
+        // Wire play/pause, mute/unmute, and portrait ambient-blur backdrop for video slides
+        slides.forEach((slide, slideIdx) => {
+            const video = slide.querySelector('[data-hero-video]');
+            const bgVideo = slide.querySelector('[data-hero-video-bg]');
+            if (!video) return;
+
+            const syncBgVideo = () => {
+                if (!bgVideo || bgVideo.classList.contains('hidden')) return;
+                if (video.paused) {
+                    bgVideo.pause();
+                } else {
+                    if (Math.abs((bgVideo.currentTime || 0) - (video.currentTime || 0)) > 0.35) {
+                        try {
+                            bgVideo.currentTime = video.currentTime;
+                        } catch (_) {}
+                    }
+                    bgVideo.play().catch(() => {});
                 }
-                muteBtn.setAttribute('aria-label', video.muted ? 'Aktifkan suara video' : 'Bisukan video');
+            };
+
+            const applyVideoFit = () => {
+                if (!video.videoWidth || !video.videoHeight) return;
+                const isPortraitOrSquare = (video.videoWidth / video.videoHeight) < 1.35;
+
+                video.classList.toggle('object-contain', isPortraitOrSquare);
+                video.classList.toggle('object-cover', !isPortraitOrSquare);
+                video.classList.toggle('drop-shadow-2xl', isPortraitOrSquare);
+
+                if (bgVideo) {
+                    if (isPortraitOrSquare) {
+                        const targetSrc = video.currentSrc || video.getAttribute('src') || '';
+                        if (targetSrc && bgVideo.getAttribute('src') !== targetSrc) {
+                            bgVideo.setAttribute('src', targetSrc);
+                        }
+                        bgVideo.muted = true;
+                        bgVideo.classList.remove('hidden');
+                        syncBgVideo();
+                    } else {
+                        bgVideo.pause();
+                        bgVideo.classList.add('hidden');
+                    }
+                }
+            };
+
+            video.muted = false;
+            updateMuteUi(slide, video);
+            updatePlayUi(slide, video);
+
+            video.addEventListener('loadedmetadata', applyVideoFit);
+            if (video.readyState >= 1) {
+                applyVideoFit();
+            }
+
+            video.addEventListener('play', () => {
+                updatePlayUi(slide, video);
+                syncBgVideo();
             });
+            video.addEventListener('pause', () => {
+                updatePlayUi(slide, video);
+                syncBgVideo();
+            });
+            video.addEventListener('seeked', syncBgVideo);
+            video.addEventListener('volumechange', () => updateMuteUi(slide, video));
+            video.addEventListener('ended', () => {
+                if (slides.length > 1 && slideIdx === activeIndex) {
+                    try {
+                        video.currentTime = 0;
+                        if (bgVideo) bgVideo.currentTime = 0;
+                    } catch (_) {}
+                    goTo(activeIndex + 1);
+                    startAuto();
+                }
+            });
+
+            const toggleVideoPlayback = () => {
+                if (video.paused) {
+                    video.dataset.userPaused = 'false';
+                    if (video.dataset.userMuted !== 'true') {
+                        video.muted = false;
+                    }
+                    video.play().catch(() => {});
+                    startAuto();
+                } else {
+                    video.dataset.userPaused = 'true';
+                    video.pause();
+                    stopAuto();
+                }
+                updatePlayUi(slide, video);
+                updateMuteUi(slide, video);
+            };
+
+            const playBtn = slide.querySelector('[data-hero-play-toggle]');
+            if (playBtn) {
+                playBtn.addEventListener('click', () => {
+                    toggleVideoPlayback();
+                    playBtn.blur();
+                });
+            }
+            video.addEventListener('click', toggleVideoPlayback);
+
+            const muteBtn = slide.querySelector('[data-hero-mute]');
+            if (muteBtn) {
+                muteBtn.addEventListener('click', () => {
+                    video.muted = !video.muted;
+                    video.dataset.userMuted = video.muted ? 'true' : 'false';
+                    if (!video.muted && video.paused && video.dataset.userPaused !== 'true') {
+                        video.play().catch(() => {});
+                    }
+                    updateMuteUi(slide, video);
+                });
+            }
         });
 
         const syncVideos = (activeIdx) => {
             slides.forEach((slide, idx) => {
                 const video = slide.querySelector('[data-hero-video]');
                 if (!video) return;
+
                 if (idx === activeIdx) {
-                    video.play().catch(() => {});
+                    if (video.dataset.userPaused === 'true') {
+                        updatePlayUi(slide, video);
+                        return;
+                    }
+
+                    // Always try unmuted playback first unless user explicitly muted
+                    video.muted = video.dataset.userMuted === 'true';
+                    video.volume = 1;
+                    updateMuteUi(slide, video);
+
+                    const playPromise = video.play();
+                    if (playPromise && typeof playPromise.catch === 'function') {
+                        playPromise.catch(() => {
+                            // If browser autoplay policy blocks unmuted playback on a cold fresh tab,
+                            // keep video unmuted on first user gesture anywhere on the page
+                            if (!video.muted) {
+                                video.muted = true;
+                                updateMuteUi(slide, video);
+                                video.play().catch(() => {
+                                    updatePlayUi(slide, video);
+                                });
+
+                                const cleanupUnlock = () => {
+                                    document.removeEventListener('pointerdown', unlockAudioOnFirstGesture);
+                                    document.removeEventListener('keydown', unlockAudioOnFirstGesture);
+                                    document.removeEventListener('click', unlockAudioOnFirstGesture);
+                                };
+
+                                const unlockAudioOnFirstGesture = (event) => {
+                                    cleanupUnlock();
+                                    // Don't override if the user specifically clicked the mute button itself
+                                    if (event.target?.closest?.('[data-hero-mute]')) return;
+                                    if (video.dataset.userMuted === 'true') return;
+                                    if (idx === activeIndex) {
+                                        video.muted = false;
+                                        video.volume = 1;
+                                        updateMuteUi(slide, video);
+                                        if (video.paused && video.dataset.userPaused !== 'true') {
+                                            video.play().catch(() => {});
+                                        }
+                                    }
+                                };
+
+                                document.addEventListener('pointerdown', unlockAudioOnFirstGesture);
+                                document.addEventListener('keydown', unlockAudioOnFirstGesture);
+                                document.addEventListener('click', unlockAudioOnFirstGesture);
+                            } else {
+                                updatePlayUi(slide, video);
+                            }
+                        });
+                    }
                 } else {
                     video.pause();
+                    video.dataset.userPaused = 'false';
+                    try {
+                        video.currentTime = 0;
+                        const bg = slide.querySelector('[data-hero-video-bg]');
+                        if (bg) {
+                            bg.pause();
+                            bg.currentTime = 0;
+                        }
+                    } catch (_) {}
+                    updatePlayUi(slide, video);
                 }
             });
         };
@@ -52,9 +259,6 @@
             syncVideos(0);
             return;
         }
-
-        let activeIndex = 0;
-        let autoTimer = null;
 
         const goTo = (index) => {
             activeIndex = (index + slides.length) % slides.length;
@@ -69,17 +273,8 @@
                 dot.classList.toggle('bg-slate-300', idx !== activeIndex);
             });
             syncVideos(activeIndex);
-        };
-
-        const startAuto = () => {
-            if (autoTimer) window.clearInterval(autoTimer);
-            autoTimer = window.setInterval(() => goTo(activeIndex + 1), 7000);
-        };
-
-        const stopAuto = () => {
-            if (autoTimer) {
-                window.clearInterval(autoTimer);
-                autoTimer = null;
+            if (slides[activeIndex]?.querySelector('[data-hero-video]')) {
+                stopAuto();
             }
         };
 

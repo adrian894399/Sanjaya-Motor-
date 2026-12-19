@@ -29,11 +29,23 @@ class MotorcycleController extends Controller
             'status' => (string) $request->query('status', 'all'),
         ];
 
-        $motorcycles = Motorcycle::query()
-            ->with(['primaryPhoto', 'saleTransaction'])
-            ->filter($filters)
-            ->orderByRaw("CASE WHEN status = 'ready' THEN 0 ELSE 1 END")
-            ->latest()
+        $isTrashedView = $filters['status'] === 'trashed';
+
+        $motorcyclesQuery = $isTrashedView
+            ? Motorcycle::onlyTrashed()
+                ->with(['primaryPhoto', 'saleTransaction'])
+                ->filter([...$filters, 'status' => 'all'])
+                ->latest('deleted_at')
+                ->orderByDesc('id')
+            : Motorcycle::query()
+                ->with(['primaryPhoto', 'saleTransaction'])
+                ->filter($filters)
+                ->orderByRaw("CASE WHEN status = 'ready' THEN 0 ELSE 1 END")
+                ->latest('created_at')
+                ->latest('updated_at')
+                ->orderByDesc('id');
+
+        $motorcycles = $motorcyclesQuery
             ->paginate(10)
             ->withQueryString();
 
@@ -67,6 +79,7 @@ class MotorcycleController extends Controller
                 'ready_count' => Motorcycle::query()->ready()->count(),
                 'sold_month' => Transaction::query()->sales()->whereMonth('transaction_date', now()->month)->count(),
                 'asset_value' => (int) Motorcycle::query()->ready()->sum('price'),
+                'trashed_count' => Motorcycle::onlyTrashed()->count(),
             ],
         ]);
     }
@@ -155,18 +168,29 @@ class MotorcycleController extends Controller
         return back()->with('success', 'Foto unit berhasil dihapus.');
     }
 
-    public function destroy(Motorcycle $motorcycle): RedirectResponse
+    public function destroy(Request $request, Motorcycle $motorcycle): RedirectResponse
     {
-        foreach ($motorcycle->photos as $photo) {
-            Storage::disk('public')->delete($photo->file_path);
-        }
-
         $name = $motorcycle->full_name;
+        $motorcycle->update(['updated_by' => $request->user()->id]);
         $motorcycle->delete();
 
         return redirect()
             ->route('admin.motorcycles.index')
-            ->with('success', "Unit {$name} berhasil dihapus.");
+            ->with('success', "Unit {$name} dipindahkan ke Arsip Dihapus (Soft Delete) dan dapat dipulihkan kapan saja.");
+    }
+
+    public function restore(Request $request, Motorcycle $motorcycle): RedirectResponse
+    {
+        if ($motorcycle->trashed()) {
+            $motorcycle->restore();
+            $motorcycle->created_at = now();
+            $motorcycle->updated_by = $request->user()->id;
+            $motorcycle->save();
+        }
+
+        return redirect()
+            ->route('admin.motorcycles.index')
+            ->with('success', "Unit {$motorcycle->full_name} berhasil dipulihkan dan tampil paling atas di daftar stok aktif.");
     }
 
     public function markSold(

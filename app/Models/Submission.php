@@ -46,7 +46,7 @@ class Submission extends Model
 
     public function targetMotorcycle(): BelongsTo
     {
-        return $this->belongsTo(Motorcycle::class, 'target_motorcycle_id');
+        return $this->belongsTo(Motorcycle::class, 'target_motorcycle_id')->withTrashed();
     }
 
     public function handler(): BelongsTo

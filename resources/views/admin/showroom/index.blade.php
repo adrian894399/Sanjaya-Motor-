@@ -30,25 +30,26 @@
 
                 <div class="grid grid-cols-3 gap-3 text-center">
                     <div class="p-3 rounded-[8px] bg-canvas border border-line">
-                        <p class="text-[10px] font-bold uppercase text-muted">Slot Terpakai</p>
-                        <p class="text-base font-extrabold text-ink mt-0.5">{{ $banners->count() }} / 5</p>
+                        <p class="text-[10px] font-bold uppercase text-muted">Total Banner</p>
+                        <p class="text-base font-extrabold text-ink mt-0.5">{{ $banners->count() }} Banner</p>
                     </div>
                     <div class="p-3 rounded-[8px] bg-canvas border border-line">
                         <p class="text-[10px] font-bold uppercase text-muted">Banner Aktif</p>
                         <p class="text-base font-extrabold text-cta mt-0.5">{{ $banners->where('is_active', true)->count() }} Tayang</p>
                     </div>
                     <div class="p-3 rounded-[8px] bg-canvas border border-line">
-                        <p class="text-[10px] font-bold uppercase text-muted">Format Banner</p>
-                        <p class="text-base font-extrabold text-navy mt-0.5">Foto &amp; Video</p>
+                        <p class="text-[10px] font-bold uppercase text-muted">Slot Banner</p>
+                        <p class="text-base font-extrabold text-navy mt-0.5">Bebas (Unlimited)</p>
                     </div>
                 </div>
 
                 <div class="space-y-3">
-                    @forelse ($banners as $banner)
+                    @php $totalBanners = $banners->count(); @endphp
+                    @forelse ($banners as $bannerIdx => $banner)
                         <div class="p-3.5 rounded-[10px] border border-line bg-canvas/50 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                             <div class="w-full sm:w-44 aspect-[1920/860] rounded-[8px] overflow-hidden bg-slate-900 border border-line flex items-center justify-center shrink-0 relative">
                                 @if ($banner->is_video)
-                                    <video src="{{ $banner->image_url }}" muted playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                                    <video src="{{ $banner->image_url }}" muted playsinline preload="metadata" class="w-full h-full object-contain"></video>
                                     <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-slate-950/80 text-white text-[9px] font-extrabold tracking-wider">VIDEO</span>
                                 @else
                                     <img src="{{ $banner->image_url }}" alt="{{ $banner->title ?: 'Banner Promo #' . $banner->sort_order }}" class="w-full h-full object-cover">
@@ -78,7 +79,50 @@
                                 @else
                                     <p class="text-xs text-muted">Full gambar promo (tanpa tombol CTA)</p>
                                 @endif
-                                <div class="pt-1.5 flex items-center gap-2">
+                                <div class="pt-1.5 flex flex-wrap items-center gap-2">
+                                    @if ($totalBanners > 1)
+                                        <div class="inline-flex items-center gap-1">
+                                            <form action="{{ route('admin.showroom.banners.reorder', $banner) }}" method="POST">
+                                                @csrf
+                                                @method('PATCH')
+                                                <input type="hidden" name="direction" value="up">
+                                                <button
+                                                    type="submit"
+                                                    @disabled($bannerIdx === 0)
+                                                    title="Naikkan urutan"
+                                                    aria-label="Naikkan urutan banner"
+                                                    class="w-7 h-7 rounded-[6px] border border-line bg-white hover:bg-navy hover:text-white text-ink text-xs font-extrabold flex items-center justify-center transition disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                                                >&uarr;</button>
+                                            </form>
+                                            <form action="{{ route('admin.showroom.banners.reorder', $banner) }}" method="POST">
+                                                @csrf
+                                                @method('PATCH')
+                                                <input type="hidden" name="direction" value="down">
+                                                <button
+                                                    type="submit"
+                                                    @disabled($bannerIdx === $totalBanners - 1)
+                                                    title="Turunkan urutan"
+                                                    aria-label="Turunkan urutan banner"
+                                                    class="w-7 h-7 rounded-[6px] border border-line bg-white hover:bg-navy hover:text-white text-ink text-xs font-extrabold flex items-center justify-center transition disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                                                >&darr;</button>
+                                            </form>
+                                            <form action="{{ route('admin.showroom.banners.reorder', $banner) }}" method="POST">
+                                                @csrf
+                                                @method('PATCH')
+                                                <select
+                                                    name="sort_order"
+                                                    onchange="this.form.submit()"
+                                                    aria-label="Pilih posisi urutan banner"
+                                                    class="h-7 px-2 rounded-[6px] border border-line bg-white text-[11px] font-bold text-ink cursor-pointer"
+                                                >
+                                                    @for ($pos = 1; $pos <= $totalBanners; $pos++)
+                                                        <option value="{{ $pos }}" @selected($bannerIdx + 1 === $pos)>Posisi #{{ $pos }}</option>
+                                                    @endfor
+                                                </select>
+                                            </form>
+                                        </div>
+                                    @endif
+
                                     <form action="{{ route('admin.showroom.banners.toggle', $banner) }}" method="POST">
                                         @csrf
                                         @method('PATCH')

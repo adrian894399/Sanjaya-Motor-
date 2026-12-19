@@ -3,8 +3,10 @@
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MotorcycleController as AdminMotorcycleController;
+use App\Http\Controllers\Admin\MotorcycleImportController;
 use App\Http\Controllers\Admin\ShowroomController;
 use App\Http\Controllers\Admin\SubmissionController;
+use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Public\HomeController;
@@ -52,11 +54,14 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
 
         Route::get('/stok', [AdminMotorcycleController::class, 'index'])->name('motorcycles.index');
         Route::get('/stok/tambah', [AdminMotorcycleController::class, 'create'])->name('motorcycles.create');
+        Route::get('/stok/import/template', [MotorcycleImportController::class, 'downloadTemplate'])->name('motorcycles.import.template');
+        Route::post('/stok/import', [MotorcycleImportController::class, 'store'])->name('motorcycles.import.store');
         Route::post('/stok', [AdminMotorcycleController::class, 'store'])->name('motorcycles.store');
         Route::get('/stok/{motorcycle}/edit', [AdminMotorcycleController::class, 'edit'])->name('motorcycles.edit');
         Route::put('/stok/{motorcycle}', [AdminMotorcycleController::class, 'update'])->name('motorcycles.update');
         Route::delete('/stok/{motorcycle}/foto/{photo}', [AdminMotorcycleController::class, 'destroyPhoto'])->name('motorcycles.photo.destroy');
         Route::delete('/stok/{motorcycle}', [AdminMotorcycleController::class, 'destroy'])->name('motorcycles.destroy');
+        Route::post('/stok/{motorcycle}/pulihkan', [AdminMotorcycleController::class, 'restore'])->withTrashed()->name('motorcycles.restore');
         Route::post('/stok/{motorcycle}/terjual', [AdminMotorcycleController::class, 'markSold'])->name('motorcycles.sold');
         Route::get('/stok/export-excel', [AdminMotorcycleController::class, 'exportCsv'])->name('motorcycles.export');
 
@@ -72,8 +77,16 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::get('/showroom', [ShowroomController::class, 'index'])->name('showroom.index');
         Route::post('/showroom/banners', [ShowroomController::class, 'storeBanner'])->name('showroom.banners.store');
         Route::patch('/showroom/banners/{banner}/toggle', [ShowroomController::class, 'toggleBanner'])->name('showroom.banners.toggle');
+        Route::patch('/showroom/banners/{banner}/urutan', [ShowroomController::class, 'reorderBanner'])->name('showroom.banners.reorder');
         Route::delete('/showroom/banners/{banner}', [ShowroomController::class, 'destroyBanner'])->name('showroom.banners.destroy');
         Route::put('/showroom/settings', [ShowroomController::class, 'updateSettings'])->name('showroom.settings.update');
+
+        Route::get('/ulasan', [TestimonialController::class, 'index'])->name('testimonials.index');
+        Route::post('/ulasan', [TestimonialController::class, 'store'])->name('testimonials.store');
+        Route::put('/ulasan/{testimonial}', [TestimonialController::class, 'update'])->name('testimonials.update');
+        Route::patch('/ulasan/{testimonial}/toggle', [TestimonialController::class, 'toggle'])->name('testimonials.toggle');
+        Route::patch('/ulasan/{testimonial}/urutan', [TestimonialController::class, 'reorder'])->name('testimonials.reorder');
+        Route::delete('/ulasan/{testimonial}', [TestimonialController::class, 'destroy'])->name('testimonials.destroy');
     });
 
     // Khusus Owner: Kelola Akun Admin & Daftar Admin WhatsApp

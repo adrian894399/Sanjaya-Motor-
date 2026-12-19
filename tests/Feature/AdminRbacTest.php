@@ -243,4 +243,46 @@ class AdminRbacTest extends TestCase
             ->patch(route('admin.submissions.status', $tradeInSub), ['status' => Submission::STATUS_PENDING])
             ->assertSessionHasErrors('status');
     }
+
+    public function test_motorcycle_delete_uses_soft_delete_with_confirmation_modal_and_can_be_restored(): void
+    {
+        $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
+        $unit = Motorcycle::query()->ready()->has('photos')->firstOrFail();
+        $photoCountBefore = $unit->photos()->count();
+
+        // Confirmation modal & Arsip Dihapus filter are rendered on /admin/stok
+        $this->actingAs($admin)->get(route('admin.motorcycles.index'))
+            ->assertOk()
+            ->assertSee('Konfirmasi Hapus Unit Motor')
+            ->assertSee('data-open-delete-modal', false)
+            ->assertSee('Arsip Dihapus');
+
+        // Soft delete keeps record & photos in database, hides from active catalog
+        $this->actingAs($admin)->delete(route('admin.motorcycles.destroy', $unit))
+            ->assertRedirect(route('admin.motorcycles.index'));
+
+        $this->assertSoftDeleted('motorcycles', ['id' => $unit->id]);
+        $this->assertSame($photoCountBefore, $unit->photos()->count());
+        $this->get(route('public.motorcycle.show', $unit))->assertNotFound();
+
+        // Appears in Arsip Dihapus view and can be restored cleanly
+        $this->actingAs($admin)->get(route('admin.motorcycles.index', ['status' => 'trashed', 'search' => $unit->plate_number]))
+            ->assertOk()
+            ->assertSee($unit->plate_number)
+            ->assertSee('Pulihkan');
+
+        $this->travel(5)->seconds();
+
+        $this->actingAs($admin)->post(route('admin.motorcycles.restore', $unit))
+            ->assertRedirect(route('admin.motorcycles.index'));
+
+        $this->assertNotSoftDeleted('motorcycles', ['id' => $unit->id]);
+        $this->get(route('public.motorcycle.show', $unit))->assertOk();
+
+        // Restored unit must appear #1 (first row) on Manajemen Stok Motor
+        $stockPage = $this->actingAs($admin)->get(route('admin.motorcycles.index'))->assertOk();
+        $firstUnit = $stockPage->viewData('motorcycles')->first();
+        $this->assertNotNull($firstUnit);
+        $this->assertSame($unit->id, $firstUnit->id);
+    }
 }

@@ -7,6 +7,7 @@ use App\Models\InspectionBooking;
 use App\Models\Motorcycle;
 use App\Models\ShowroomSetting;
 use App\Models\Submission;
+use App\Models\Testimonial;
 use App\Models\Transaction;
 use App\Models\WhatsappAdmin;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -68,6 +69,7 @@ class DashboardController extends Controller
             'styleDistribution' => $styleDistribution,
             'waAdmins' => $waAdmins,
             'slotCapacity' => 35,
+            'testimonials' => Testimonial::query()->ordered()->get(),
         ]);
     }
 

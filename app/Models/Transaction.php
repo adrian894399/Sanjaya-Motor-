@@ -52,7 +52,7 @@ class Transaction extends Model
 
     public function motorcycle(): BelongsTo
     {
-        return $this->belongsTo(Motorcycle::class);
+        return $this->belongsTo(Motorcycle::class)->withTrashed();
     }
 
     public function submission(): BelongsTo

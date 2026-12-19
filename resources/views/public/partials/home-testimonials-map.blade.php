@@ -1,24 +1,5 @@
 @php
-    $testimonials = [
-        [
-            'initials' => 'RP',
-            'name' => 'Rizky Pratama',
-            'unit' => 'Honda Vario 160 ABS',
-            'quote' => 'Ambil Vario 160 di Showroom Sanjaya Motor Bandung, kondisi bodi dan mesin benar-benar masih segar dengan kilometer rendah. Surat BPKB dan faktur langsung dicek bersama sebelum transaksi.',
-        ],
-        [
-            'initials' => 'SR',
-            'name' => 'Siti Rahma',
-            'unit' => 'Honda Scoopy Prestige',
-            'quote' => 'Pelayanannya ramah dan tidak bertele-tele. Saya bisa cek unit dan test ride langsung di halaman showroom sebelum memutuskan beli. Ada garansi mesin 30 hari jadi terasa jauh lebih tenang.',
-        ],
-        [
-            'initials' => 'DK',
-            'name' => 'Dedi Kurniawan',
-            'unit' => 'Yamaha NMAX 155 Connected',
-            'quote' => 'Tukar tambah motor lama ke NMAX 155 prosesnya cepat sekali. Motor lama saya dinilai wajar secara transparan dan transaksi langsung beres di hari yang sama. Sangat direkomendasikan!',
-        ],
-    ];
+    $testimonials = $testimonials ?? collect();
 
     $address = $showroomSettings['address'] ?? 'Jl. Ibu Inggit Garnasih (Ciateul) No. 147, Ciateul, Kec. Regol, Kota Bandung, Jawa Barat 40252';
     $openingHours = $showroomSettings['opening_hours'] ?? 'Senin – Sabtu: 08.30 – 17.30 WIB • Minggu: 09.00 – 16.00 WIB';
@@ -30,37 +11,42 @@
 @endphp
 
 {{-- Customer Testimonials --}}
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-    <div class="text-center max-w-2xl mx-auto mb-8">
-        <p class="text-xs font-extrabold uppercase tracking-wider text-cta">ULASAN PEMBELI BANDUNG</p>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">Dipercaya Ratusan Pengendara di Bandung</h2>
-    </div>
+@if ($testimonials->isNotEmpty())
+    <section id="ulasan-pembeli" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-cta">ULASAN PEMBELI BANDUNG</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">Dipercaya Ratusan Pengendara di Bandung</h2>
+        </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        @foreach ($testimonials as $item)
-            <article class="sm-card p-6 flex flex-col justify-between gap-5">
-                <div class="space-y-3">
-                    <div class="flex items-center gap-0.5 text-gold text-base" aria-label="Rating 5 dari 5 bintang">
-                        &#9733;&#9733;&#9733;&#9733;&#9733;
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            @foreach ($testimonials as $item)
+                @php $stars = max(1, min(5, (int) $item->rating)); @endphp
+                <article class="sm-card p-6 flex flex-col justify-between gap-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-0.5 text-base" aria-label="Rating {{ $stars }} dari 5 bintang">
+                            @for ($star = 1; $star <= 5; $star++)
+                                <span class="{{ $star <= $stars ? 'text-gold' : 'text-slate-200' }}" aria-hidden="true">&#9733;</span>
+                            @endfor
+                        </div>
+                        <p class="text-sm text-muted leading-relaxed">
+                            &ldquo;{{ $item->quote }}&rdquo;
+                        </p>
                     </div>
-                    <p class="text-sm text-muted leading-relaxed">
-                        &ldquo;{{ $item['quote'] }}&rdquo;
-                    </p>
-                </div>
 
-                <div class="flex items-center gap-3 pt-4 border-t border-line/70">
-                    <div class="w-10 h-10 rounded-full bg-navy-light text-navy font-extrabold text-xs flex items-center justify-center shrink-0">
-                        {{ $item['initials'] }}
+                    <div class="flex items-center gap-3 pt-4 border-t border-line/70">
+                        <div class="w-10 h-10 rounded-full bg-navy-light text-navy font-extrabold text-xs flex items-center justify-center shrink-0">
+                            {{ $item->initials }}
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-sm font-extrabold text-ink truncate">{{ $item->customer_name }}</p>
+                            <p class="text-xs text-muted truncate">{{ $item->unit_name }}</p>
+                        </div>
                     </div>
-                    <div>
-                        <p class="text-sm font-extrabold text-ink">{{ $item['name'] }}</p>
-                        <p class="text-xs text-muted">{{ $item['unit'] }}</p>
-                    </div>
-                </div>
-            </article>
-        @endforeach
-    </div>
-</section>
+                </article>
+            @endforeach
+        </div>
+    </section>
+@endif
 
 {{-- Showroom Location & Interactive Google Maps --}}
 <section id="lokasi-showroom" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Banner;
 use App\Models\Motorcycle;
+use App\Models\Testimonial;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -27,6 +28,7 @@ class HomeController extends Controller
         return view('public.home', [
             'banners' => $banners,
             'featuredMotorcycles' => $featuredMotorcycles,
+            'testimonials' => Testimonial::query()->active()->get(),
             'stats' => [
                 'ready_count' => Motorcycle::query()->ready()->count(),
                 'total_count' => Motorcycle::query()->count(),

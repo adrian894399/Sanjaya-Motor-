@@ -23,7 +23,7 @@ class MotorcycleSeeder extends Seeder
             $photos = $unit['photos'] ?? [];
             unset($unit['photos']);
 
-            $motorcycle = Motorcycle::query()->updateOrCreate(
+            $motorcycle = Motorcycle::withTrashed()->updateOrCreate(
                 ['plate_number' => $unit['plate_number']],
                 [
                     ...$unit,
@@ -53,7 +53,13 @@ class MotorcycleSeeder extends Seeder
 
             if ($validPaths === []) {
                 $motorcycle->photos()->delete();
+                if (! $motorcycle->trashed()) {
+                    $motorcycle->delete();
+                }
             } else {
+                if ($motorcycle->trashed()) {
+                    $motorcycle->restore();
+                }
                 $motorcycle->photos()
                     ->where('sort_order', '>=', count($validPaths))
                     ->delete();

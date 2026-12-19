@@ -14,11 +14,47 @@
             <a href="{{ route('admin.motorcycles.export') }}" class="px-4 py-2.5 rounded-[8px] bg-white border border-line text-navy hover:bg-canvas text-xs sm:text-sm font-bold shadow-xs transition">
                 Export Laporan Stok (Excel)
             </a>
+            <button
+                type="button"
+                data-open-import-modal
+                class="px-4 py-2.5 rounded-[8px] bg-navy hover:bg-navy-dark text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer"
+            >
+                Import Excel
+            </button>
             <a href="{{ route('admin.motorcycles.create') }}" class="px-4 py-2.5 rounded-[8px] bg-cta hover:bg-cta-hover text-white text-xs sm:text-sm font-bold shadow-sm transition">
                 + Tambah Unit Motor
             </a>
         </div>
     </div>
+
+    @if (session('import_summary'))
+        @php $imp = session('import_summary'); @endphp
+        <div class="sm-card p-4 border-l-4 border-navy bg-navy-light/40 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-xs sm:text-sm font-extrabold text-navy">Ringkasan Hasil Import Massal</p>
+                <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">+{{ $imp['created'] }} Unit Baru</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-navy">{{ $imp['updated'] }} Diperbarui</span>
+                    @if ($imp['photos_attached'] > 0)
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">{{ $imp['photos_attached'] }} Foto Terpasang ({{ $imp['units_with_photos'] }} Unit)</span>
+                    @endif
+                    @if ($imp['skipped'] > 0)
+                        <span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-700">{{ $imp['skipped'] }} Dilewati</span>
+                    @endif
+                </div>
+            </div>
+            @if (! empty($imp['errors']))
+                <details class="text-xs text-red-800 bg-red-50/80 border border-red-200 rounded-[8px] p-3">
+                    <summary class="font-bold cursor-pointer">Lihat {{ count($imp['errors']) }} catatan baris yang dilewati</summary>
+                    <ul class="list-disc list-inside mt-2 space-y-0.5 max-h-40 overflow-y-auto">
+                        @foreach ($imp['errors'] as $errLine)
+                            <li>{{ $errLine }}</li>
+                        @endforeach
+                    </ul>
+                </details>
+            @endif
+        </div>
+    @endif
 
     {{-- 3 KPI Strip --}}
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -73,6 +109,7 @@
                 <option value="all" @selected($filters['status'] === 'all')>Semua Status</option>
                 <option value="ready" @selected($filters['status'] === 'ready')>Ready</option>
                 <option value="sold" @selected($filters['status'] === 'sold')>Terjual</option>
+                <option value="trashed" @selected($filters['status'] === 'trashed')>Arsip Dihapus ({{ $stats['trashed_count'] ?? 0 }})</option>
             </select>
             <button type="submit" class="h-10 px-4 rounded-[8px] bg-navy text-white text-xs font-bold cursor-pointer">Filter</button>
         </form>
@@ -114,41 +151,60 @@
                                 {{ $unit->price > 0 ? 'Rp ' . number_format($unit->price, 0, ',', '.') : 'Terjual' }}
                             </td>
                             <td class="px-4 py-3">
-                                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold {{ $isReady ? 'bg-blue-50 text-navy' : 'bg-slate-200 text-sold' }}">
-                                    &bull; {{ $isReady ? 'READY' : 'TERJUAL' }}
-                                </span>
+                                @if ($unit->trashed())
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-red-100 text-red-700">
+                                        &bull; DIHAPUS
+                                    </span>
+                                    <p class="text-[10px] text-muted mt-1">{{ $unit->deleted_at?->format('d/m/Y H:i') }}</p>
+                                @else
+                                    <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold {{ $isReady ? 'bg-blue-50 text-navy' : 'bg-slate-200 text-sold' }}">
+                                        &bull; {{ $isReady ? 'READY' : 'TERJUAL' }}
+                                    </span>
+                                @endif
                             </td>
                             <td class="px-4 py-3 text-right">
                                 <div class="inline-flex items-center justify-end gap-1.5 flex-wrap">
-                                    <a href="{{ route('admin.motorcycles.edit', $unit) }}" class="px-2.5 py-1.5 rounded-[6px] bg-navy-light text-navy hover:bg-navy hover:text-white text-xs font-bold transition">
-                                        Edit
-                                    </a>
+                                    @if ($unit->trashed())
+                                        <form action="{{ route('admin.motorcycles.restore', $unit) }}" method="POST" onsubmit="return confirm('Pulihkan unit {{ $unit->full_name }} ({{ $unit->plate_number }}) kembali ke stok aktif?');">
+                                            @csrf
+                                            <button type="submit" class="px-3 py-1.5 rounded-[6px] bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer">
+                                                Pulihkan
+                                            </button>
+                                        </form>
+                                    @else
+                                        <a href="{{ route('admin.motorcycles.edit', $unit) }}" class="px-2.5 py-1.5 rounded-[6px] bg-navy-light text-navy hover:bg-navy hover:text-white text-xs font-bold transition">
+                                            Edit
+                                        </a>
 
-                                    @if ($isReady)
+                                        @if ($isReady)
+                                            <button
+                                                type="button"
+                                                data-open-sold-modal
+                                                data-sold-action="{{ route('admin.motorcycles.sold', $unit) }}"
+                                                data-unit-id="{{ $unit->id }}"
+                                                data-unit-name="{{ $unit->full_name }} ({{ $unit->year }} — {{ $unit->plate_number }})"
+                                                data-unit-price="{{ $unit->price }}"
+                                                class="px-3 py-1.5 rounded-[6px] bg-cta hover:bg-cta-hover text-white text-xs font-extrabold transition cursor-pointer"
+                                            >
+                                                Terjual
+                                            </button>
+                                        @elseif ($unit->saleTransaction)
+                                            <a href="{{ route('admin.transactions.invoice', $unit->saleTransaction) }}" class="px-3 py-1.5 rounded-[6px] bg-navy hover:bg-navy-dark text-white text-xs font-bold transition">
+                                                Faktur
+                                            </a>
+                                        @endif
+
                                         <button
                                             type="button"
-                                            data-open-sold-modal
-                                            data-sold-action="{{ route('admin.motorcycles.sold', $unit) }}"
-                                            data-unit-id="{{ $unit->id }}"
-                                            data-unit-name="{{ $unit->full_name }} ({{ $unit->year }} — {{ $unit->plate_number }})"
-                                            data-unit-price="{{ $unit->price }}"
-                                            class="px-3 py-1.5 rounded-[6px] bg-cta hover:bg-cta-hover text-white text-xs font-extrabold transition cursor-pointer"
+                                            data-open-delete-modal
+                                            data-delete-action="{{ route('admin.motorcycles.destroy', $unit) }}"
+                                            data-delete-name="{{ $unit->full_name }}"
+                                            data-delete-meta="Tahun {{ $unit->year }} • Plat {{ $unit->plate_number ?: '-' }} • {{ $unit->color }}"
+                                            class="px-2.5 py-1.5 rounded-[6px] bg-red-50 text-red-700 hover:bg-red-600 hover:text-white text-xs font-bold transition cursor-pointer"
                                         >
-                                            Terjual
-                                        </button>
-                                    @elseif ($unit->saleTransaction)
-                                        <a href="{{ route('admin.transactions.invoice', $unit->saleTransaction) }}" class="px-3 py-1.5 rounded-[6px] bg-navy hover:bg-navy-dark text-white text-xs font-bold transition">
-                                            Faktur
-                                        </a>
-                                    @endif
-
-                                    <form action="{{ route('admin.motorcycles.destroy', $unit) }}" method="POST" onsubmit="return confirm('Hapus unit {{ $unit->full_name }} secara permanen?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="px-2.5 py-1.5 rounded-[6px] bg-red-50 text-red-700 hover:bg-red-600 hover:text-white text-xs font-bold transition cursor-pointer">
                                             Hapus
                                         </button>
-                                    </form>
+                                    @endif
                                 </div>
                             </td>
                         </tr>
@@ -167,9 +223,13 @@
     </div>
 
     @include('admin.motorcycles.partials.sold-modal', ['leasings' => $leasings, 'webSubmissions' => $webSubmissions])
+    @include('admin.motorcycles.partials.import-modal')
+    @include('admin.motorcycles.partials.delete-modal')
     <script type="application/json" id="sold-submissions-data">@json($webSubmissions)</script>
 @endsection
 
 @push('scripts')
     <script src="{{ asset('js/admin-sold-modal.js') }}" defer></script>
+    <script src="{{ asset('js/admin-import-modal.js') }}" defer></script>
+    <script src="{{ asset('js/admin-delete-modal.js') }}" defer></script>
 @endpush

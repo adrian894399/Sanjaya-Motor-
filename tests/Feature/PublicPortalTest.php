@@ -281,12 +281,54 @@ class PublicPortalTest extends TestCase
         $videoBanner = Banner::query()->where('cta_text', 'Jual Motor Sekarang')->firstOrFail();
         $this->assertTrue($videoBanner->is_video);
 
+        // Most recently uploaded banner must automatically become sort_order #1 (top/first slide)
+        $this->assertSame(1, $videoBanner->sort_order);
+        $this->assertSame(2, $ctaBanner->fresh()->sort_order);
+        $this->assertSame(3, $plainBanner->fresh()->sort_order);
+        $this->assertSame($videoBanner->id, Banner::query()->active()->firstOrFail()->id);
+
+        // Verify unlimited slots (no "/ 5" cap) and Admin banner reordering (down, up, and direct sort_order)
+        $this->actingAs($admin)->get(route('admin.showroom.index'))
+            ->assertOk()
+            ->assertSee('Bebas (Unlimited)')
+            ->assertDontSee('/ 5')
+            ->assertSee('Posisi #1');
+
+        // Move #1 videoBanner down to #2
+        $this->actingAs($admin)->patch(route('admin.showroom.banners.reorder', $videoBanner), [
+            'direction' => 'down',
+        ])->assertRedirect();
+        $this->assertSame(2, $videoBanner->fresh()->sort_order);
+        $this->assertSame(1, $ctaBanner->fresh()->sort_order);
+
+        // Jump #3 plainBanner directly to #1
+        $this->actingAs($admin)->patch(route('admin.showroom.banners.reorder', $plainBanner), [
+            'sort_order' => 1,
+        ])->assertRedirect();
+        $this->assertSame(1, $plainBanner->fresh()->sort_order);
+        $this->assertSame(2, $ctaBanner->fresh()->sort_order);
+        $this->assertSame(3, $videoBanner->fresh()->sort_order);
+
+        // Move #3 videoBanner up to #2
+        $this->actingAs($admin)->patch(route('admin.showroom.banners.reorder', $videoBanner), [
+            'direction' => 'up',
+        ])->assertRedirect();
+        $this->assertSame(2, $videoBanner->fresh()->sort_order);
+        $this->assertSame(3, $ctaBanner->fresh()->sort_order);
+
         $this->get('/')
             ->assertOk()
             ->assertSee($plainBanner->image_url, false)
             ->assertSee($ctaBanner->image_url, false)
             ->assertSee($videoBanner->image_url, false)
             ->assertSee('<video', false)
+            ->assertSee('data-hero-video-bg', false)
+            ->assertSee('data-hero-play-toggle', false)
+            ->assertSee('data-icon-play', false)
+            ->assertSee('data-icon-pause', false)
+            ->assertSee('data-hero-mute', false)
+            ->assertDontSee('data-play-label', false)
+            ->assertSee('Suara Aktif')
             ->assertSee('Cek Stok Sekarang')
             ->assertSee('Jual Motor Sekarang')
             ->assertDontSee('100% Lolos Inspeksi 50 Titik')

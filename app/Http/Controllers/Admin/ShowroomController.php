@@ -7,6 +7,7 @@ use App\Models\Banner;
 use App\Models\ShowroomSetting;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
@@ -33,7 +34,7 @@ class ShowroomController extends Controller
             ],
             'cta_text' => ['nullable', 'string', 'max:60'],
             'cta_link' => ['nullable', 'string', 'max:255'],
-            'sort_order' => ['nullable', 'integer', 'min:1', 'max:99'],
+            'sort_order' => ['nullable', 'integer', 'min:1'],
             'is_active' => ['nullable', 'boolean'],
         ]);
 
@@ -45,17 +46,28 @@ class ShowroomController extends Controller
             $ctaLink = '/katalog';
         }
 
-        Banner::query()->create([
-            'title' => filled($data['title'] ?? null) ? trim((string) $data['title']) : null,
-            'subtitle' => filled($data['subtitle'] ?? null) ? trim((string) $data['subtitle']) : null,
-            'image_path' => $path,
-            'cta_text' => $ctaText,
-            'cta_link' => $ctaLink,
-            'sort_order' => (int) ($data['sort_order'] ?? ((int) Banner::query()->max('sort_order') + 1)),
-            'is_active' => $request->boolean('is_active', true),
-        ]);
+        DB::transaction(function () use ($data, $path, $ctaText, $ctaLink, $request): void {
+            $requestedOrder = isset($data['sort_order']) ? (int) $data['sort_order'] : null;
 
-        return back()->with('success', 'Banner promo baru berhasil diunggah dan disinkronkan ke web pembeli.');
+            if ($requestedOrder === null) {
+                Banner::query()->increment('sort_order');
+                $sortOrder = 1;
+            } else {
+                $sortOrder = $requestedOrder;
+            }
+
+            Banner::query()->create([
+                'title' => filled($data['title'] ?? null) ? trim((string) $data['title']) : null,
+                'subtitle' => filled($data['subtitle'] ?? null) ? trim((string) $data['subtitle']) : null,
+                'image_path' => $path,
+                'cta_text' => $ctaText,
+                'cta_link' => $ctaLink,
+                'sort_order' => $sortOrder,
+                'is_active' => $request->boolean('is_active', true),
+            ]);
+        });
+
+        return back()->with('success', 'Banner promo baru berhasil diunggah di urutan paling atas (#1) dan langsung tayang di beranda.');
     }
 
     public function toggleBanner(Banner $banner): RedirectResponse
@@ -65,13 +77,72 @@ class ShowroomController extends Controller
         return back()->with('success', 'Status tampilan banner berhasil diubah.');
     }
 
+    public function reorderBanner(Request $request, Banner $banner): RedirectResponse
+    {
+        $validated = $request->validate([
+            'direction' => ['nullable', 'in:up,down'],
+            'sort_order' => ['nullable', 'integer', 'min:1'],
+        ]);
+
+        DB::transaction(function () use ($validated, $banner): void {
+            $ordered = Banner::query()
+                ->orderBy('sort_order')
+                ->orderByDesc('id')
+                ->get()
+                ->values();
+
+            $currentIndex = $ordered->search(static fn (Banner $item): bool => $item->id === $banner->id);
+            if ($currentIndex === false) {
+                return;
+            }
+
+            $total = $ordered->count();
+            $targetIndex = $currentIndex;
+
+            if (($validated['direction'] ?? null) === 'up') {
+                $targetIndex = max(0, $currentIndex - 1);
+            } elseif (($validated['direction'] ?? null) === 'down') {
+                $targetIndex = min($total - 1, $currentIndex + 1);
+            } elseif (isset($validated['sort_order'])) {
+                $targetIndex = max(0, min($total - 1, (int) $validated['sort_order'] - 1));
+            }
+
+            if ($targetIndex !== $currentIndex) {
+                $moved = $ordered->pull($currentIndex);
+                $reindexed = $ordered->values();
+                $reindexed->splice($targetIndex, 0, [$moved]);
+                $ordered = $reindexed->values();
+            }
+
+            $ordered->each(static function (Banner $item, int $idx): void {
+                if ($item->sort_order !== $idx + 1) {
+                    $item->update(['sort_order' => $idx + 1]);
+                }
+            });
+        });
+
+        return back()->with('success', 'Urutan banner berhasil diperbarui dan langsung sinkron ke beranda.');
+    }
+
     public function destroyBanner(Banner $banner): RedirectResponse
     {
-        if (! str_starts_with($banner->image_path, 'http')) {
+        if (! str_starts_with($banner->image_path, 'http') && ! str_starts_with($banner->image_path, 'images/')) {
             Storage::disk('public')->delete($banner->image_path);
         }
 
         $banner->delete();
+
+        // Rapikan kembali nomor urut banner (1, 2, 3, ...)
+        Banner::query()
+            ->orderBy('sort_order')
+            ->orderByDesc('id')
+            ->get()
+            ->values()
+            ->each(static function (Banner $item, int $idx): void {
+                if ($item->sort_order !== $idx + 1) {
+                    $item->update(['sort_order' => $idx + 1]);
+                }
+            });
 
         return back()->with('success', 'Banner berhasil dihapus.');
     }

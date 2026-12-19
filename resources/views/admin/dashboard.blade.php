@@ -156,4 +156,16 @@
             'slotCapacity' => $slotCapacity,
         ])
     </div>
+
+    {{-- CRUD Rating & Ulasan Pelanggan (Sinkron langsung ke Beranda Pembeli) --}}
+    @include('admin.testimonials.partials.manager', [
+        'testimonials' => $testimonials,
+        'showDedicatedLink' => true,
+    ])
+
+    @include('admin.testimonials.partials.modals')
 @endsection
+
+@push('scripts')
+    <script src="{{ asset('js/admin-testimonials.js') }}" defer></script>
+@endpush

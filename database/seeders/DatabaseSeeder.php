@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             ShowroomSettingSeeder::class,
             WhatsappAdminSeeder::class,
             BannerSeeder::class,
+            TestimonialSeeder::class,
             LeasingSeeder::class,
             LeasingRuleSeeder::class,
             ReferencePriceSeeder::class,

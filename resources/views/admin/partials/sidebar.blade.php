@@ -51,6 +51,13 @@
                 <span>Banner &amp; Info Showroom</span>
             </a>
 
+            <a
+                href="{{ route('admin.testimonials.index') }}"
+                class="flex items-center justify-between px-4 py-2.5 rounded-[8px] text-sm font-semibold transition {{ request()->routeIs('admin.testimonials.*') ? 'bg-[#00236F] text-white shadow-xs' : 'text-blue-200 hover:bg-white/10 hover:text-white' }}"
+            >
+                <span>Rating &amp; Ulasan</span>
+            </a>
+
             @if ($isOwner)
                 <div class="pt-2">
                     <a
