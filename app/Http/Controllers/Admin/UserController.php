@@ -124,6 +124,8 @@ class UserController extends Controller
             'name' => ['required', 'string', 'max:100'],
             'division' => ['required', 'string', 'max:80'],
             'phone' => ['required', 'string', 'min:9', 'max:25'],
+            'handles_marketing' => ['nullable', 'boolean'],
+            'handles_trade_in' => ['nullable', 'boolean'],
             'is_active' => ['nullable', 'boolean'],
         ]);
 
@@ -131,6 +133,8 @@ class UserController extends Controller
             'name' => $data['name'],
             'division' => $data['division'],
             'phone' => $this->normalizeWa($data['phone']),
+            'handles_marketing' => $request->has('handles_marketing') ? $request->boolean('handles_marketing') : true,
+            'handles_trade_in' => $request->boolean('handles_trade_in', false),
             'is_active' => $request->boolean('is_active', true),
             'total_clicks' => 0,
         ]);
@@ -144,6 +148,8 @@ class UserController extends Controller
             'name' => ['required', 'string', 'max:100'],
             'division' => ['required', 'string', 'max:80'],
             'phone' => ['required', 'string', 'min:9', 'max:25'],
+            'handles_marketing' => ['nullable', 'boolean'],
+            'handles_trade_in' => ['nullable', 'boolean'],
             'is_active' => ['nullable', 'boolean'],
         ]);
 
@@ -151,6 +157,12 @@ class UserController extends Controller
             'name' => $data['name'],
             'division' => $data['division'],
             'phone' => $this->normalizeWa($data['phone']),
+            'handles_marketing' => $request->has('handles_marketing')
+                ? $request->boolean('handles_marketing')
+                : $whatsappAdmin->handles_marketing,
+            'handles_trade_in' => $request->has('handles_trade_in')
+                ? $request->boolean('handles_trade_in')
+                : $whatsappAdmin->handles_trade_in,
             'is_active' => $request->boolean('is_active'),
         ]);
 

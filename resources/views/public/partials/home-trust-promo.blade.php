@@ -1,51 +1,58 @@
 @php
     $trustPillars = [
         [
-            'icon' => 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
-            'title' => 'Inspeksi 50 Titik',
-            'desc' => 'Lolos pengecekan mesin & rangka mekanik showroom',
+            'image' => 'images/benefits/gratis-helm-oli.jpg',
+            'badge' => 'BONUS PEMBELIAN',
+            'title' => 'Gratis Helm + Oli',
+            'desc' => 'Bonus Helm Exclusive & Gratis Oli Federal untuk setiap pembelian unit secara cash maupun kredit.',
         ],
         [
-            'icon' => 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
-            'title' => 'Garansi Mesin 30 Hari',
-            'desc' => 'Perlindungan resmi pasca serah terima unit',
+            'image' => 'images/benefits/kios-samsat.jpg',
+            'badge' => '5 MENIT JADI',
+            'title' => 'Kios Samsat',
+            'desc' => 'Perpanjangan STNK & bayar pajak kendaraan se-Jawa Barat langsung di Kios Samsat Sanjaya Motor.',
         ],
         [
-            'icon' => 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
-            'title' => 'Surat 100% Asli',
-            'desc' => 'BPKB, STNK & Faktur terverifikasi bebas blokir',
+            'image' => 'images/benefits/service-garansi.jpg',
+            'badge' => '3 BLN • 6X SERVICE',
+            'title' => 'Service + Garansi',
+            'desc' => 'Bergaransi mesin resmi 3 bulan plus service gratis 6 kali agar performa motor selalu prima.',
         ],
         [
-            'icon' => 'M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z',
-            'title' => 'Harga Transparan',
-            'desc' => 'Harga jujur & bisa cek unit langsung di tempat',
-        ],
-        [
-            'icon' => 'M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z',
-            'title' => 'Respon Cepat WA',
-            'desc' => 'Konsultasi langsung dengan tim sales showroom',
+            'image' => 'images/benefits/dana-tunai.jpg',
+            'badge' => 'SOLUSI DANA',
+            'title' => 'Dana Tunai',
+            'desc' => 'Beli cash kurang dana 30% bisa dicicil 1–3 bulan, serta tersedia fasilitas dana tunai jaminan BPKB.',
         ],
     ];
 @endphp
 
-{{-- 5-Column Trust Strip: Kenapa Pilih Sanjaya Motor? --}}
+{{-- 4-Column Visual Benefit Cards: Kenapa Pilih Sanjaya Motor? --}}
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
     <div class="text-center max-w-2xl mx-auto mb-8">
         <p class="text-xs font-extrabold uppercase tracking-wider text-cta">JAMINAN KUALITAS SEJAK 1981</p>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">Kenapa Pilih Sanjaya Motor?</h2>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         @foreach ($trustPillars as $pillar)
-            <div class="sm-card p-5 flex flex-col items-center text-center gap-2.5">
-                <div class="w-12 h-12 rounded-full bg-navy-light text-navy flex items-center justify-center shrink-0">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="{{ $pillar['icon'] }}"/>
-                    </svg>
+            <article class="sm-card group overflow-hidden flex flex-col hover:shadow-md hover:border-navy/30 transition duration-200">
+                <div class="relative aspect-[4/3] bg-[#00288A] overflow-hidden border-b border-line/70">
+                    <img
+                        src="{{ asset($pillar['image']) }}"
+                        alt="{{ $pillar['title'] }} — Sanjaya Motor Bandung"
+                        loading="lazy"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    >
                 </div>
-                <h3 class="text-sm font-extrabold text-ink">{{ $pillar['title'] }}</h3>
-                <p class="text-xs text-muted leading-relaxed">{{ $pillar['desc'] }}</p>
-            </div>
+                <div class="p-5 flex flex-col gap-1.5 flex-1">
+                    <span class="w-fit px-2 py-0.5 rounded-full bg-navy-light text-navy text-[10px] font-extrabold uppercase tracking-wider">
+                        {{ $pillar['badge'] }}
+                    </span>
+                    <h3 class="text-base font-extrabold text-ink mt-0.5">{{ $pillar['title'] }}</h3>
+                    <p class="text-xs sm:text-sm text-muted leading-relaxed">{{ $pillar['desc'] }}</p>
+                </div>
+            </article>
         @endforeach
     </div>
 </section>

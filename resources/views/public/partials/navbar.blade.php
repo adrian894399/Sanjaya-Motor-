@@ -12,7 +12,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between gap-4">
             <p class="truncate">
                 Hotline Showroom: <strong class="text-white">{{ $showroomSettings['phone_display'] ?? '(022) 5200541' }}</strong>
-                <span class="hidden md:inline"> | {{ $showroomSettings['opening_hours'] ?? 'Buka Setiap Hari 08.30 – 17.30 WIB' }}</span>
+                <span class="hidden md:inline"> | {{ $showroomSettings['opening_hours'] ?? 'Senin – Sabtu: 08.30 – 17.30 WIB | Minggu: Tutup' }}</span>
             </p>
             <p class="hidden sm:flex items-center gap-1.5 font-semibold text-white shrink-0">
                 <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>

@@ -27,14 +27,22 @@ class AppServiceProvider extends ServiceProvider
                 $view->with([
                     'showroomSettings' => [],
                     'activeWaAdmins' => collect(),
+                    'waMarketingAdmins' => collect(),
+                    'waTradeInAdmins' => collect(),
                 ]);
 
                 return;
             }
 
+            $activeWaAdmins = WhatsappAdmin::query()->active()->orderBy('id')->get();
+            $waMarketingAdmins = $activeWaAdmins->filter(static fn (WhatsappAdmin $a): bool => (bool) $a->handles_marketing)->values();
+            $waTradeInAdmins = $activeWaAdmins->filter(static fn (WhatsappAdmin $a): bool => (bool) $a->handles_trade_in)->values();
+
             $view->with([
                 'showroomSettings' => ShowroomSetting::getAllCached(),
-                'activeWaAdmins' => WhatsappAdmin::query()->active()->orderBy('id')->get(),
+                'activeWaAdmins' => $activeWaAdmins,
+                'waMarketingAdmins' => $waMarketingAdmins,
+                'waTradeInAdmins' => $waTradeInAdmins,
             ]);
         });
 

@@ -1,3 +1,8 @@
+@php
+    $waMarketingAdmins = $waMarketingAdmins ?? ($activeWaAdmins ?? collect());
+    $waTradeInAdmins = $waTradeInAdmins ?? collect();
+@endphp
+
 <div
     id="wa-admin-modal"
     class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs"
@@ -33,45 +38,139 @@
                 >Halo Admin Sanjaya Motor Bandung, saya ingin menanyakan stok motor bekas yang ready.</textarea>
             </div>
 
-            <div class="space-y-2.5">
-                @forelse ($activeWaAdmins as $admin)
-                    <div
-                        class="flex items-center justify-between gap-3 p-3.5 rounded-[10px] border border-line hover:border-ready/60 hover:bg-emerald-50/40 transition"
-                        data-wa-admin-card
-                        data-division="{{ strtolower($admin->division) }}"
-                    >
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-10 h-10 rounded-full bg-navy text-white font-bold text-sm flex items-center justify-center shrink-0">
-                                {{ strtoupper(substr($admin->name, 0, 2)) }}
+            {{-- Filter Kategori Kontak WA --}}
+            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Kategori Kontak WhatsApp">
+                <button
+                    type="button"
+                    data-wa-tab="all"
+                    aria-selected="true"
+                    class="px-3 py-1.5 rounded-full text-xs font-bold bg-navy text-white transition cursor-pointer"
+                >
+                    Semua Kategori
+                </button>
+                <button
+                    type="button"
+                    data-wa-tab="marketing"
+                    aria-selected="false"
+                    class="px-3 py-1.5 rounded-full text-xs font-bold bg-canvas border border-line text-muted hover:text-navy transition cursor-pointer"
+                >
+                    Marketing &amp; Sales ({{ $waMarketingAdmins->count() }})
+                </button>
+                <button
+                    type="button"
+                    data-wa-tab="trade_in"
+                    aria-selected="false"
+                    class="px-3 py-1.5 rounded-full text-xs font-bold bg-canvas border border-line text-muted hover:text-cta transition cursor-pointer"
+                >
+                    Jual Beli &amp; Tukar Tambah ({{ $waTradeInAdmins->count() }})
+                </button>
+            </div>
+
+            @if ($waMarketingAdmins->isEmpty() && $waTradeInAdmins->isEmpty())
+                <p class="text-sm text-muted text-center py-4">Belum ada admin WhatsApp yang aktif saat ini.</p>
+            @else
+                {{-- Kategori 1: Marketing & Sales --}}
+                @if ($waMarketingAdmins->isNotEmpty())
+                    <div data-wa-group="marketing" class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 pt-1">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-navy"></span>
+                                <h3 class="text-xs font-extrabold uppercase tracking-wider text-navy">
+                                    Marketing &amp; Sales
+                                </h3>
                             </div>
-                            <div class="min-w-0">
-                                <p class="text-sm font-bold text-ink truncate">{{ $admin->name }}</p>
-                                <div class="flex flex-wrap items-center gap-2 mt-0.5">
-                                    <span class="text-xs font-semibold text-navy bg-navy-light px-2 py-0.5 rounded-full">
-                                        {{ $admin->division }}
-                                    </span>
-                                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-ready">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-ready animate-pulse"></span>
-                                        Online
-                                    </span>
-                                </div>
-                            </div>
+                            <span class="text-[11px] font-semibold text-muted">{{ $waMarketingAdmins->count() }} Kontak</span>
                         </div>
 
-                        <a
-                            href="{{ route('public.whatsapp.redirect', $admin) }}"
-                            data-wa-base-url="{{ route('public.whatsapp.redirect', $admin) }}"
-                            target="_blank"
-                            rel="noopener"
-                            class="wa-admin-link shrink-0 px-3.5 py-2 rounded-[8px] bg-whatsapp hover:bg-ready text-white text-xs font-bold transition"
-                        >
-                            Chat Sekarang
-                        </a>
+                        @foreach ($waMarketingAdmins as $admin)
+                            <div
+                                class="flex items-center justify-between gap-3 p-3.5 rounded-[10px] border border-line hover:border-ready/60 hover:bg-emerald-50/40 transition"
+                                data-wa-admin-card
+                                data-wa-category-item="marketing"
+                            >
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-10 h-10 rounded-full bg-navy text-white font-bold text-sm flex items-center justify-center shrink-0">
+                                        {{ strtoupper(substr($admin->name, 0, 2)) }}
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-bold text-ink truncate">{{ $admin->name }}</p>
+                                        <div class="flex flex-wrap items-center gap-2 mt-0.5">
+                                            <span class="text-xs font-semibold text-navy bg-navy-light px-2 py-0.5 rounded-full">
+                                                {{ $admin->formatted_phone }}
+                                            </span>
+                                            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-ready">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-ready animate-pulse"></span>
+                                                Online
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <a
+                                    href="{{ route('public.whatsapp.redirect', $admin) }}"
+                                    data-wa-base-url="{{ route('public.whatsapp.redirect', $admin) }}"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="wa-admin-link shrink-0 px-3.5 py-2 rounded-[8px] bg-whatsapp hover:bg-ready text-white text-xs font-bold transition"
+                                >
+                                    Chat Sekarang
+                                </a>
+                            </div>
+                        @endforeach
                     </div>
-                @empty
-                    <p class="text-sm text-muted text-center py-4">Belum ada admin WhatsApp yang aktif saat ini.</p>
-                @endforelse
-            </div>
+                @endif
+
+                {{-- Kategori 2: Jual Beli & Tukar Tambah --}}
+                @if ($waTradeInAdmins->isNotEmpty())
+                    <div data-wa-group="trade_in" class="space-y-2.5 pt-2 border-t border-line/80">
+                        <div class="flex items-center justify-between gap-2 pt-1">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-cta"></span>
+                                <h3 class="text-xs font-extrabold uppercase tracking-wider text-cta">
+                                    Jual Beli &amp; Tukar Tambah
+                                </h3>
+                            </div>
+                            <span class="text-[11px] font-semibold text-muted">{{ $waTradeInAdmins->count() }} Kontak</span>
+                        </div>
+
+                        @foreach ($waTradeInAdmins as $admin)
+                            <div
+                                class="flex items-center justify-between gap-3 p-3.5 rounded-[10px] border border-cta/30 bg-cta-soft/35 hover:border-ready/60 hover:bg-emerald-50/40 transition"
+                                data-wa-admin-card
+                                data-wa-category-item="trade_in"
+                            >
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-10 h-10 rounded-full bg-cta text-white font-bold text-sm flex items-center justify-center shrink-0">
+                                        {{ strtoupper(substr($admin->name, 0, 2)) }}
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-bold text-ink truncate">{{ $admin->name }}</p>
+                                        <div class="flex flex-wrap items-center gap-2 mt-0.5">
+                                            <span class="text-xs font-semibold text-cta bg-white border border-cta/25 px-2 py-0.5 rounded-full">
+                                                {{ $admin->formatted_phone }}
+                                            </span>
+                                            <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-ready">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-ready animate-pulse"></span>
+                                                Online
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <a
+                                    href="{{ route('public.whatsapp.redirect', $admin) }}"
+                                    data-wa-base-url="{{ route('public.whatsapp.redirect', $admin) }}"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="wa-admin-link shrink-0 px-3.5 py-2 rounded-[8px] bg-whatsapp hover:bg-ready text-white text-xs font-bold transition"
+                                >
+                                    Chat Sekarang
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+                @endif
+            @endif
         </div>
     </div>
 </div>

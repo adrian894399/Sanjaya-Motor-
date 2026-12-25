@@ -306,6 +306,120 @@
         startAuto();
     };
 
+    const initTestimonialsCarousel = () => {
+        const carousel = document.getElementById('testimonials-carousel');
+        if (!carousel) return;
+
+        const track = carousel.querySelector('[data-testimonial-track]');
+        const cards = Array.from(carousel.querySelectorAll('[data-testimonial-card]'));
+        const prevButtons = Array.from(carousel.querySelectorAll('[data-testimonial-prev]'));
+        const nextButtons = Array.from(carousel.querySelectorAll('[data-testimonial-next]'));
+        const controls = carousel.querySelector('[data-testimonial-controls]');
+        const dotsWrap = carousel.querySelector('[data-testimonial-dots]');
+        const counterEl = carousel.querySelector('[data-testimonial-counter]');
+
+        if (!track || cards.length === 0) return;
+
+        const getMetrics = () => {
+            const firstCard = cards[0];
+            const styles = window.getComputedStyle(track);
+            const gap = parseFloat(styles.columnGap || styles.gap || '20') || 20;
+            const cardWidth = firstCard.getBoundingClientRect().width;
+            const step = Math.max(1, cardWidth + gap);
+            const visibleCount = Math.max(1, Math.min(cards.length, Math.round((track.clientWidth + gap) / step)));
+            const maxIndex = Math.max(0, cards.length - visibleCount);
+            return { step, visibleCount, maxIndex };
+        };
+
+        let lastMaxIndex = -1;
+
+        const renderDots = (maxIndex) => {
+            if (!dotsWrap) return;
+            if (maxIndex === lastMaxIndex) return;
+            lastMaxIndex = maxIndex;
+            dotsWrap.innerHTML = '';
+
+            if (maxIndex <= 0) return;
+
+            for (let i = 0; i <= maxIndex; i += 1) {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.dataset.testimonialDot = String(i);
+                dot.setAttribute('aria-label', `Geser ke ulasan ${i + 1}`);
+                dot.className = 'h-2 rounded-full transition-all cursor-pointer w-2 bg-slate-300 hover:bg-slate-400';
+                dot.addEventListener('click', () => {
+                    const { step } = getMetrics();
+                    track.scrollTo({ left: i * step, behavior: 'smooth' });
+                });
+                dotsWrap.appendChild(dot);
+            }
+        };
+
+        const syncState = () => {
+            const { step, visibleCount, maxIndex } = getMetrics();
+            const hasOverflow = maxIndex > 0;
+            const currentIndex = Math.max(0, Math.min(maxIndex, Math.round(track.scrollLeft / step)));
+
+            renderDots(maxIndex);
+
+            prevButtons.forEach((btn) => {
+                btn.disabled = !hasOverflow || currentIndex <= 0;
+                btn.classList.toggle('invisible', !hasOverflow);
+            });
+            nextButtons.forEach((btn) => {
+                btn.disabled = !hasOverflow || currentIndex >= maxIndex;
+                btn.classList.toggle('invisible', !hasOverflow);
+            });
+
+            if (controls) {
+                controls.classList.toggle('hidden', !hasOverflow);
+            }
+
+            if (dotsWrap) {
+                dotsWrap.querySelectorAll('[data-testimonial-dot]').forEach((dot, idx) => {
+                    const isActive = idx === currentIndex;
+                    dot.classList.toggle('w-6', isActive);
+                    dot.classList.toggle('bg-navy', isActive);
+                    dot.classList.toggle('w-2', !isActive);
+                    dot.classList.toggle('bg-slate-300', !isActive);
+                });
+            }
+
+            if (counterEl) {
+                const startNum = currentIndex + 1;
+                const endNum = Math.min(cards.length, currentIndex + visibleCount);
+                counterEl.textContent = `${startNum}–${endNum} dari ${cards.length} ulasan`;
+            }
+        };
+
+        prevButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const { step } = getMetrics();
+                track.scrollBy({ left: -step, behavior: 'smooth' });
+            });
+        });
+
+        nextButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const { step } = getMetrics();
+                track.scrollBy({ left: step, behavior: 'smooth' });
+            });
+        });
+
+        let rafPending = false;
+        track.addEventListener('scroll', () => {
+            if (rafPending) return;
+            rafPending = true;
+            window.requestAnimationFrame(() => {
+                rafPending = false;
+                syncState();
+            });
+        }, { passive: true });
+
+        window.addEventListener('resize', syncState);
+        syncState();
+    };
+
     const initSmartBack = () => {
         document.querySelectorAll('[data-smart-back]').forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -328,6 +442,33 @@
         if (!modal || !preview) return;
 
         const links = Array.from(modal.querySelectorAll('.wa-admin-link'));
+        const tabs = Array.from(modal.querySelectorAll('[data-wa-tab]'));
+        const groups = Array.from(modal.querySelectorAll('[data-wa-group]'));
+
+        const setCategoryTab = (category) => {
+            const target = category || 'all';
+            tabs.forEach((tab) => {
+                const isActive = tab.dataset.waTab === target;
+                tab.setAttribute('aria-selected', String(isActive));
+                tab.classList.toggle('bg-navy', isActive && target !== 'trade_in');
+                tab.classList.toggle('bg-cta', isActive && target === 'trade_in');
+                tab.classList.toggle('text-white', isActive);
+                tab.classList.toggle('bg-canvas', !isActive);
+                tab.classList.toggle('border', !isActive);
+                tab.classList.toggle('border-line', !isActive);
+                tab.classList.toggle('text-muted', !isActive);
+            });
+
+            groups.forEach((group) => {
+                const visible = target === 'all' || group.dataset.waGroup === target;
+                group.classList.toggle('hidden', !visible);
+                group.classList.toggle('border-t', target === 'all' && group.dataset.waGroup === 'trade_in');
+            });
+        };
+
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', () => setCategoryTab(tab.dataset.waTab || 'all'));
+        });
 
         const syncLinks = () => {
             const msg = preview.value.trim();
@@ -338,10 +479,11 @@
             });
         };
 
-        const openModal = (contextMessage) => {
+        const openModal = (contextMessage, category = 'all') => {
             if (contextMessage) {
                 preview.value = contextMessage;
             }
+            setCategoryTab(category);
             syncLinks();
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -358,7 +500,10 @@
             const opener = event.target.closest('[data-open-wa-modal]');
             if (opener) {
                 event.preventDefault();
-                openModal(opener.getAttribute('data-wa-context') || '');
+                openModal(
+                    opener.getAttribute('data-wa-context') || '',
+                    opener.getAttribute('data-wa-category') || 'all'
+                );
                 return;
             }
 
@@ -374,12 +519,14 @@
             }
         });
 
+        setCategoryTab('all');
         syncLinks();
     };
 
     document.addEventListener('DOMContentLoaded', () => {
         initMobileMenu();
         initHeroSlider();
+        initTestimonialsCarousel();
         initSmartBack();
         initWhatsappModal();
     });

@@ -20,6 +20,18 @@
                     <input type="text" name="division" value="{{ $wa->division }}" required class="h-9 px-2.5 text-xs bg-white border border-line rounded-[6px]">
                     <input type="text" name="phone" value="{{ $wa->phone }}" required placeholder="628xxxxxxxxxx" class="h-9 px-2.5 text-xs font-mono bg-white border border-line rounded-[6px]">
                 </div>
+                <div class="flex flex-wrap items-center gap-3 pt-0.5 text-[11px] font-semibold text-ink">
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                        <input type="hidden" name="handles_marketing" value="0">
+                        <input type="checkbox" name="handles_marketing" value="1" @checked($wa->handles_marketing) class="accent-[#1E3A8A]">
+                        <span>Marketing &amp; Sales</span>
+                    </label>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                        <input type="hidden" name="handles_trade_in" value="0">
+                        <input type="checkbox" name="handles_trade_in" value="1" @checked($wa->handles_trade_in) class="accent-[#EA580C]">
+                        <span>Jual Beli &amp; Tukar Tambah</span>
+                    </label>
+                </div>
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-3 text-xs">
                         <label class="inline-flex items-center gap-1.5 font-bold cursor-pointer">
@@ -53,6 +65,21 @@
             <div><label class="block text-xs font-bold mb-1">Nama Sales / Admin *</label><input type="text" name="name" required placeholder="Kang Dani" class="w-full h-10 px-3 text-sm bg-canvas border border-line rounded-[8px]"></div>
             <div><label class="block text-xs font-bold mb-1">Divisi *</label><input type="text" name="division" required placeholder="Sales Unit / Admin Kredit / Tim Penilai" class="w-full h-10 px-3 text-sm bg-canvas border border-line rounded-[8px]"></div>
             <div><label class="block text-xs font-bold mb-1">No. WhatsApp (Format 628...) *</label><input type="tel" name="phone" required placeholder="62812xxxxxxxx" class="w-full h-10 px-3 text-sm bg-canvas border border-line rounded-[8px]"></div>
+            <div class="space-y-1.5 pt-1">
+                <p class="text-xs font-bold text-ink">Kategori Tampil (Pop-up WA &amp; Footer)</p>
+                <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-ink">
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                        <input type="hidden" name="handles_marketing" value="0">
+                        <input type="checkbox" name="handles_marketing" value="1" checked class="accent-[#1E3A8A]">
+                        <span>Marketing &amp; Sales</span>
+                    </label>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                        <input type="hidden" name="handles_trade_in" value="0">
+                        <input type="checkbox" name="handles_trade_in" value="1" class="accent-[#EA580C]">
+                        <span>Jual Beli &amp; Tukar Tambah</span>
+                    </label>
+                </div>
+            </div>
             <div class="flex justify-end gap-2 pt-2">
                 <button type="button" data-close-modal class="px-4 py-2 rounded-[8px] border border-line text-xs font-bold text-muted cursor-pointer">Batal</button>
                 <button type="submit" class="px-5 py-2 rounded-[8px] bg-whatsapp text-white text-xs font-extrabold cursor-pointer">Simpan Admin WA</button>

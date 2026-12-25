@@ -31,13 +31,25 @@ class PublicPortalTest extends TestCase
             ->assertSee('SANJAYA MOTOR')
             ->assertSee('Unit Ready Pilihan Minggu Ini')
             ->assertSee('Kenapa Pilih Sanjaya Motor?')
+            ->assertSee('Gratis Helm + Oli')
+            ->assertSee('Kios Samsat')
+            ->assertSee('Service + Garansi')
+            ->assertSee('Dana Tunai')
+            ->assertSee('images/benefits/gratis-helm-oli.jpg')
+            ->assertSee('images/benefits/kios-samsat.jpg')
+            ->assertSee('images/benefits/service-garansi.jpg')
+            ->assertSee('images/benefits/dana-tunai.jpg')
+            ->assertSee('testimonials-carousel')
+            ->assertSee('data-testimonial-prev')
+            ->assertSee('data-testimonial-next')
             ->assertSee('Cek Unit &amp; Test Ride Langsung di Showroom Sanjaya Motor', false)
             ->assertSee('google.com/maps/embed')
             ->assertSee('Jl. Ibu Inggit Garnasih')
             ->assertDontSee('Otista')
             ->assertDontSee('Jelajahi Berdasarkan Merek')
             ->assertDontSee('Kategori Tipe Motor')
-            ->assertDontSee('Terapkan Filter');
+            ->assertDontSee('Terapkan Filter')
+            ->assertDontSee('Portal Admin');
 
         $this->get('/katalog?brand=Honda&style=Matic&status=ready')
             ->assertOk()
@@ -102,6 +114,50 @@ class PublicPortalTest extends TestCase
         $response->assertRedirect();
         $this->assertStringContainsString('https://wa.me/'.$admin->phone, (string) $response->headers->get('Location'));
         $this->assertSame($before + 1, $admin->fresh()->total_clicks);
+    }
+
+    public function test_footer_and_wa_popup_group_contacts_into_marketing_and_trade_in_with_mike_only_in_trade_in(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $this->assertStringContainsString('Kontak Marketing &amp; Sales (WhatsApp)', $html);
+        $this->assertStringContainsString('Jual Beli &amp; Tukar Tambah (WhatsApp)', $html);
+        $this->assertStringContainsString('Minggu: Tutup', $html);
+        $this->assertStringContainsString('https://www.instagram.com/sanjayamotorcom?bqrl=MW4wNGNucGVzNmFzcw==', $html);
+        $this->assertStringContainsString('https://www.facebook.com/sanjayamotorsri', $html);
+        $this->assertStringContainsString('https://www.tiktok.com/@sanjayamotor_bandung?_r=1&amp;_t=ZS-9CW1ePfqz38', $html);
+        $this->assertStringNotContainsString('social-embed-modal', $html);
+        $this->assertStringNotContainsString('youtube.com', $html);
+        $this->assertStringNotContainsString('YouTube', $html);
+
+        // Extract footer trade_in block and verify ONLY Mike is listed there (without "Chat ->" label)
+        $this->assertMatchesRegularExpression('/data-footer-wa-group="trade_in".*?<\/div>\s*<\/div>/s', $html);
+        preg_match('/data-footer-wa-group="trade_in"(.*?)<\/div>\s*<\/div>/s', $html, $footerTradeIn);
+        $this->assertStringContainsString('Mike', $footerTradeIn[1] ?? '');
+        $this->assertStringContainsString('0877-2238-8807', $footerTradeIn[1] ?? '');
+        $this->assertStringNotContainsString('Chat &rarr;', $footerTradeIn[1] ?? '');
+        $this->assertStringNotContainsString('Wildan', $footerTradeIn[1] ?? '');
+        $this->assertStringNotContainsString('Echi', $footerTradeIn[1] ?? '');
+        $this->assertStringNotContainsString('Ditha', $footerTradeIn[1] ?? '');
+
+        // Extract footer marketing block and verify ALL 4 (Wildan, Mike, Echi, Ditha) are listed
+        preg_match('/data-footer-wa-group="marketing"(.*?)data-footer-wa-group="trade_in"/s', $html, $footerMarketing);
+        foreach (['Wildan', 'Mike', 'Echi', 'Ditha'] as $name) {
+            $this->assertStringContainsString($name, $footerMarketing[1] ?? '');
+        }
+
+        // Extract WA popup trade_in group and verify ONLY Mike is listed
+        preg_match('/data-wa-group="trade_in"(.*?)<\/div>\s*<\/div>\s*<\/div>\s*<\/div>/s', $html, $modalTradeIn);
+        $this->assertStringContainsString('Mike', $modalTradeIn[1] ?? '');
+        $this->assertStringNotContainsString('Wildan', $modalTradeIn[1] ?? '');
+        $this->assertStringNotContainsString('Echi', $modalTradeIn[1] ?? '');
+        $this->assertStringNotContainsString('Ditha', $modalTradeIn[1] ?? '');
+
+        // Extract WA popup marketing group and verify ALL 4 (including Mike) are listed
+        preg_match('/data-wa-group="marketing"(.*?)data-wa-group="trade_in"/s', $html, $modalMarketing);
+        foreach (['Wildan', 'Mike', 'Echi', 'Ditha'] as $name) {
+            $this->assertStringContainsString($name, $modalMarketing[1] ?? '');
+        }
     }
 
     public function test_info_kredit_is_removed_nav_merges_sell_tradein_and_sold_cards_are_red_static_without_price(): void

@@ -2,7 +2,7 @@
     $testimonials = $testimonials ?? collect();
 
     $address = $showroomSettings['address'] ?? 'Jl. Ibu Inggit Garnasih (Ciateul) No. 147, Ciateul, Kec. Regol, Kota Bandung, Jawa Barat 40252';
-    $openingHours = $showroomSettings['opening_hours'] ?? 'Senin – Sabtu: 08.30 – 17.30 WIB • Minggu: 09.00 – 16.00 WIB';
+    $openingHours = $showroomSettings['opening_hours'] ?? 'Senin – Sabtu: 08.30 – 17.30 WIB | Minggu: Tutup';
     $phoneDisplay = $showroomSettings['phone_display'] ?? '(022) 5200541';
     $mapsUrl = ! empty($showroomSettings['maps_url'])
         ? $showroomSettings['maps_url']
@@ -10,7 +10,7 @@
     $mapsEmbedUrl = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.6511050933746!2d107.60809287358683!3d-6.932238267853792!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e88342d00ca7%3A0x89844127f80a58ff!2sSanjaya%20Motor!5e0!3m2!1sen!2sid!4v1754452400815!5m2!1sen!2sid';
 @endphp
 
-{{-- Customer Testimonials --}}
+{{-- Customer Testimonials (Default 3 Visible + Horizontal Slider) --}}
 @if ($testimonials->isNotEmpty())
     <section id="ulasan-pembeli" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div class="text-center max-w-2xl mx-auto mb-8">
@@ -18,32 +18,77 @@
             <h2 class="text-2xl sm:text-3xl font-extrabold text-ink mt-1">Dipercaya Ratusan Pengendara di Bandung</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            @foreach ($testimonials as $item)
-                @php $stars = max(1, min(5, (int) $item->rating)); @endphp
-                <article class="sm-card p-6 flex flex-col justify-between gap-5">
-                    <div class="space-y-3">
-                        <div class="flex items-center gap-0.5 text-base" aria-label="Rating {{ $stars }} dari 5 bintang">
-                            @for ($star = 1; $star <= 5; $star++)
-                                <span class="{{ $star <= $stars ? 'text-gold' : 'text-slate-200' }}" aria-hidden="true">&#9733;</span>
-                            @endfor
-                        </div>
-                        <p class="text-sm text-muted leading-relaxed">
-                            &ldquo;{{ $item->quote }}&rdquo;
-                        </p>
-                    </div>
+        <div id="testimonials-carousel" class="relative" data-testimonial-total="{{ $testimonials->count() }}">
+            {{-- Desktop Flanking Arrows --}}
+            <button
+                type="button"
+                data-testimonial-prev
+                aria-label="Geser ke ulasan sebelumnya"
+                class="hidden lg:flex absolute -left-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white hover:bg-navy text-navy hover:text-white border border-line shadow-md items-center justify-center text-sm font-bold transition disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+            >&larr;</button>
 
-                    <div class="flex items-center gap-3 pt-4 border-t border-line/70">
-                        <div class="w-10 h-10 rounded-full bg-navy-light text-navy font-extrabold text-xs flex items-center justify-center shrink-0">
-                            {{ $item->initials }}
+            <button
+                type="button"
+                data-testimonial-next
+                aria-label="Geser ke ulasan berikutnya"
+                class="hidden lg:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white hover:bg-navy text-navy hover:text-white border border-line shadow-md items-center justify-center text-sm font-bold transition disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+            >&rarr;</button>
+
+            {{-- Horizontal Snap Track (3 cards on desktop, 2 on tablet, 1 on mobile) --}}
+            <div
+                data-testimonial-track
+                class="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory no-scrollbar py-1"
+            >
+                @foreach ($testimonials as $item)
+                    @php $stars = max(1, min(5, (int) $item->rating)); @endphp
+                    <article
+                        data-testimonial-card
+                        class="w-full md:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)] shrink-0 snap-start sm-card p-6 flex flex-col justify-between gap-5"
+                    >
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-0.5 text-base" aria-label="Rating {{ $stars }} dari 5 bintang">
+                                @for ($star = 1; $star <= 5; $star++)
+                                    <span class="{{ $star <= $stars ? 'text-gold' : 'text-slate-200' }}" aria-hidden="true">&#9733;</span>
+                                @endfor
+                            </div>
+                            <p class="text-sm text-muted leading-relaxed">
+                                &ldquo;{{ $item->quote }}&rdquo;
+                            </p>
                         </div>
-                        <div class="min-w-0">
-                            <p class="text-sm font-extrabold text-ink truncate">{{ $item->customer_name }}</p>
-                            <p class="text-xs text-muted truncate">{{ $item->unit_name }}</p>
+
+                        <div class="flex items-center gap-3 pt-4 border-t border-line/70">
+                            <div class="w-10 h-10 rounded-full bg-navy-light text-navy font-extrabold text-xs flex items-center justify-center shrink-0">
+                                {{ $item->initials }}
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-sm font-extrabold text-ink truncate">{{ $item->customer_name }}</p>
+                                <p class="text-xs text-muted truncate">{{ $item->unit_name }}</p>
+                            </div>
                         </div>
-                    </div>
-                </article>
-            @endforeach
+                    </article>
+                @endforeach
+            </div>
+
+            {{-- Bottom Navigation Controls & Dots (auto-hidden if all cards already fit) --}}
+            <div data-testimonial-controls class="mt-5 flex items-center justify-center gap-3">
+                <button
+                    type="button"
+                    data-testimonial-prev
+                    aria-label="Ulasan sebelumnya"
+                    class="lg:hidden w-9 h-9 rounded-full bg-white hover:bg-navy text-navy hover:text-white border border-line shadow-xs flex items-center justify-center text-sm font-bold transition disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                >&larr;</button>
+
+                <div data-testimonial-dots class="flex items-center gap-1.5"></div>
+
+                <span data-testimonial-counter class="text-xs font-semibold text-muted tabular-nums"></span>
+
+                <button
+                    type="button"
+                    data-testimonial-next
+                    aria-label="Ulasan berikutnya"
+                    class="lg:hidden w-9 h-9 rounded-full bg-white hover:bg-navy text-navy hover:text-white border border-line shadow-xs flex items-center justify-center text-sm font-bold transition disabled:opacity-35 disabled:pointer-events-none cursor-pointer"
+                >&rarr;</button>
+            </div>
         </div>
     </section>
 @endif
