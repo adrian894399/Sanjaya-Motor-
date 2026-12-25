@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\MarkSoldRequest;
 use App\Http\Requests\Admin\StoreMotorcycleRequest;
-use App\Models\Leasing;
 use App\Models\Motorcycle;
 use App\Models\MotorcyclePhoto;
 use App\Models\Submission;
@@ -65,7 +64,6 @@ class MotorcycleController extends Controller
                 'customer_city' => $s->customer_city ?? '',
                 'target_motorcycle_id' => $s->target_motorcycle_id,
                 'payment_method' => 'cash',
-                'leasing_id' => null,
                 'dp_amount' => null,
                 'tenor_months' => null,
             ]);
@@ -75,7 +73,6 @@ class MotorcycleController extends Controller
             'filters' => $filters,
             'brands' => Motorcycle::BRANDS,
             'styles' => Motorcycle::STYLES,
-            'leasings' => Leasing::query()->active()->get(),
             'webSubmissions' => $webSubmissions,
             'stats' => [
                 'ready_count' => Motorcycle::query()->ready()->count(),
@@ -212,6 +209,24 @@ class MotorcycleController extends Controller
         return redirect()
             ->route('admin.transactions.invoice', $transaction)
             ->with('success', "Unit {$motorcycle->full_name} berhasil ditandai TERJUAL. Faktur {$transaction->invoice_number} siap dicetak.");
+    }
+
+    public function revertSold(
+        Request $request,
+        Motorcycle $motorcycle,
+        TransactionService $transactionService
+    ): RedirectResponse {
+        abort_if($motorcycle->status !== Motorcycle::STATUS_SOLD, 422, 'Unit ini tidak berstatus terjual.');
+
+        $invoiceNumber = $transactionService->revertMotorcycleSale($motorcycle, $request->user());
+
+        $message = $invoiceNumber
+            ? "Penjualan unit {$motorcycle->full_name} ({$invoiceNumber}) dibatalkan. Unit kembali berstatus READY dan tampil di katalog."
+            : "Status unit {$motorcycle->full_name} berhasil dikembalikan ke READY dan tampil di katalog.";
+
+        return redirect()
+            ->route('admin.motorcycles.index')
+            ->with('success', $message);
     }
 
     public function exportCsv(ExcelExportService $excel): StreamedResponse

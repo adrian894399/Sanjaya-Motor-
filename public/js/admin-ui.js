@@ -70,10 +70,63 @@
         });
     };
 
+    const formatRibuan = (value) => {
+        const digits = String(value ?? '').replace(/\D+/g, '');
+        if (digits === '') return '';
+        const normalized = digits.replace(/^0+(?=\d)/, '');
+        return normalized.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    };
+
+    window.formatRibuan = formatRibuan;
+
+    const initCurrencyInputs = () => {
+        const bindInput = (input) => {
+            if (input.dataset.currencyBound === 'true') return;
+            input.dataset.currencyBound = 'true';
+
+            if (input.value !== '') {
+                input.value = formatRibuan(input.value);
+            }
+
+            input.addEventListener('input', () => {
+                const raw = input.value;
+                const selectionStart = input.selectionStart ?? raw.length;
+                const digitsBeforeCaret = raw.slice(0, selectionStart).replace(/\D+/g, '').length;
+                const formatted = formatRibuan(raw);
+
+                if (formatted === raw) return;
+
+                input.value = formatted;
+
+                let newPos = 0;
+                let seenDigits = 0;
+                while (newPos < formatted.length && seenDigits < digitsBeforeCaret) {
+                    if (/\d/.test(formatted[newPos])) {
+                        seenDigits += 1;
+                    }
+                    newPos += 1;
+                }
+
+                try {
+                    input.setSelectionRange(newPos, newPos);
+                } catch {
+                    // Ignore selection errors on unsupported input states
+                }
+            });
+
+            input.addEventListener('blur', () => {
+                input.value = formatRibuan(input.value);
+            });
+        };
+
+        document.querySelectorAll('[data-currency-input]').forEach(bindInput);
+    };
+
     document.addEventListener('DOMContentLoaded', () => {
         initSidebar();
         initPasswordToggle();
         initAlertDismiss();
         initGenericModals();
+        initCurrencyInputs();
     });
 })();

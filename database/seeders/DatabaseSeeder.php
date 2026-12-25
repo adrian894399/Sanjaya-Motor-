@@ -14,7 +14,6 @@ class DatabaseSeeder extends Seeder
             WhatsappAdminSeeder::class,
             BannerSeeder::class,
             TestimonialSeeder::class,
-            LeasingSeeder::class,
             MotorcycleSeeder::class,
             SampleActivitySeeder::class,
         ]);

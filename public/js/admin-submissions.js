@@ -2,6 +2,14 @@
     'use strict';
 
     const formatRp = (num) => 'Rp ' + Math.round(Number(num) || 0).toLocaleString('id-ID');
+    const toRibuan = (val) => {
+        if (typeof window.formatRibuan === 'function') {
+            return window.formatRibuan(val);
+        }
+        const digits = String(val ?? '').replace(/\D+/g, '');
+        if (digits === '') return '';
+        return digits.replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    };
 
     const initPurchaseModal = () => {
         const modal = document.getElementById('purchase-modal');
@@ -24,7 +32,7 @@
                 document.getElementById('purchase-party-name').value = btn.dataset.partyName || '';
                 document.getElementById('purchase-party-wa').value = btn.dataset.partyWa || '';
                 document.getElementById('purchase-party-address').value = btn.dataset.partyCity || '';
-                document.getElementById('purchase-final-price').value = btn.dataset.estPrice || '';
+                document.getElementById('purchase-final-price').value = toRibuan(btn.dataset.estPrice || '');
 
                 const titleEl = document.getElementById('purchase-modal-title');
                 const priceLabelEl = document.getElementById('purchase-price-label');

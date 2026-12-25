@@ -442,33 +442,6 @@
         if (!modal || !preview) return;
 
         const links = Array.from(modal.querySelectorAll('.wa-admin-link'));
-        const tabs = Array.from(modal.querySelectorAll('[data-wa-tab]'));
-        const groups = Array.from(modal.querySelectorAll('[data-wa-group]'));
-
-        const setCategoryTab = (category) => {
-            const target = category || 'all';
-            tabs.forEach((tab) => {
-                const isActive = tab.dataset.waTab === target;
-                tab.setAttribute('aria-selected', String(isActive));
-                tab.classList.toggle('bg-navy', isActive && target !== 'trade_in');
-                tab.classList.toggle('bg-cta', isActive && target === 'trade_in');
-                tab.classList.toggle('text-white', isActive);
-                tab.classList.toggle('bg-canvas', !isActive);
-                tab.classList.toggle('border', !isActive);
-                tab.classList.toggle('border-line', !isActive);
-                tab.classList.toggle('text-muted', !isActive);
-            });
-
-            groups.forEach((group) => {
-                const visible = target === 'all' || group.dataset.waGroup === target;
-                group.classList.toggle('hidden', !visible);
-                group.classList.toggle('border-t', target === 'all' && group.dataset.waGroup === 'trade_in');
-            });
-        };
-
-        tabs.forEach((tab) => {
-            tab.addEventListener('click', () => setCategoryTab(tab.dataset.waTab || 'all'));
-        });
 
         const syncLinks = () => {
             const msg = preview.value.trim();
@@ -479,11 +452,10 @@
             });
         };
 
-        const openModal = (contextMessage, category = 'all') => {
+        const openModal = (contextMessage) => {
             if (contextMessage) {
                 preview.value = contextMessage;
             }
-            setCategoryTab(category);
             syncLinks();
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -500,10 +472,7 @@
             const opener = event.target.closest('[data-open-wa-modal]');
             if (opener) {
                 event.preventDefault();
-                openModal(
-                    opener.getAttribute('data-wa-context') || '',
-                    opener.getAttribute('data-wa-category') || 'all'
-                );
+                openModal(opener.getAttribute('data-wa-context') || '');
                 return;
             }
 
@@ -519,7 +488,6 @@
             }
         });
 
-        setCategoryTab('all');
         syncLinks();
     };
 

@@ -12,6 +12,15 @@ class StorePurchaseTransactionRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('final_price')) {
+            $raw = $this->input('final_price');
+            $digits = is_scalar($raw) ? preg_replace('/\D+/', '', (string) $raw) : '';
+            $this->merge(['final_price' => $digits === '' ? null : $digits]);
+        }
+    }
+
     /**
      * @return array<string, mixed>
      */

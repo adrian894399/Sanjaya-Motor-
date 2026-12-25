@@ -54,9 +54,8 @@
             $keteranganParts[] = $transaction->notes;
         } elseif ($isSale && $transaction->payment_method === 'credit') {
             $dpText = 'UANG MUKA Rp. ' . number_format((int) $transaction->dp_amount, 0, ',', '.') . ',-';
-            $leasingText = $transaction->leasing?->name ? ' • ' . strtoupper($transaction->leasing->name) : '';
             $tenorText = $transaction->tenor_months ? ' (' . $transaction->tenor_months . ' X)' : '';
-            $keteranganParts[] = $dpText . $leasingText . $tenorText;
+            $keteranganParts[] = 'KREDIT • ' . $dpText . $tenorText;
         } elseif ($isTradeIn) {
             $targetText = $targetMotor ? strtoupper($targetMotor->full_name) . ' (' . $targetMotor->plate_number . ')' : '-';
             $schemeText = $subPayload['trade_in_payment'] ?? 'Tukar Tambah';

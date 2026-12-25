@@ -47,7 +47,7 @@
                 </div>
                 <div>
                     <label id="purchase-price-label" class="block text-xs font-bold text-ink mb-1">Harga Beli Deal (Rp) *</label>
-                    <input type="number" name="final_price" id="purchase-final-price" min="1000000" step="50000" required class="w-full h-10 px-3 text-sm font-extrabold text-cta bg-canvas border border-line rounded-[8px]">
+                    <input type="text" inputmode="numeric" autocomplete="off" data-currency-input name="final_price" id="purchase-final-price" placeholder="Contoh: 15.000.000" required class="w-full h-10 px-3 text-sm font-extrabold text-cta bg-canvas border border-line rounded-[8px]">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-ink mb-1">Metode Pencairan / Pembayaran *</label>

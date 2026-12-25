@@ -13,6 +13,15 @@ class StoreMotorcycleRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('price')) {
+            $raw = $this->input('price');
+            $digits = is_scalar($raw) ? preg_replace('/\D+/', '', (string) $raw) : '';
+            $this->merge(['price' => $digits === '' ? null : $digits]);
+        }
+    }
+
     /**
      * @return array<string, mixed>
      */

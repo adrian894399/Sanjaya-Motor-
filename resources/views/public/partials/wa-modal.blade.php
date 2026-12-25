@@ -38,34 +38,6 @@
                 >Halo Admin Sanjaya Motor Bandung, saya ingin menanyakan stok motor bekas yang ready.</textarea>
             </div>
 
-            {{-- Filter Kategori Kontak WA --}}
-            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Kategori Kontak WhatsApp">
-                <button
-                    type="button"
-                    data-wa-tab="all"
-                    aria-selected="true"
-                    class="px-3 py-1.5 rounded-full text-xs font-bold bg-navy text-white transition cursor-pointer"
-                >
-                    Semua Kategori
-                </button>
-                <button
-                    type="button"
-                    data-wa-tab="marketing"
-                    aria-selected="false"
-                    class="px-3 py-1.5 rounded-full text-xs font-bold bg-canvas border border-line text-muted hover:text-navy transition cursor-pointer"
-                >
-                    Marketing &amp; Sales ({{ $waMarketingAdmins->count() }})
-                </button>
-                <button
-                    type="button"
-                    data-wa-tab="trade_in"
-                    aria-selected="false"
-                    class="px-3 py-1.5 rounded-full text-xs font-bold bg-canvas border border-line text-muted hover:text-cta transition cursor-pointer"
-                >
-                    Jual Beli &amp; Tukar Tambah ({{ $waTradeInAdmins->count() }})
-                </button>
-            </div>
-
             @if ($waMarketingAdmins->isEmpty() && $waTradeInAdmins->isEmpty())
                 <p class="text-sm text-muted text-center py-4">Belum ada admin WhatsApp yang aktif saat ini.</p>
             @else

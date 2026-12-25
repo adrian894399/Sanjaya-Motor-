@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\InspectionBooking;
-use App\Models\Leasing;
 use App\Models\Motorcycle;
 use App\Models\Submission;
 use App\Models\Transaction;
@@ -25,8 +24,6 @@ class SampleActivitySeeder extends Seeder
         $soldUnits = Motorcycle::query()->sold()->take(2)->get();
         $supraSold = $soldUnits->get(0);
         $fazzioSold = $soldUnits->get(1);
-        $fif = Leasing::query()->where('code', 'FIF')->first();
-        $adira = Leasing::query()->where('code', 'ADIRA')->first();
 
         $sellDealSub = Submission::query()->updateOrCreate(
             ['ticket_code' => 'JM-20261125-01'],
@@ -104,7 +101,6 @@ class SampleActivitySeeder extends Seeder
                     'party_wa' => '6281224556677',
                     'party_address' => 'Jl. Kopo Bihbul No. 45, Kec. Margahayu, Kab. Bandung',
                     'payment_method' => 'cash',
-                    'leasing_id' => null,
                     'dp_amount' => null,
                     'tenor_months' => null,
                     'final_price' => 13600000,
@@ -128,12 +124,11 @@ class SampleActivitySeeder extends Seeder
                     'party_wa' => '6285620118899',
                     'party_address' => 'Jl. Cikutra Barat No. 19, Coblong, Kota Bandung',
                     'payment_method' => 'credit',
-                    'leasing_id' => $fif?->id ?? $adira?->id,
                     'dp_amount' => 3500000,
                     'tenor_months' => 23,
                     'final_price' => 19000000,
                     'bank_account_info' => null,
-                    'document_checklist_json' => ['STNK Asli', 'Kunci Cadangan', 'Salinan Faktur (BPKB di Leasing)'],
+                    'document_checklist_json' => ['STNK Asli', 'Kunci Cadangan', 'Salinan Faktur (Kredit)'],
                     'created_by' => $finance?->id ?? $owner?->id,
                     'transaction_date' => now()->subDays(4)->toDateString(),
                 ]
@@ -151,7 +146,6 @@ class SampleActivitySeeder extends Seeder
                 'party_wa' => '6281321998811',
                 'party_address' => 'Jl. Margacinta No. 72, Buahbatu, Kota Bandung',
                 'payment_method' => 'transfer',
-                'leasing_id' => null,
                 'dp_amount' => null,
                 'tenor_months' => null,
                 'final_price' => 16500000,

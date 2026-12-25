@@ -12,6 +12,23 @@ class MarkSoldRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        $merge = [];
+
+        foreach (['final_price', 'dp_amount'] as $field) {
+            if ($this->has($field)) {
+                $raw = $this->input($field);
+                $digits = is_scalar($raw) ? preg_replace('/\D+/', '', (string) $raw) : '';
+                $merge[$field] = $digits === '' ? null : $digits;
+            }
+        }
+
+        if ($merge !== []) {
+            $this->merge($merge);
+        }
+    }
+
     /**
      * @return array<string, mixed>
      */
@@ -24,7 +41,6 @@ class MarkSoldRequest extends FormRequest
             'party_wa' => ['required', 'string', 'min:9', 'max:25'],
             'party_address' => ['required', 'string', 'max:500'],
             'payment_method' => ['required', Rule::in(['cash', 'credit'])],
-            'leasing_id' => ['nullable', 'required_if:payment_method,credit', 'exists:leasings,id'],
             'dp_amount' => ['nullable', 'required_if:payment_method,credit', 'integer', 'min:0'],
             'tenor_months' => ['nullable', 'required_if:payment_method,credit', 'integer', 'min:1', 'max:60'],
             'final_price' => ['required', 'integer', 'min:1000000'],
@@ -46,7 +62,8 @@ class MarkSoldRequest extends FormRequest
     {
         return [
             'party_nik.digits' => 'NIK KTP Pembeli wajib tepat 16 digit angka.',
-            'leasing_id.required_if' => 'Pilih mitra leasing untuk transaksi kredit.',
+            'dp_amount.required_if' => 'Masukkan Uang Muka / DP untuk transaksi kredit.',
+            'tenor_months.required_if' => 'Masukkan tenor cicilan untuk transaksi kredit.',
         ];
     }
 }

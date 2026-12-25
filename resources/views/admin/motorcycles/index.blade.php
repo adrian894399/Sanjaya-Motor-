@@ -188,10 +188,23 @@
                                             >
                                                 Terjual
                                             </button>
-                                        @elseif ($unit->saleTransaction)
-                                            <a href="{{ route('admin.transactions.invoice', $unit->saleTransaction) }}" class="px-3 py-1.5 rounded-[6px] bg-navy hover:bg-navy-dark text-white text-xs font-bold transition">
-                                                Faktur
-                                            </a>
+                                        @else
+                                            @if ($unit->saleTransaction)
+                                                <a href="{{ route('admin.transactions.invoice', $unit->saleTransaction) }}" class="px-3 py-1.5 rounded-[6px] bg-navy hover:bg-navy-dark text-white text-xs font-bold transition">
+                                                    Faktur
+                                                </a>
+                                            @endif
+                                            <button
+                                                type="button"
+                                                data-open-revert-sold-modal
+                                                data-revert-action="{{ route('admin.motorcycles.revert-sold', $unit) }}"
+                                                data-revert-name="{{ $unit->full_name }}"
+                                                data-revert-meta="Tahun {{ $unit->year }} • Plat {{ $unit->plate_number ?: '-' }} • {{ $unit->color }}"
+                                                data-revert-invoice="{{ $unit->saleTransaction?->invoice_number ?? '' }}"
+                                                class="px-2.5 py-1.5 rounded-[6px] bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white text-xs font-bold transition cursor-pointer"
+                                            >
+                                                Kembalikan Ready
+                                            </button>
                                         @endif
 
                                         <button
@@ -222,9 +235,10 @@
         </div>
     </div>
 
-    @include('admin.motorcycles.partials.sold-modal', ['leasings' => $leasings, 'webSubmissions' => $webSubmissions])
+    @include('admin.motorcycles.partials.sold-modal', ['webSubmissions' => $webSubmissions])
     @include('admin.motorcycles.partials.import-modal')
     @include('admin.motorcycles.partials.delete-modal')
+    @include('admin.motorcycles.partials.revert-sold-modal')
     <script type="application/json" id="sold-submissions-data">@json($webSubmissions)</script>
 @endsection
 
@@ -232,4 +246,5 @@
     <script src="{{ asset('js/admin-sold-modal.js') }}" defer></script>
     <script src="{{ asset('js/admin-import-modal.js') }}" defer></script>
     <script src="{{ asset('js/admin-delete-modal.js') }}" defer></script>
+    <script src="{{ asset('js/admin-revert-sold-modal.js') }}" defer></script>
 @endpush

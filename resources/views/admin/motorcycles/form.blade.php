@@ -69,7 +69,12 @@
 
             <div>
                 <label class="block text-xs font-bold text-ink mb-1">Harga Jual Showroom (Rp) *</label>
-                <input type="number" name="price" value="{{ old('price', $motorcycle->price) }}" min="0" step="100000" required class="w-full h-10 px-3 text-sm font-extrabold text-cta bg-canvas border border-line rounded-[8px]">
+                @php
+                    $rawPrice = old('price', $motorcycle->price);
+                    $priceDigits = is_scalar($rawPrice) ? preg_replace('/\D+/', '', (string) $rawPrice) : '';
+                    $formattedPrice = $priceDigits !== '' ? number_format((int) $priceDigits, 0, ',', '.') : '';
+                @endphp
+                <input type="text" inputmode="numeric" autocomplete="off" data-currency-input name="price" value="{{ $formattedPrice }}" placeholder="Contoh: 20.000.000" required class="w-full h-10 px-3 text-sm font-extrabold text-cta bg-canvas border border-line rounded-[8px]">
             </div>
 
             <div>

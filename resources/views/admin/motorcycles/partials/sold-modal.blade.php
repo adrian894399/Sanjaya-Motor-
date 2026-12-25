@@ -61,32 +61,23 @@
                     <label class="block text-xs font-bold text-ink mb-1">Metode Pembayaran *</label>
                     <select name="payment_method" id="sold-payment-method" required class="w-full h-10 px-3 text-sm bg-canvas border border-line rounded-[8px]">
                         <option value="cash">Cash / Transfer Tunai</option>
-                        <option value="credit">Kredit via Mitra Leasing</option>
+                        <option value="credit">Kredit</option>
                     </select>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-ink mb-1">Harga Deal Akhir (Rp) *</label>
-                    <input type="number" name="final_price" id="sold-final-price" min="1000000" step="50000" required class="w-full h-10 px-3 text-sm font-extrabold text-cta bg-canvas border border-line rounded-[8px]">
+                    <input type="text" inputmode="numeric" autocomplete="off" data-currency-input name="final_price" id="sold-final-price" placeholder="Contoh: 20.000.000" required class="w-full h-10 px-3 text-sm font-extrabold text-cta bg-canvas border border-line rounded-[8px]">
                 </div>
             </div>
 
-            <div id="sold-credit-fields" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-[10px] bg-cta-soft/70 border border-cta/20">
-                <div>
-                    <label class="block text-xs font-bold text-ink mb-1">Mitra Leasing</label>
-                    <select name="leasing_id" id="sold-leasing-id" class="w-full h-10 px-2.5 text-xs bg-white border border-line rounded-[8px]">
-                        <option value="">-- Pilih Leasing --</option>
-                        @foreach ($leasings as $leasing)
-                            <option value="{{ $leasing->id }}">{{ $leasing->name }}</option>
-                        @endforeach
-                    </select>
-                </div>
+            <div id="sold-credit-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-[10px] bg-cta-soft/70 border border-cta/20">
                 <div>
                     <label class="block text-xs font-bold text-ink mb-1">Uang Muka / DP (Rp)</label>
-                    <input type="number" name="dp_amount" id="sold-dp-amount" min="0" step="100000" class="w-full h-10 px-3 text-xs bg-white border border-line rounded-[8px]">
+                    <input type="text" inputmode="numeric" autocomplete="off" data-currency-input name="dp_amount" id="sold-dp-amount" placeholder="Contoh: 3.500.000" class="w-full h-10 px-3 text-xs sm:text-sm font-bold text-ink bg-white border border-line rounded-[8px]">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-ink mb-1">Tenor (Bulan)</label>
-                    <input type="number" name="tenor_months" id="sold-tenor-months" min="1" max="60" value="23" class="w-full h-10 px-3 text-xs bg-white border border-line rounded-[8px]">
+                    <input type="number" name="tenor_months" id="sold-tenor-months" min="1" max="60" value="23" class="w-full h-10 px-3 text-xs sm:text-sm bg-white border border-line rounded-[8px]">
                 </div>
             </div>
 

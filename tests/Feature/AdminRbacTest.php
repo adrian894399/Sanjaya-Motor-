@@ -285,4 +285,121 @@ class AdminRbacTest extends TestCase
         $this->assertNotNull($firstUnit);
         $this->assertSame($unit->id, $firstUnit->id);
     }
+
+    public function test_owner_and_admin_can_revert_sold_motorcycle_back_to_ready_and_remove_sale_invoice(): void
+    {
+        $owner = User::query()->where('role', User::ROLE_OWNER)->firstOrFail();
+        $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
+        $unit = Motorcycle::query()->ready()->firstOrFail();
+
+        $tradeInSub = Submission::query()->create([
+            'ticket_code' => 'TT-20261225-01',
+            'type' => Submission::TYPE_TRADE_IN,
+            'customer_name' => 'Simulasi Pembeli',
+            'customer_wa' => '6281200009999',
+            'customer_city' => 'Bandung',
+            'target_motorcycle_id' => $unit->id,
+            'payload_json' => ['old_brand' => 'Honda', 'old_model' => 'Beat', 'old_year' => 2020],
+            'status' => Submission::STATUS_PENDING,
+        ]);
+
+        // Admin marks unit sold (simulating a sale linked to a web submission)
+        $this->actingAs($admin)->post(route('admin.motorcycles.sold', $unit), [
+            'submission_id' => $tradeInSub->id,
+            'party_name' => 'Simulasi Pembeli',
+            'party_nik' => '3273011204910099',
+            'party_wa' => '081200009999',
+            'party_address' => 'Jl. Ibu Inggit Garnasih No. 147, Bandung',
+            'payment_method' => 'cash',
+            'final_price' => max(1000000, $unit->price),
+            'document_checklist' => ['BPKB Asli', 'STNK Asli'],
+            'transaction_date' => now()->toDateString(),
+        ])->assertRedirect();
+
+        $tx = Transaction::query()->sales()->where('motorcycle_id', $unit->id)->firstOrFail();
+        $this->assertSame(Motorcycle::STATUS_SOLD, $unit->fresh()->status);
+        $this->assertSame(Submission::STATUS_DEAL, $tradeInSub->fresh()->status);
+
+        // Button & confirmation modal appear on sold list
+        $this->actingAs($admin)->get(route('admin.motorcycles.index', ['status' => 'sold']))
+            ->assertOk()
+            ->assertSee('Kembalikan Ready')
+            ->assertSee('data-open-revert-sold-modal', false)
+            ->assertSee($tx->invoice_number);
+
+        // Admin reverts sold unit back to ready
+        $this->actingAs($admin)->post(route('admin.motorcycles.revert-sold', $unit))
+            ->assertRedirect(route('admin.motorcycles.index'));
+
+        $this->assertSame(Motorcycle::STATUS_READY, $unit->fresh()->status);
+        $this->assertDatabaseMissing('transactions', ['id' => $tx->id]);
+        $this->assertSame(Submission::STATUS_PENDING, $tradeInSub->fresh()->status);
+
+        // Owner can also revert a sold unit without a sale transaction record
+        $unit->update(['status' => Motorcycle::STATUS_SOLD]);
+        $this->actingAs($owner)->post(route('admin.motorcycles.revert-sold', $unit))
+            ->assertRedirect(route('admin.motorcycles.index'));
+        $this->assertSame(Motorcycle::STATUS_READY, $unit->fresh()->status);
+
+        // Reverting an already-ready unit returns 422
+        $this->actingAs($owner)->post(route('admin.motorcycles.revert-sold', $unit))
+            ->assertStatus(422);
+    }
+
+    public function test_formatted_dot_prices_and_credit_sale_without_leasing_work_cleanly(): void
+    {
+        $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
+
+        // Sold modal must not show Mitra Leasing
+        $this->actingAs($admin)->get(route('admin.motorcycles.index'))
+            ->assertOk()
+            ->assertDontSee('Mitra Leasing')
+            ->assertDontSee('name="leasing_id"', false)
+            ->assertSee('data-currency-input', false);
+
+        // Create motorcycle with dot-formatted price "20.000.000"
+        $this->actingAs($admin)->post(route('admin.motorcycles.store'), [
+            'brand' => 'Honda',
+            'model' => 'Vario 125 Test Format',
+            'style' => 'Matic',
+            'year' => 2024,
+            'color' => 'Hitam',
+            'mileage' => 4500,
+            'engine_cc' => 125,
+            'plate_number' => 'D 9988 FMT',
+            'tax_status' => 'Hidup Panjang',
+            'price' => '20.000.000',
+        ])->assertRedirect(route('admin.motorcycles.index'));
+
+        $unit = Motorcycle::query()->where('plate_number', 'D 9988 FMT')->firstOrFail();
+        $this->assertSame(20000000, $unit->price);
+
+        // Mark sold via Credit without leasing_id, using dot-formatted final_price & dp_amount
+        $res = $this->actingAs($admin)->post(route('admin.motorcycles.sold', $unit), [
+            'party_name' => 'Budi Kredit',
+            'party_nik' => '3273011204910088',
+            'party_wa' => '081234008899',
+            'party_address' => 'Jl. Ciateul No. 10, Bandung',
+            'payment_method' => 'credit',
+            'final_price' => '19.850.000',
+            'dp_amount' => '3.500.000',
+            'tenor_months' => 23,
+            'document_checklist' => ['STNK Asli', 'Kunci Cadangan'],
+            'transaction_date' => now()->toDateString(),
+        ]);
+
+        $tx = Transaction::query()->sales()->where('motorcycle_id', $unit->id)->firstOrFail();
+        $this->assertSame(19850000, $tx->final_price);
+        $this->assertSame(3500000, $tx->dp_amount);
+        $this->assertSame(23, $tx->tenor_months);
+        $res->assertRedirect(route('admin.transactions.invoice', $tx));
+
+        $this->actingAs($admin)->get(route('admin.transactions.invoice', $tx))
+            ->assertOk()
+            ->assertSee('KREDIT')
+            ->assertSee('UANG MUKA Rp. 3.500.000,-')
+            ->assertSee('(23 X)')
+            ->assertDontSee('FIFGROUP')
+            ->assertDontSee('ADIRA');
+    }
 }

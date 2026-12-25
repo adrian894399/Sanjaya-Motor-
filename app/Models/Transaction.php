@@ -24,7 +24,6 @@ class Transaction extends Model
         'party_wa',
         'party_address',
         'payment_method',
-        'leasing_id',
         'dp_amount',
         'tenor_months',
         'final_price',
@@ -58,11 +57,6 @@ class Transaction extends Model
     public function submission(): BelongsTo
     {
         return $this->belongsTo(Submission::class);
-    }
-
-    public function leasing(): BelongsTo
-    {
-        return $this->belongsTo(Leasing::class);
     }
 
     public function creator(): BelongsTo

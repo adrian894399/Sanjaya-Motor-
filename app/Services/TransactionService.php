@@ -50,7 +50,6 @@ class TransactionService
                 'party_wa' => $this->normalizeWa($data['party_wa']),
                 'party_address' => $data['party_address'],
                 'payment_method' => $data['payment_method'],
-                'leasing_id' => $data['payment_method'] === 'credit' ? ($data['leasing_id'] ?? null) : null,
                 'dp_amount' => $data['payment_method'] === 'credit' ? ($data['dp_amount'] ?? null) : null,
                 'tenor_months' => $data['payment_method'] === 'credit' ? ($data['tenor_months'] ?? null) : null,
                 'final_price' => (int) $data['final_price'],
@@ -83,6 +82,45 @@ class TransactionService
         });
     }
 
+    public function revertMotorcycleSale(Motorcycle $motorcycle, User $actor): ?string
+    {
+        return DB::transaction(function () use ($motorcycle, $actor): ?string {
+            $saleTransactions = Transaction::query()
+                ->sales()
+                ->where('motorcycle_id', $motorcycle->id)
+                ->latest('id')
+                ->get();
+
+            $invoiceNumber = $saleTransactions->first()?->invoice_number;
+            $submissionIds = $saleTransactions
+                ->pluck('submission_id')
+                ->filter()
+                ->unique()
+                ->values();
+
+            foreach ($saleTransactions as $tx) {
+                $tx->delete();
+            }
+
+            if ($submissionIds->isNotEmpty()) {
+                Submission::query()
+                    ->whereIn('id', $submissionIds)
+                    ->whereDoesntHave('transaction')
+                    ->update([
+                        'status' => Submission::STATUS_PENDING,
+                        'handled_by' => $actor->id,
+                    ]);
+            }
+
+            $motorcycle->update([
+                'status' => Motorcycle::STATUS_READY,
+                'updated_by' => $actor->id,
+            ]);
+
+            return $invoiceNumber;
+        });
+    }
+
     /**
      * @param  array<string, mixed>  $data
      */
@@ -99,7 +137,6 @@ class TransactionService
                 'party_wa' => $this->normalizeWa($data['party_wa']),
                 'party_address' => $data['party_address'],
                 'payment_method' => $data['payment_method'],
-                'leasing_id' => null,
                 'dp_amount' => null,
                 'tenor_months' => null,
                 'final_price' => (int) $data['final_price'],

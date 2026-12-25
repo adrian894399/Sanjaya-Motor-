@@ -1,6 +1,15 @@
 (() => {
     'use strict';
 
+    const toRibuan = (val) => {
+        if (typeof window.formatRibuan === 'function') {
+            return window.formatRibuan(val);
+        }
+        const digits = String(val ?? '').replace(/\D+/g, '');
+        if (digits === '') return '';
+        return digits.replace(/^0+(?=\d)/, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    };
+
     document.addEventListener('DOMContentLoaded', () => {
         const modal = document.getElementById('sold-modal');
         const form = document.getElementById('sold-form');
@@ -13,20 +22,22 @@
         const paymentSelect = document.getElementById('sold-payment-method');
         const creditFields = document.getElementById('sold-credit-fields');
         const subtitleEl = document.getElementById('sold-unit-subtitle');
+        const finalPriceEl = document.getElementById('sold-final-price');
+        const dpAmountEl = document.getElementById('sold-dp-amount');
+        const tenorEl = document.getElementById('sold-tenor-months');
 
         const toggleCreditFields = () => {
             const isCredit = paymentSelect.value === 'credit';
             creditFields.classList.toggle('hidden', !isCredit);
-            document.getElementById('sold-leasing-id').required = isCredit;
-            document.getElementById('sold-dp-amount').required = isCredit;
-            document.getElementById('sold-tenor-months').required = isCredit;
+            if (dpAmountEl) dpAmountEl.required = isCredit;
+            if (tenorEl) tenorEl.required = isCredit;
         };
 
         const openModal = (btn) => {
             form.reset();
             form.setAttribute('action', btn.dataset.soldAction || '#');
             subtitleEl.textContent = btn.dataset.unitName || '';
-            document.getElementById('sold-final-price').value = btn.dataset.unitPrice || '';
+            if (finalPriceEl) finalPriceEl.value = toRibuan(btn.dataset.unitPrice || '');
             toggleCreditFields();
 
             modal.classList.remove('hidden');
@@ -65,9 +76,8 @@
             paymentSelect.value = found.payment_method === 'credit' ? 'credit' : 'cash';
 
             if (found.payment_method === 'credit') {
-                if (found.leasing_id) document.getElementById('sold-leasing-id').value = String(found.leasing_id);
-                if (found.dp_amount) document.getElementById('sold-dp-amount').value = String(found.dp_amount);
-                if (found.tenor_months) document.getElementById('sold-tenor-months').value = String(found.tenor_months);
+                if (found.dp_amount && dpAmountEl) dpAmountEl.value = toRibuan(found.dp_amount);
+                if (found.tenor_months && tenorEl) tenorEl.value = String(found.tenor_months);
             }
 
             toggleCreditFields();

@@ -63,6 +63,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
         Route::delete('/stok/{motorcycle}', [AdminMotorcycleController::class, 'destroy'])->name('motorcycles.destroy');
         Route::post('/stok/{motorcycle}/pulihkan', [AdminMotorcycleController::class, 'restore'])->withTrashed()->name('motorcycles.restore');
         Route::post('/stok/{motorcycle}/terjual', [AdminMotorcycleController::class, 'markSold'])->name('motorcycles.sold');
+        Route::post('/stok/{motorcycle}/batal-terjual', [AdminMotorcycleController::class, 'revertSold'])->name('motorcycles.revert-sold');
         Route::get('/stok/export-excel', [AdminMotorcycleController::class, 'exportCsv'])->name('motorcycles.export');
 
         Route::get('/pengajuan', [SubmissionController::class, 'index'])->name('submissions.index');
